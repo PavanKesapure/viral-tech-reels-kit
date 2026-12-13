@@ -1,10 +1,12 @@
 PY ?= python3
 EP ?= context-mode
-HEADLESS := $(shell command -v headless_shell || command -v chromium || true)
+HEADLESS := $(shell command -v headless_shell || command -v chromium || command -v chromium-browser || true)
+ifneq ($(HEADLESS),)
 export PUPPETEER_EXECUTABLE_PATH ?= $(HEADLESS)
 export CHROMIUM_FLAGS ?= --no-sandbox --disable-gpu --disable-dev-shm-usage
+endif
 
-.PHONY: test build check snapshot render qa
+.PHONY: test build voice check snapshot sheet render qa
 
 test:
 	$(PY) -m unittest discover -s tests -v
@@ -20,9 +22,14 @@ check: build
 
 snapshot: build
 	@test -n "$(AT)" || (echo "Usage: make snapshot EP=context-mode AT=0.6,1.55,..." && exit 1)
+	mkdir -p work output
 	cd episodes/$(EP) && hyperframes snapshot . --at $(AT) -o ../../work/$(EP)_snap --json
 
+sheet:
+	$(PY) scripts/make_sheet.py work/$(EP)_snap work/$(EP)_sheet.jpg
+
 render: build
+	mkdir -p work output
 	cd episodes/$(EP) && hyperframes render . -o ../../output/$(EP)-raw.mp4 --fps 30
 	$(PY) scripts/finalize_reel.py output/$(EP)-raw.mp4 output/$(EP)-final.mp4 \
 		--composition episodes/$(EP)/index.html \

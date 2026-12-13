@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import subprocess
 import tempfile
 import wave
@@ -121,7 +122,11 @@ async def generate(script_path: Path) -> dict:
                 occ = int(anc.get("occ", 0))
                 matches = [w for w in shifted_words if w["text"].lower() == target]
                 if len(matches) <= occ:
-                    raise RuntimeError(f"Anchor word {target!r} (occ={occ}) missing in {shifted_words}")
+                    norm = lambda s: re.sub(r"[^\w']+", "", s.lower())
+                    matches = [w for w in shifted_words if norm(w["text"]) == norm(target)]
+                if len(matches) <= occ:
+                    avail = [w["text"] for w in shifted_words]
+                    raise RuntimeError(f"Anchor word {target!r} (occ={occ}) missing in {avail}")
                 beat_start = round(max(t, matches[occ]["start"] - 0.03), 3)
             beats.append({"start": beat_start, "text": anc["caption"]})
 

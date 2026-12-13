@@ -17,10 +17,10 @@ Every episode produced with this skill is code-rendered (`1080×1920`, `30 fps`,
 
 ## 6-Step Workflow
 
-### Step 1: Research & Plan (`PLAN.md` + `script.json`)
-- Verify every number, CLI command, and repo detail via web search or source docs before writing a line of copy.
-- Write `episodes/<slug>/PLAN.md` (brief, verified claims, 12–16 beat table with surface/pose/UI mapping).
-- Write `episodes/<slug>/script.json` with 4–6 natural spoken sentences and exact `WordBoundary` anchor words mapping each sentence to its visual beats. See `references/voice-and-sfx.md`.
+### Step 1: Inspect References, Research & Plan (`PLAN.md` + `script.json`)
+- First view `references/sheets/3_DgSYV3TGbEE_sheet.jpg`, `assets/character/pavan-character-sheet.jpg`, and `episodes/context-mode/build.py`.
+- Verify every number, CLI command, and repo detail via web search or source docs before writing copy.
+- Scaffold with `python3 scripts/new_episode.py <slug>`, then fill `episodes/<slug>/PLAN.md` (brief, verified claims, 12–16 beat table) and `episodes/<slug>/script.json` (4–6 natural spoken sentences + `WordBoundary` anchors). See `references/voice-and-sfx.md`.
 
 ### Step 2: Generate Continuous Voice & Timeline
 ```bash
@@ -39,14 +39,12 @@ Produces `episodes/<slug>/assets/voice.wav`, `episodes/<slug>/timeline.json`, an
 
 ### Step 5: Check & Visual Snapshot Loop
 ```bash
-export PUPPETEER_EXECUTABLE_PATH="$(command -v headless_shell || command -v chromium)"
-export CHROMIUM_FLAGS="--no-sandbox --disable-gpu --disable-dev-shm-usage"
-cd episodes/<slug>
-hyperframes check --json
-hyperframes snapshot . --at <comma-separated beat midpoints> -o ../../work/<slug>_snap --json
+make check EP=<slug>
+make snapshot EP=<slug> AT=<comma-separated beat midpoints>
+make sheet EP=<slug>
 ```
 - `hyperframes check` must report `ok: true` with `0` errors (`layout`, `motion`, `contrast`, `audio`, `runtime`, `lint`).
-- Stitch snapshots into a contact sheet and inspect every beat for text clipping, asymmetry, awkward gaps, or halo artifacts before rendering.
+- Visually inspect `work/<slug>_sheet.jpg` for: unique topic-specific UI on every beat, centered `x=540` alignment, alternating Coral/Cream/Dark surfaces, zero overlap with Pavan, and zero green-screen halos before rendering.
 
 ### Step 6: Render, Loudnorm & QA Gate
 ```bash

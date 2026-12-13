@@ -44,6 +44,8 @@ class TestViralReelsKit(unittest.TestCase):
         self.assertIn("assets/character/point_up.png", html)
         self.assertTrue((ep / "assets" / "captions.srt").is_file())
         self.assertTrue((ep / "assets" / "voice.wav").is_file())
+        for helper in ("voice_timeline.py", "prep_character_sprites.py", "reel_shell.py", "finalize_reel.py", "video_qa.py", "make_sheet.py", "new_episode.py"):
+            self.assertTrue((ROOT / "scripts" / helper).is_file(), f"missing script {helper}")
 
 
 if __name__ == "__main__":
