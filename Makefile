@@ -6,7 +6,9 @@ export PUPPETEER_EXECUTABLE_PATH ?= $(HEADLESS)
 export CHROMIUM_FLAGS ?= --no-sandbox --disable-gpu --disable-dev-shm-usage
 endif
 
-.PHONY: test build voice check snapshot sheet render qa
+.PHONY: test build voice check snapshot sheet render qa swap
+
+test:
 
 test:
 	$(PY) -m unittest discover -s tests -v
@@ -38,3 +40,6 @@ render: build
 
 qa:
 	$(PY) scripts/video_qa.py output/$(EP)-final.mp4
+
+swap:
+	$(PY) scripts/swap_character.py --auto $(if $(HANDLE),--handle $(HANDLE),) $(if $(NAME),--name $(NAME),)

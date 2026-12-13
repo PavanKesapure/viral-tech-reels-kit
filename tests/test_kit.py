@@ -44,8 +44,32 @@ class TestViralReelsKit(unittest.TestCase):
         self.assertIn("assets/character/point_up.png", html)
         self.assertTrue((ep / "assets" / "captions.srt").is_file())
         self.assertTrue((ep / "assets" / "voice.wav").is_file())
-        for helper in ("voice_timeline.py", "prep_character_sprites.py", "reel_shell.py", "finalize_reel.py", "video_qa.py", "make_sheet.py", "new_episode.py"):
+        for helper in ("voice_timeline.py", "prep_character_sprites.py", "swap_character.py", "log_lesson.py", "reel_shell.py", "finalize_reel.py", "video_qa.py", "make_sheet.py", "new_episode.py"):
             self.assertTrue((ROOT / "scripts" / helper).is_file(), f"missing script {helper}")
+        self.assertTrue((ROOT / "LEARNINGS.md").is_file())
+        self.assertTrue((ROOT / "assets" / "character" / "character.json").is_file())
+        self.assertTrue((ROOT / "assets" / "character" / "incoming" / "DROP_YOUR_CHARACTER_HERE.md").is_file())
+
+    def test_swap_character_single_mode_in_memory(self) -> None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import reel_shell
+        import swap_character
+        from PIL import Image
+        import tempfile
+
+        self.assertEqual(reel_shell.default_handle(), "@pvntypo")
+        with tempfile.TemporaryDirectory() as td:
+            img_path = Path(td) / "avatar.png"
+            im = Image.new("RGB", (200, 200), (0, 255, 0))
+            for x in range(60, 140):
+                for y in range(40, 200):
+                    im.putpixel((x, y), (220, 140, 90))
+            im.save(img_path)
+            poses = swap_character._single_to_five_poses(img_path)
+            self.assertEqual(set(poses.keys()), {"point_up", "shocked", "thinking", "explain", "celebrate"})
+            for p in poses.values():
+                self.assertEqual(p.size, (760, 760))
+                self.assertEqual(p.mode, "RGBA")
 
 
 if __name__ == "__main__":

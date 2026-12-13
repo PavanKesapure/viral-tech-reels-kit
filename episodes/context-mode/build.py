@@ -234,7 +234,6 @@ def build() -> None:
             "point_up",
             'I&rsquo;ll DM you <span class="hl">the link.</span>',
             reel_shell.ios_dm_cta_html(
-                handle="@pvntypo",
                 date_label="Sunday, December 13",
                 msg="here&rsquo;s the GitHub link",
                 link_title="github.com/mksglu/context-mode",

@@ -17,8 +17,9 @@ Every episode produced with this skill is code-rendered (`1080×1920`, `30 fps`,
 
 ## 6-Step Workflow
 
-### Step 1: Inspect References, Research & Plan (`PLAN.md` + `script.json`)
-- First view `references/sheets/3_DgSYV3TGbEE_sheet.jpg`, `assets/character/pavan-character-sheet.jpg`, and `episodes/context-mode/build.py`.
+### Step 1: Read Learnings, Inspect References, Research & Plan
+- Read `LEARNINGS.md` first so past mistakes are never repeated.
+- View `references/sheets/3_DgSYV3TGbEE_sheet.jpg`, `assets/character/pavan-character-sheet.jpg`, and `episodes/context-mode/build.py`.
 - Verify every number, CLI command, and repo detail via web search or source docs before writing copy.
 - Scaffold with `python3 scripts/new_episode.py <slug>`, then fill `episodes/<slug>/PLAN.md` (brief, verified claims, 12–16 beat table) and `episodes/<slug>/script.json` (4–6 natural spoken sentences + `WordBoundary` anchors). See `references/voice-and-sfx.md`.
 
@@ -46,16 +47,13 @@ make sheet EP=<slug>
 - `hyperframes check` must report `ok: true` with `0` errors (`layout`, `motion`, `contrast`, `audio`, `runtime`, `lint`).
 - Visually inspect `work/<slug>_sheet.jpg` for: unique topic-specific UI on every beat, centered `x=540` alignment, alternating Coral/Cream/Dark surfaces, zero overlap with Pavan, and zero green-screen halos before rendering.
 
-### Step 6: Render, Loudnorm & QA Gate
+### Step 6: Render, Loudnorm, QA Gate & Retro Learning
 ```bash
-hyperframes render . -o ../../output/<slug>-raw.mp4 --fps 30
-cd ../..
-python3 scripts/finalize_reel.py output/<slug>-raw.mp4 output/<slug>-final.mp4 \
-  --composition episodes/<slug>/index.html \
-  --captions episodes/<slug>/assets/captions.srt --poster-time 1.5 --expect-fps 30
-python3 scripts/video_qa.py output/<slug>-final.mp4
+make render EP=<slug>
 ```
-Inspect the rendered MP4 contact sheet (`work/contact-sheets/<slug>_qa.jpg`) before reporting completion.
+Inspect the rendered MP4 contact sheet (`work/contact-sheets/<slug>-final_qa.jpg`) before reporting completion.
+
+**Self-Improvement Step**: Whenever `hyperframes check`, snapshot inspection, `video_qa.py`, or user feedback reveals a flaw or improvement, fix it, log the rule via `python3 scripts/log_lesson.py --episode <slug> --title "..." --mistake "..." --fix "..." --rule "..."`, and upgrade `scripts/reel_shell.py` or `SKILL.md` if systemic.
 
 ## Companion Skills in `.agents/skills/`
 - `hyperframes` / `hyperframes-cli` / `hyperframes-registry` — composition contract, CLI commands, reusable blocks.

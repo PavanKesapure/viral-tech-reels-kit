@@ -2,7 +2,7 @@
 
 For **any** request to create or edit a 9:16 AI/tech reel in this repository:
 
-1. **Read `.agents/skills/viral-tech-reels/SKILL.md` first**, along with its three reference files (`visual-grammar.md`, `voice-and-sfx.md`, `character-rig.md`).
+1. **Read `LEARNINGS.md` and `.agents/skills/viral-tech-reels/SKILL.md` first**, along with its three reference files (`visual-grammar.md`, `voice-and-sfx.md`, `character-rig.md`).
 2. **Study the golden working example** in `episodes/context-mode/` (`PLAN.md`, `script.json`, `build.py`) and the reference contact sheets in `references/sheets/` (`3_DgSYV3TGbEE_sheet.jpg` is the primary visual grammar).
 3. **Read companion skills** as needed before rendering or QA:
    - `.agents/skills/hyperframes/SKILL.md` (HTML-to-video contract)
@@ -27,4 +27,9 @@ For **any** request to create or edit a 9:16 AI/tech reel in this repository:
   export PUPPETEER_EXECUTABLE_PATH="$(command -v headless_shell || command -v chromium)"
   export CHROMIUM_FLAGS="--no-sandbox --disable-gpu --disable-dev-shm-usage"
   ```
+- **Easy Character Swap (Non-Tech Users)**: If the user drops an image in `assets/character/incoming/` or attaches a photo/character sheet asking to replace the character, follow `.agents/skills/viral-tech-reels/references/character-rig.md` — generate 5 `#00FF00` poses if you have an image-gen tool, or run `python3 scripts/swap_character.py --single <image> --handle @handle` (or `--auto`) directly, then inspect `work/character_key_qa.png`.
+- **Self-Improvement Loop (Learn from Every Reel)**:
+  1. Always read `LEARNINGS.md` before starting a new episode so past mistakes never repeat.
+  2. Whenever `hyperframes check`, snapshot inspection, `video_qa.py`, or user feedback catches an issue, fix it AND record the takeaway via `python3 scripts/log_lesson.py --episode <slug> --title "..." --mistake "..." --fix "..." --rule "..."`.
+  3. If a mistake is systemic (layout, contrast, audio, timing), update `scripts/reel_shell.py` or `.agents/skills/viral-tech-reels/` directly so all future reels inherit the improvement automatically.
 - **Verify Claims**: Fact-check every repo name, command, metric, and benchmark before putting it on screen. Never invent fake star counts or stats.

@@ -129,21 +129,38 @@ Rather than hand-coding crude SVG faces, this kit uses **5 waist-up transparent 
 </div>
 
 <details>
-<summary><b>🔄 How to swap in your own character sheet (1 command)</b></summary>
+<summary><b>🔄 Replace the Character in 1 Message (Even for Non-Tech Users)</b></summary>
 
-1. Generate or export 5 waist-up poses (`point_up`, `shocked`, `thinking`, `explain`, `celebrate`) on a flat solid `#00FF00` background.
-2. Run the automated flood-fill + enclosed-hole + despill keyer:
-   ```bash
-   python3 scripts/prep_character_sprites.py \
-     --point-up raw/point_up.jpg \
-     --shocked raw/shocked.jpg \
-     --thinking raw/thinking.jpg \
-     --explain raw/explain.jpg \
-     --celebrate raw/celebrate.jpg
-   ```
-3. Inspect `work/character_key_qa.png` to verify clean edges before rendering.
+You don't need to touch code or Photoshop:
+1. **Attach 1 photo, avatar, or character sheet** in chat (or drop it into [`assets/character/incoming/`](assets/character/incoming/DROP_YOUR_CHARACTER_HERE.md)).
+2. Tell your coding agent in plain English or Hinglish:
+   > *"Swap the character to this photo and change my handle to `@yourhandle`."*
+3. **What the agent runs automatically**:
+   - If the agent has image generation, it creates 5 `#00FF00` poses (`point_up`, `shocked`, `thinking`, `explain`, `celebrate`) and runs:
+     ```bash
+     python3 scripts/swap_character.py --from-dir <generated_dir> --sheet <your_image> --handle "@yourhandle"
+     ```
+   - If the agent has **no** image generation, it still works in 1 command from a single photo/PNG:
+     ```bash
+     python3 scripts/swap_character.py --single <your_image> --handle "@yourhandle"
+     # or if dropped into assets/character/incoming/:
+     make swap HANDLE=@yourhandle
+     ```
+   - `assets/character/character.json` updates your `@handle` automatically across future reels.
 
 </details>
+
+---
+
+## 🧠 Self-Improving Retro Loop (`LEARNINGS.md`)
+
+Every reel teaches the kit how to make the next one better:
+- Before planning a new video, every agent reads [`LEARNINGS.md`](LEARNINGS.md).
+- Whenever a QA check fails (`hyperframes check` or `video_qa.py`) or you give feedback (*"captions felt tight"*, *"card looked too plain"*), the agent fixes it and runs:
+  ```bash
+  python3 scripts/log_lesson.py --episode <slug> --title "..." --mistake "..." --fix "..." --rule "..."
+  ```
+- Systemic improvements get promoted directly into `scripts/reel_shell.py` or `.agents/skills/viral-tech-reels/` so **mistakes never repeat**.
 
 ---
 

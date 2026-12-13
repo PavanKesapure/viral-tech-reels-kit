@@ -11,6 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS_ROOT = ROOT / "assets"
 
 
+def default_handle() -> str:
+    meta = ASSETS_ROOT / "character" / "character.json"
+    if meta.is_file():
+        return json.loads(meta.read_text(encoding="utf-8")).get("handle", "@pvntypo")
+    return "@pvntypo"
+
+
 def _sync_file(src: Path, dst: Path) -> None:
     if not src.is_file():
         raise FileNotFoundError(f"missing shared asset: {src}")
@@ -60,7 +67,7 @@ def _wav_duration(path: Path) -> float:
 
 def ios_dm_cta_html(
     *,
-    handle: str = "@pvntypo",
+    handle: str | None = None,
     date_label: str = "Sunday, December 13",
     msg: str = "here&rsquo;s the GitHub link",
     link_title: str,
@@ -68,6 +75,7 @@ def ios_dm_cta_html(
     keyword: str,
 ) -> str:
     """Return the canonical Beat 15 iOS Lock Screen DM CTA card markup."""
+    handle = handle or default_handle()
     return f"""
             <div class="b15-phone" id="b15phone">
               <div class="ios-notch"></div>
