@@ -1,0 +1,5 @@
+# Pinned Python dependencies for the reel scripts.
+# Voice generation (edge-tts) needs network access at run time; rendering is local.
+edge-tts==7.4.2
+Pillow==13.0.0
+numpy==2.5.5

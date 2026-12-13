@@ -1,0 +1,17 @@
+# Rendered outputs & temp work
+output/*.mp4
+output/*.jpg
+work/
+__pycache__/
+*.pyc
+.DS_Store
+
+# HyperFrames runtime caches
+**/.hyperframes/
+
+# Bootstrapped duplicates inside episodes (synced from root assets/ by reel_shell.py)
+episodes/*/assets/fonts/
+episodes/*/assets/sfx/
+episodes/*/assets/character/
+episodes/*/assets/gsap.min.js
+episodes/*/assets/music.wav

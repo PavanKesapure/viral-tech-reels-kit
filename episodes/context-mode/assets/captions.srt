@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:01,150
+Your AI coding agent
+
+2
+00:00:01,150 --> 00:00:01,909
+is burning tokens.
+
+3
+00:00:01,909 --> 00:00:02,870
+on giant logs.
+
+4
+00:00:02,870 --> 00:00:03,618
+Every tool call
+
+5
+00:00:03,618 --> 00:00:04,921
+causes amnesia.
+
+6
+00:00:04,921 --> 00:00:06,031
+Until Context Mode.
+
+7
+00:00:06,031 --> 00:00:06,857
+Instead of dumping
+
+8
+00:00:06,857 --> 00:00:08,308
+raw outputs in chat,
+
+9
+00:00:08,308 --> 00:00:09,368
+it indexes locally
+
+10
+00:00:09,368 --> 00:00:11,332
+and shrinks 315 KB
+
+11
+00:00:11,332 --> 00:00:12,117
+down to 5.4 KB.
+
+12
+00:00:12,117 --> 00:00:13,367
+Works in Claude Code,
+
+13
+00:00:13,367 --> 00:00:14,679
+one command install.
+
+14
+00:00:14,679 --> 00:00:16,044
+Free. Open source.
+
+15
+00:00:16,044 --> 00:00:18,505
+Comment CONTEXT — I'll DM you the link.

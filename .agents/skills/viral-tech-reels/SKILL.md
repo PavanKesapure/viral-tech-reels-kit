@@ -1,0 +1,64 @@
+---
+name: viral-tech-reels
+description: Build 9:16 faceless AI/tech Instagram Reels, YouTube Shorts, and TikTok explainers in the rapid UI-card + creator-presenter style (reference 3_DgSYV3TGbEE + iOS DM CTA). Use for any request to make a viral tech reel from a trending topic using HyperFrames, GSAP, continuous edge-tts WordBoundary timing, keyed character pose sprites, and FFmpeg QA.
+---
+
+# Viral Tech Reels — Production Playbook
+
+Every episode produced with this skill is code-rendered (`1080×1920`, `30 fps`, H.264 + AAC, `-14 LUFS`) with **zero AI video-model footage**. The visual grammar matches `references/sheets/3_DgSYV3TGbEE_sheet.jpg`: rapid `0.8s–1.8s` micro-beats, alternating Coral / Cream / Dark surfaces, bespoke domain-authentic UI mockups, and an expressive multi-pose 2D character presenter anchored bottom-center.
+
+## Non-Negotiable Quality Rules (Anti-Slop Guardrails)
+
+1. **Never reuse generic card templates across beats.** Every beat must have a bespoke, domain-authentic UI visual (context meters, chat threads, GitHub cards, interactive cursor toggles, architecture pipelines, SQLite/terminal windows, before/after bars, iOS lock-screen notifications) — never 6 generic `.folder`/`.pill` slides.
+2. **Never use slow 3–4 second static slides.** Break 18–26 s into **12–16 rapid visual beats** (`0.75s–1.9s` each), cutting on exact `WordBoundary` timestamps from a continuous `edge-tts` take.
+3. **Never replace the creator's character sheet with a flat geometric SVG.** Always use high-res keyed transparent PNG sprites matching the character sheet (`assets/character/poses/*.png`) and switch poses (`point_up`, `shocked`, `thinking`, `explain`, `celebrate`) to match emotion.
+4. **Always center symmetrically around `x = 540px`.** Headlines at `left: 80px; width: 920px; top: 236px` and stage cards at `left: 96px; width: 888px; top: 410px` keep UI safely inside 9:16 safe zones while aligning perfectly with the bottom-center presenter (`width: 670px`).
+5. **Always verify visually before final render.** Stitch a contact sheet of all 15 beats via `hyperframes snapshot` and inspect it before rendering the MP4; run `finalize_reel.py` and `video_qa.py` before delivering.
+
+## 6-Step Workflow
+
+### Step 1: Research & Plan (`PLAN.md` + `script.json`)
+- Verify every number, CLI command, and repo detail via web search or source docs before writing a line of copy.
+- Write `episodes/<slug>/PLAN.md` (brief, verified claims, 12–16 beat table with surface/pose/UI mapping).
+- Write `episodes/<slug>/script.json` with 4–6 natural spoken sentences and exact `WordBoundary` anchor words mapping each sentence to its visual beats. See `references/voice-and-sfx.md`.
+
+### Step 2: Generate Continuous Voice & Timeline
+```bash
+python3 scripts/voice_timeline.py episodes/<slug>/script.json
+```
+Produces `episodes/<slug>/assets/voice.wav`, `episodes/<slug>/timeline.json`, and `captions.srt/.vtt`.
+
+### Step 3: Verify Character Sprites
+- Default presenter sprites live in `assets/character/poses/` (`point_up.png`, `shocked.png`, `thinking.png`, `explain.png`, `celebrate.png`, `avatar.png`).
+- If swapping in a new creator character sheet, generate green-screen (`#00FF00`) poses and run `python3 scripts/prep_character_sprites.py`. See `references/character-rig.md`.
+
+### Step 4: Build Bespoke Beats Using `scripts/reel_shell.py`
+- Write `episodes/<slug>/build.py` defining each beat's `(surface, pose, headline_html, stage_html)`, custom CSS, GSAP micro-animations, and cause-linked SFX (`pop`, `click`, `whoosh`, `thump`).
+- Run `python3 episodes/<slug>/build.py` to bootstrap assets and generate `episodes/<slug>/index.html`.
+- See `references/visual-grammar.md` for surface alternation, headline `.hl` pills, card depths, and the Beat 15 iOS Lock Screen DM CTA.
+
+### Step 5: Check & Visual Snapshot Loop
+```bash
+export PUPPETEER_EXECUTABLE_PATH="$(command -v headless_shell || command -v chromium)"
+export CHROMIUM_FLAGS="--no-sandbox --disable-gpu --disable-dev-shm-usage"
+cd episodes/<slug>
+hyperframes check --json
+hyperframes snapshot . --at <comma-separated beat midpoints> -o ../../work/<slug>_snap --json
+```
+- `hyperframes check` must report `ok: true` with `0` errors (`layout`, `motion`, `contrast`, `audio`, `runtime`, `lint`).
+- Stitch snapshots into a contact sheet and inspect every beat for text clipping, asymmetry, awkward gaps, or halo artifacts before rendering.
+
+### Step 6: Render, Loudnorm & QA Gate
+```bash
+hyperframes render . -o ../../output/<slug>-raw.mp4 --fps 30
+cd ../..
+python3 scripts/finalize_reel.py output/<slug>-raw.mp4 output/<slug>-final.mp4 \
+  --composition episodes/<slug>/index.html \
+  --captions episodes/<slug>/assets/captions.srt --poster-time 1.5 --expect-fps 30
+python3 scripts/video_qa.py output/<slug>-final.mp4
+```
+Inspect the rendered MP4 contact sheet (`work/contact-sheets/<slug>_qa.jpg`) before reporting completion.
+
+## Companion Skills in `.agents/skills/`
+- `hyperframes` / `hyperframes-cli` / `hyperframes-registry` — composition contract, CLI commands, reusable blocks.
+- `video-planning`, `motion-design-craft`, `voiceover-tts`, `audio-mixing`, `video-qa`.

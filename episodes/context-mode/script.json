@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "gap": 0.12,
+  "tail_pad": 0.45,
+  "sentences": [
+    {
+      "text": "Your AI coding agent is burning tokens on giant logs.",
+      "anchors": [
+        { "word": "Your", "occ": 0, "caption": "Your AI coding agent" },
+        { "word": "is", "occ": 0, "caption": "is burning tokens." },
+        { "word": "on", "occ": 0, "caption": "on giant logs." }
+      ]
+    },
+    {
+      "text": "Every tool call causes agent amnesia.",
+      "anchors": [
+        { "word": "Every", "occ": 0, "caption": "Every tool call" },
+        { "word": "causes", "occ": 0, "caption": "causes amnesia." }
+      ]
+    },
+    {
+      "text": "Until Context Mode.",
+      "anchors": [
+        { "word": "Until", "occ": 0, "caption": "Until Context Mode." }
+      ]
+    },
+    {
+      "text": "Instead of dumping raw outputs in chat, it indexes locally and shrinks three hundred fifteen kilobytes down to five.",
+      "anchors": [
+        { "word": "Instead", "occ": 0, "caption": "Instead of dumping" },
+        { "word": "raw", "occ": 0, "caption": "raw outputs in chat," },
+        { "word": "it", "occ": 0, "caption": "it indexes locally" },
+        { "word": "and", "occ": 0, "caption": "and shrinks 315 KB" },
+        { "word": "down", "occ": 0, "caption": "down to 5.4 KB." }
+      ]
+    },
+    {
+      "text": "Works inside Claude Code with one command install. Free and open source.",
+      "anchors": [
+        { "word": "Works", "occ": 0, "caption": "Works in Claude Code," },
+        { "word": "with", "occ": 0, "caption": "one command install." },
+        { "word": "Free", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment CONTEXT and I'll DM you the link.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment CONTEXT — I'll DM you the link." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "gap": 0.12,
+  "tail_pad": 0.45,
+  "duration": 18.505,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Your AI coding agent",
+      "duration": 1.15
+    },
+    {
+      "start": 1.15,
+      "text": "is burning tokens.",
+      "duration": 0.759
+    },
+    {
+      "start": 1.909,
+      "text": "on giant logs.",
+      "duration": 0.961
+    },
+    {
+      "start": 2.87,
+      "text": "Every tool call",
+      "duration": 0.748
+    },
+    {
+      "start": 3.618,
+      "text": "causes amnesia.",
+      "duration": 1.303
+    },
+    {
+      "start": 4.921,
+      "text": "Until Context Mode.",
+      "duration": 1.11
+    },
+    {
+      "start": 6.031,
+      "text": "Instead of dumping",
+      "duration": 0.826
+    },
+    {
+      "start": 6.857,
+      "text": "raw outputs in chat,",
+      "duration": 1.451
+    },
+    {
+      "start": 8.308,
+      "text": "it indexes locally",
+      "duration": 1.06
+    },
+    {
+      "start": 9.368,
+      "text": "and shrinks 315 KB",
+      "duration": 1.964
+    },
+    {
+      "start": 11.332,
+      "text": "down to 5.4 KB.",
+      "duration": 0.785
+    },
+    {
+      "start": 12.117,
+      "text": "Works in Claude Code,",
+      "duration": 1.25
+    },
+    {
+      "start": 13.367,
+      "text": "one command install.",
+      "duration": 1.312
+    },
+    {
+      "start": 14.679,
+      "text": "Free. Open source.",
+      "duration": 1.365
+    },
+    {
+      "start": 16.044,
+      "text": "Comment CONTEXT \u2014 I'll DM you the link.",
+      "duration": 2.461
+    }
+  ],
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.03,
+      "duration": 0.223
+    },
+    {
+      "text": "AI",
+      "start": 0.264,
+      "duration": 0.257
+    },
+    {
+      "text": "coding",
+      "start": 0.532,
+      "duration": 0.346
+    },
+    {
+      "text": "agent",
+      "start": 0.889,
+      "duration": 0.279
+    },
+    {
+      "text": "is",
+      "start": 1.18,
+      "duration": 0.089
+    },
+    {
+      "text": "burning",
+      "start": 1.28,
+      "duration": 0.268
+    },
+    {
+      "text": "tokens",
+      "start": 1.559,
+      "duration": 0.368
+    },
+    {
+      "text": "on",
+      "start": 1.939,
+      "duration": 0.089
+    },
+    {
+      "text": "giant",
+      "start": 2.039,
+      "duration": 0.312
+    },
+    {
+      "text": "logs",
+      "start": 2.363,
+      "duration": 0.458
+    },
+    {
+      "text": "Every",
+      "start": 2.9,
+      "duration": 0.268
+    },
+    {
+      "text": "tool",
+      "start": 3.179,
+      "duration": 0.223
+    },
+    {
+      "text": "call",
+      "start": 3.414,
+      "duration": 0.223
+    },
+    {
+      "text": "causes",
+      "start": 3.648,
+      "duration": 0.402
+    },
+    {
+      "text": "agent",
+      "start": 4.061,
+      "duration": 0.268
+    },
+    {
+      "text": "amnesia",
+      "start": 4.34,
+      "duration": 0.502
+    },
+    {
+      "text": "Until",
+      "start": 4.951,
+      "duration": 0.312
+    },
+    {
+      "text": "Context",
+      "start": 5.275,
+      "duration": 0.424
+    },
+    {
+      "text": "Mode",
+      "start": 5.71,
+      "duration": 0.268
+    },
+    {
+      "text": "Instead",
+      "start": 6.061,
+      "duration": 0.402
+    },
+    {
+      "text": "of",
+      "start": 6.474,
+      "duration": 0.078
+    },
+    {
+      "text": "dumping",
+      "start": 6.563,
+      "duration": 0.312
+    },
+    {
+      "text": "raw",
+      "start": 6.887,
+      "duration": 0.234
+    },
+    {
+      "text": "outputs",
+      "start": 7.143,
+      "duration": 0.402
+    },
+    {
+      "text": "in",
+      "start": 7.556,
+      "duration": 0.089
+    },
+    {
+      "text": "chat",
+      "start": 7.657,
+      "duration": 0.391
+    },
+    {
+      "text": "it",
+      "start": 8.338,
+      "duration": 0.078
+    },
+    {
+      "text": "indexes",
+      "start": 8.427,
+      "duration": 0.435
+    },
+    {
+      "text": "locally",
+      "start": 8.873,
+      "duration": 0.424
+    },
+    {
+      "text": "and",
+      "start": 9.398,
+      "duration": 0.067
+    },
+    {
+      "text": "shrinks",
+      "start": 9.476,
+      "duration": 0.335
+    },
+    {
+      "text": "three",
+      "start": 9.822,
+      "duration": 0.201
+    },
+    {
+      "text": "hundred",
+      "start": 10.034,
+      "duration": 0.301
+    },
+    {
+      "text": "fifteen",
+      "start": 10.347,
+      "duration": 0.502
+    },
+    {
+      "text": "kilobytes",
+      "start": 10.86,
+      "duration": 0.491
+    },
+    {
+      "text": "down",
+      "start": 11.362,
+      "duration": 0.212
+    },
+    {
+      "text": "to",
+      "start": 11.585,
+      "duration": 0.067
+    },
+    {
+      "text": "five",
+      "start": 11.664,
+      "duration": 0.413
+    },
+    {
+      "text": "Works",
+      "start": 12.147,
+      "duration": 0.335
+    },
+    {
+      "text": "inside",
+      "start": 12.493,
+      "duration": 0.346
+    },
+    {
+      "text": "Claude",
+      "start": 12.85,
+      "duration": 0.279
+    },
+    {
+      "text": "Code",
+      "start": 13.141,
+      "duration": 0.246
+    },
+    {
+      "text": "with",
+      "start": 13.397,
+      "duration": 0.1
+    },
+    {
+      "text": "one",
+      "start": 13.509,
+      "duration": 0.145
+    },
+    {
+      "text": "command",
+      "start": 13.665,
+      "duration": 0.301
+    },
+    {
+      "text": "install",
+      "start": 13.978,
+      "duration": 0.413
+    },
+    {
+      "text": "Free",
+      "start": 14.709,
+      "duration": 0.446
+    },
+    {
+      "text": "and",
+      "start": 15.211,
+      "duration": 0.134
+    },
+    {
+      "text": "open",
+      "start": 15.356,
+      "duration": 0.201
+    },
+    {
+      "text": "source",
+      "start": 15.568,
+      "duration": 0.424
+    },
+    {
+      "text": "Comment",
+      "start": 16.074,
+      "duration": 0.379
+    },
+    {
+      "text": "CONTEXT",
+      "start": 16.465,
+      "duration": 0.603
+    },
+    {
+      "text": "and",
+      "start": 17.19,
+      "duration": 0.1
+    },
+    {
+      "text": "I'll",
+      "start": 17.302,
+      "duration": 0.089
+    },
+    {
+      "text": "DM",
+      "start": 17.402,
+      "duration": 0.279
+    },
+    {
+      "text": "you",
+      "start": 17.692,
+      "duration": 0.067
+    },
+    {
+      "text": "the",
+      "start": 17.77,
+      "duration": 0.078
+    },
+    {
+      "text": "link",
+      "start": 17.86,
+      "duration": 0.279
+    }
+  ]
+}
