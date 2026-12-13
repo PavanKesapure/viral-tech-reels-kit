@@ -36,6 +36,10 @@ def bootstrap_assets(ep_dir: Path) -> None:
             _sync_file(f, dst / "fonts" / f.name)
     for f in (ASSETS_ROOT / "sfx").glob("*.wav"):
         _sync_file(f, dst / "sfx" / f.name)
+    for f in (ASSETS_ROOT / "logos").glob("*.svg"):
+        _sync_file(f, dst / "logos" / f.name)
+    for f in (ASSETS_ROOT / "icons").glob("*.svg"):
+        _sync_file(f, dst / "icons" / f.name)
     for f in (ASSETS_ROOT / "character" / "poses").glob("*.png"):
         _sync_file(f, dst / "character" / f.name)
 
@@ -104,6 +108,11 @@ BASE_CSS = """
       @font-face { font-family: "Grotesk"; src: url("assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype"); font-weight: 300 700; }
       @font-face { font-family: "Sans"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; }
       @font-face { font-family: "Mono"; src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 400 700; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype"); font-weight: 800; }
 
       :root {
         --cream: #F4F1EA;

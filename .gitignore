@@ -12,6 +12,8 @@ __pycache__/
 # Bootstrapped duplicates inside episodes (synced from root assets/ by reel_shell.py)
 episodes/*/assets/fonts/
 episodes/*/assets/sfx/
+episodes/*/assets/logos/
+episodes/*/assets/icons/
 episodes/*/assets/character/
 episodes/*/assets/gsap.min.js
 episodes/*/assets/music.wav

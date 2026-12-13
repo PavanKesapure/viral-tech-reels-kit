@@ -205,14 +205,17 @@ Open this repo in **AntiGem / Gemini, Claude Code, OpenCode, Codex, or Cursor** 
 ```text
 viral-tech-reels-kit/
 ├── AGENTS.md / GEMINI.md / CLAUDE.md   # Cross-agent rules & anti-slop guardrails
+├── LEARNINGS.md                        # Continuous retro log read before every reel
 ├── .agents/skills/
 │   ├── viral-tech-reels/               # Master production playbook + 3 references
 │   ├── hyperframes*/                   # HyperFrames contract, CLI & component registry
 │   └── video-{planning,qa}, motion-design-craft, voiceover-tts, audio-mixing
 ├── assets/
-│   ├── character/                      # Character sheet + 5 keyed RGBA poses + avatar
-│   ├── fonts/                          # Space Grotesk, Inter, JetBrains Mono (OFL)
-│   ├── music/ & sfx/                   # Lo-fi tech bed + pop/click/whoosh/thump WAVs
+│   ├── character/                      # Character sheet + 5 keyed poses + incoming/ dropbox
+│   ├── fonts/                          # Space Grotesk, Inter, JetBrains Mono, Instrument Serif, Barlow Condensed
+│   ├── logos/                          # 44 official AI/dev SVG brand logos (MIT, svgl)
+│   ├── icons/                          # 44 clean UI SVG icons (ISC, Lucide)
+│   ├── music/ & sfx/                   # Lo-fi tech bed + 24 CC0 UI/whoosh/riser/impact WAVs
 │   └── vendor/gsap.min.js              # Offline GSAP runtime
 ├── docs/media/                         # Animated README demo GIF + showcase strips
 ├── episodes/context-mode/              # Golden working 15-beat reference episode

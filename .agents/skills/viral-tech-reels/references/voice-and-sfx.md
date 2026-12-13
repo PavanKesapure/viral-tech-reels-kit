@@ -28,9 +28,10 @@ Synthesizing each visual beat separately with 0.28s pauses makes a 15-beat reel 
 
 ## SFX & Music Rules
 - Music bed: `assets/music/lofi_tech_bed.wav` at `data-volume="0.11"`, track index `6`.
-- SFX (track index `7`, placed `1–2` frames after the visual cause, `data-duration` clamped to the actual WAV length or `<= 0.45s` for `whoosh`/`thump`, `<= 0.14s` for `pop`, `<= 0.08s` for `click`):
-  - `whoosh.wav` (`0.22` vol): major surface shifts (Coral -> Cream -> Dark)
-  - `pop.wav` (`0.26–0.30` vol): chat bubbles, checklist pops, iOS notification drop
-  - `click.wav` (`0.34` vol): animated cursor clicking a toggle or Copy button
-  - `thump.wav` (`0.30–0.34` vol): warning stamp slams and giant `%` payoff stat
+- SFX (track index `7`, placed `1–2` frames after the visual cause, `data-duration` clamped to the actual WAV length — `reel_shell.py` measures WAV duration automatically):
+  - **Whooshes & Swishes** (major surface shifts): `whoosh-fast-soft.wav`, `whoosh-fast-medium.wav`, `whoosh-medium-soft.wav`, `swish-soft.wav`, `swish-medium.wav`, `zip-in-soft.wav`, `whoosh.wav`
+  - **Pops & Notifications** (chat bubbles, badges, DM drops): `pop-small-in.wav`, `pop-medium-in.wav`, `pop-medium-bubble.wav`, `pop-large-bubble.wav`, `notification-alert-soft.wav`, `notification-attention-soft.wav`, `notification-error-soft.wav`, `pop.wav`
+  - **UI Clicks & Keyboard** (cursor clicks, typing beats): `click-button-firm.wav`, `click-button-soft.wav`, `keyboard-letter-soft.wav`, `keyboard-return-firm.wav`, `click.wav`
+  - **Risers & Impacts** (warning stamps, giant `%` payoff): `riser-1s-soft.wav`, `impact-deep-firm.wav`, `impact-heavy-firm.wav`, `thump.wav`
+  - Rotate takes across cuts instead of repeating one sound everywhere.
 - Final master is loudnormed to **`-14 LUFS`** (`-1.5 dBTP` ceiling) via `scripts/finalize_reel.py`.

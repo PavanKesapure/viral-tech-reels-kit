@@ -25,8 +25,14 @@ class TestViralReelsKit(unittest.TestCase):
         poses = ROOT / "assets" / "character" / "poses"
         for name in ("point_up.png", "shocked.png", "thinking.png", "explain.png", "celebrate.png", "avatar.png"):
             self.assertTrue((poses / name).is_file(), f"missing pose {name}")
-        for sfx in ("pop.wav", "click.wav", "whoosh.wav", "thump.wav"):
+        for sfx in ("pop.wav", "click.wav", "whoosh.wav", "thump.wav", "whoosh-fast-soft.wav", "riser-1s-soft.wav", "impact-deep-firm.wav"):
             self.assertTrue((ROOT / "assets" / "sfx" / sfx).is_file(), f"missing sfx {sfx}")
+        for logo in ("claude-ai-icon.svg", "github_dark.svg", "cursor_dark.svg", "gemini.svg", "python.svg"):
+            self.assertTrue((ROOT / "assets" / "logos" / logo).is_file(), f"missing logo {logo}")
+        for icon in ("terminal.svg", "database.svg", "shield-check.svg", "sparkles.svg"):
+            self.assertTrue((ROOT / "assets" / "icons" / icon).is_file(), f"missing icon {icon}")
+        for font in ("InstrumentSerif-Regular.ttf", "BarlowCondensed-Bold.ttf"):
+            self.assertTrue((ROOT / "assets" / "fonts" / font).is_file(), f"missing font {font}")
         self.assertTrue((ROOT / "assets" / "music" / "lofi_tech_bed.wav").is_file())
         self.assertTrue((ROOT / "assets" / "vendor" / "gsap.min.js").is_file())
 

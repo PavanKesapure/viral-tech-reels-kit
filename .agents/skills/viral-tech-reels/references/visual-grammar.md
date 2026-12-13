@@ -19,3 +19,8 @@ Alternate surfaces across beat groups so the viewer's eye resets every 2–3 sec
 - Micro-interactions inside beats: animated cursor moving & clicking toggles/buttons, progress meters filling, chat bubbles popping sequentially, stamped badges (`scale: 1.85 -> 1`) slamming on key claims, seeded confetti on payoff beats.
 - Never tween `display`, `visibility`, or `autoAlpha` on `.clip` elements (`HyperFrames` manages `.clip` visibility from `data-start` and `data-duration`).
 - Always pass `immediateRender: false` on repeated `tl.fromTo("#pavanPop", ...)` calls after the first one so `seek(0)` stays clean.
+
+## Bundled Visual Assets (`reel_shell.py` syncs into `assets/`)
+- **Fonts**: `Sans` (Inter), `Grotesk` (Space Grotesk), `Mono` (JetBrains Mono), `Serif` (Instrument Serif — great for editorial quote/offer reveals), `Condensed` (Barlow Condensed — great for bold uppercase poster hooks).
+- **AI & Tech Logos (`assets/logos/*.svg`)**: 44 official SVGL marks (`claude-ai-icon.svg`, `claude-code.svg`, `anthropic_black.svg`, `openai.svg`, `gemini.svg`, `cursor_dark.svg`, `copilot.svg`, `github_dark.svg`, `docker.svg`, `python.svg`, `sqlite.svg`, `vscode.svg`, etc.).
+- **UI Icons (`assets/icons/*.svg`)**: 44 Lucide icons (`terminal.svg`, `database.svg`, `shield-check.svg`, `lock.svg`, `search.svg`, `folder.svg`, `git-pull-request.svg`, `sparkles.svg`, `zap.svg`, `bell.svg`, etc.).
