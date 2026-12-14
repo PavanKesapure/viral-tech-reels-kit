@@ -1,0 +1,51 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop paying twenty dollars a month for AI app builders.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop paying $20/mo" },
+        { "word": "for", "occ": 0, "caption": "for AI app builders." }
+      ]
+    },
+    {
+      "text": "Meet Bolt dot DIY. Prompt full-stack apps right in your browser.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Bolt.diy." },
+        { "word": "Prompt", "occ": 0, "caption": "Full-stack apps" },
+        { "word": "right", "occ": 0, "caption": "right in your browser." }
+      ]
+    },
+    {
+      "text": "It installs packages, writes Next.js code, and shows a live preview in seconds.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Installs npm packages," },
+        { "word": "writes", "occ": 0, "caption": "writes Next.js code," },
+        { "word": "and", "occ": 0, "caption": "live preview in seconds." }
+      ]
+    },
+    {
+      "text": "Plug in Claude, OpenAI, Gemini, or local Ollama with zero markup.",
+      "anchors": [
+        { "word": "Plug", "occ": 0, "caption": "Use Claude or Gemini," },
+        { "word": "or", "occ": 0, "caption": "or local Ollama." }
+      ]
+    },
+    {
+      "text": "Export to GitHub or deploy in one click. MIT open source.",
+      "anchors": [
+        { "word": "Export", "occ": 0, "caption": "Export to GitHub." },
+        { "word": "MIT", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment BOLT for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment BOLT — I'll DM the repo." }
+      ]
+    }
+  ]
+}

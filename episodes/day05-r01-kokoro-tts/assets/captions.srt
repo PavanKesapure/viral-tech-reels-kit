@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:01,544
+Robotic TTS is dead.
+
+2
+00:00:01,544 --> 00:00:02,603
+Meet Kokoro.
+
+3
+00:00:02,603 --> 00:00:04,244
+Only 82M parameters,
+
+4
+00:00:04,244 --> 00:00:06,313
+studio quality locally.
+
+5
+00:00:06,313 --> 00:00:07,998
+Natural human voices
+
+6
+00:00:07,998 --> 00:00:09,085
+faster than real time
+
+7
+00:00:09,085 --> 00:00:10,278
+on a laptop CPU.
+
+8
+00:00:10,278 --> 00:00:11,822
+Zero cloud API keys.
+
+9
+00:00:11,822 --> 00:00:12,974
+Zero per-character bills.
+
+10
+00:00:12,974 --> 00:00:14,323
+Apache-2.0 open weights.
+
+11
+00:00:14,323 --> 00:00:15,523
+One pip install.
+
+12
+00:00:15,523 --> 00:00:16,896
+Free. Open source.
+
+13
+00:00:16,896 --> 00:00:18,666
+Comment KOKORO — I'll DM the repo.

@@ -1,0 +1,29 @@
+{
+  "video": "output/day05-r02-bolt-diy-final.mp4",
+  "duration_s": 19.5,
+  "scores": {
+    "total": 100,
+    "hook": 25,
+    "pacing": 25,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 3.75,
+    "hook_words": 3,
+    "beat_count": 13,
+    "avg_beat_s": 1.5,
+    "max_beat_s": 2.44,
+    "surface_switch_ratio": 1.0,
+    "unique_svg_assets": 22,
+    "gsap_tweens": 104,
+    "lufs": -14.1,
+    "true_peak_db": -1.47,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [],
+  "recommendations": []
+}

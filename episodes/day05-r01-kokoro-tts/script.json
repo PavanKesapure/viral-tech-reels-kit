@@ -1,0 +1,51 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Robotic text-to-speech is dead.",
+      "anchors": [
+        { "word": "Robotic", "occ": 0, "caption": "Robotic TTS is dead." }
+      ]
+    },
+    {
+      "text": "Meet Kokoro. Eighty-two million parameters, studio quality, and completely local.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Kokoro." },
+        { "word": "Eighty-two", "occ": 0, "caption": "Only 82M parameters," },
+        { "word": "studio", "occ": 0, "caption": "studio quality locally." }
+      ]
+    },
+    {
+      "text": "It generates natural human voices faster than real time on a laptop CPU.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Natural human voices" },
+        { "word": "faster", "occ": 0, "caption": "faster than real time" },
+        { "word": "on", "occ": 0, "caption": "on a laptop CPU." }
+      ]
+    },
+    {
+      "text": "No cloud API keys, no per-character billing, and Apache two open weights.",
+      "anchors": [
+        { "word": "No", "occ": 0, "caption": "Zero cloud API keys." },
+        { "word": "no", "occ": 1, "caption": "Zero per-character bills." },
+        { "word": "and", "occ": 0, "caption": "Apache-2.0 open weights." }
+      ]
+    },
+    {
+      "text": "One pip install. Run it in Python or Docker.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One pip install." },
+        { "word": "Run", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment KOKORO for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment KOKORO — I'll DM the repo." }
+      ]
+    }
+  ]
+}

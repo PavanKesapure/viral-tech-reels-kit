@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,195
+Stop shipping ugly AI UIs.
+
+2
+00:00:02,195 --> 00:00:03,272
+Meet 21st.dev Magic.
+
+3
+00:00:03,272 --> 00:00:04,503
+UI inside your IDE.
+
+4
+00:00:04,503 --> 00:00:06,720
+Type /ui in Cursor
+
+5
+00:00:06,720 --> 00:00:07,687
+get clean React
+
+6
+00:00:07,687 --> 00:00:09,221
+& Tailwind components.
+
+7
+00:00:09,221 --> 00:00:11,171
+Zero generic AI slop.
+
+8
+00:00:11,171 --> 00:00:13,134
+Responsive & TypeScript ready.
+
+9
+00:00:13,134 --> 00:00:14,899
+One MCP JSON config.
+
+10
+00:00:14,899 --> 00:00:16,736
+Cursor, Windsurf & Cline.
+
+11
+00:00:16,736 --> 00:00:17,154
+Free. Open source.
+
+12
+00:00:17,154 --> 00:00:18,756
+Comment MAGIC — I'll DM the repo.

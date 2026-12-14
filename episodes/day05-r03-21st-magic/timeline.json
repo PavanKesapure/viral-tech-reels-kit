@@ -1,0 +1,346 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 18.756,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop shipping ugly AI UIs.",
+      "duration": 2.195
+    },
+    {
+      "start": 2.195,
+      "text": "Meet 21st.dev Magic.",
+      "duration": 1.077
+    },
+    {
+      "start": 3.272,
+      "text": "UI inside your IDE.",
+      "duration": 1.231
+    },
+    {
+      "start": 4.503,
+      "text": "Type /ui in Cursor",
+      "duration": 2.217
+    },
+    {
+      "start": 6.72,
+      "text": "get clean React",
+      "duration": 0.967
+    },
+    {
+      "start": 7.687,
+      "text": "& Tailwind components.",
+      "duration": 1.534
+    },
+    {
+      "start": 9.221,
+      "text": "Zero generic AI slop.",
+      "duration": 1.95
+    },
+    {
+      "start": 11.171,
+      "text": "Responsive & TypeScript ready.",
+      "duration": 1.963
+    },
+    {
+      "start": 13.134,
+      "text": "One MCP JSON config.",
+      "duration": 1.765
+    },
+    {
+      "start": 14.899,
+      "text": "Cursor, Windsurf & Cline.",
+      "duration": 1.837
+    },
+    {
+      "start": 16.736,
+      "text": "Free. Open source.",
+      "duration": 0.418
+    },
+    {
+      "start": 17.154,
+      "text": "Comment MAGIC \u2014 I'll DM the repo.",
+      "duration": 1.602
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.315
+    },
+    {
+      "text": "shipping",
+      "start": 0.356,
+      "duration": 0.304
+    },
+    {
+      "text": "ugly",
+      "start": 0.671,
+      "duration": 0.25
+    },
+    {
+      "text": "AI-generated",
+      "start": 0.932,
+      "duration": 0.707
+    },
+    {
+      "text": "websites",
+      "start": 1.65,
+      "duration": 0.554
+    },
+    {
+      "text": "Meet",
+      "start": 2.225,
+      "duration": 0.228
+    },
+    {
+      "text": "Magic",
+      "start": 2.465,
+      "duration": 0.359
+    },
+    {
+      "text": "MCP",
+      "start": 2.834,
+      "duration": 0.457
+    },
+    {
+      "text": "from",
+      "start": 3.302,
+      "duration": 0.141
+    },
+    {
+      "text": "twenty-first",
+      "start": 3.454,
+      "duration": 0.554
+    },
+    {
+      "text": "dot",
+      "start": 4.019,
+      "duration": 0.163
+    },
+    {
+      "text": "dev",
+      "start": 4.193,
+      "duration": 0.315
+    },
+    {
+      "text": "Type",
+      "start": 4.533,
+      "duration": 0.261
+    },
+    {
+      "text": "slash",
+      "start": 4.804,
+      "duration": 0.283
+    },
+    {
+      "text": "UI",
+      "start": 5.098,
+      "duration": 0.261
+    },
+    {
+      "text": "in",
+      "start": 5.37,
+      "duration": 0.109
+    },
+    {
+      "text": "Cursor",
+      "start": 5.489,
+      "duration": 0.457
+    },
+    {
+      "text": "or",
+      "start": 5.989,
+      "duration": 0.098
+    },
+    {
+      "text": "Claude",
+      "start": 6.098,
+      "duration": 0.304
+    },
+    {
+      "text": "Code",
+      "start": 6.413,
+      "duration": 0.304
+    },
+    {
+      "text": "and",
+      "start": 6.75,
+      "duration": 0.098
+    },
+    {
+      "text": "get",
+      "start": 6.859,
+      "duration": 0.152
+    },
+    {
+      "text": "clean",
+      "start": 7.022,
+      "duration": 0.283
+    },
+    {
+      "text": "React",
+      "start": 7.315,
+      "duration": 0.37
+    },
+    {
+      "text": "and",
+      "start": 7.717,
+      "duration": 0.098
+    },
+    {
+      "text": "Tailwind",
+      "start": 7.826,
+      "duration": 0.348
+    },
+    {
+      "text": "components",
+      "start": 8.185,
+      "duration": 0.413
+    },
+    {
+      "text": "in",
+      "start": 8.609,
+      "duration": 0.087
+    },
+    {
+      "text": "seconds",
+      "start": 8.707,
+      "duration": 0.511
+    },
+    {
+      "text": "Zero",
+      "start": 9.251,
+      "duration": 0.38
+    },
+    {
+      "text": "generic",
+      "start": 9.643,
+      "duration": 0.348
+    },
+    {
+      "text": "purple",
+      "start": 10.001,
+      "duration": 0.293
+    },
+    {
+      "text": "gradients",
+      "start": 10.306,
+      "duration": 0.587
+    },
+    {
+      "text": "Every",
+      "start": 11.201,
+      "duration": 0.261
+    },
+    {
+      "text": "component",
+      "start": 11.473,
+      "duration": 0.424
+    },
+    {
+      "text": "is",
+      "start": 11.908,
+      "duration": 0.076
+    },
+    {
+      "text": "responsive",
+      "start": 11.995,
+      "duration": 0.587
+    },
+    {
+      "text": "and",
+      "start": 12.701,
+      "duration": 0.076
+    },
+    {
+      "text": "typed",
+      "start": 12.788,
+      "duration": 0.326
+    },
+    {
+      "text": "Install",
+      "start": 13.164,
+      "duration": 0.424
+    },
+    {
+      "text": "in",
+      "start": 13.599,
+      "duration": 0.087
+    },
+    {
+      "text": "one",
+      "start": 13.697,
+      "duration": 0.13
+    },
+    {
+      "text": "JSON",
+      "start": 13.838,
+      "duration": 0.391
+    },
+    {
+      "text": "config",
+      "start": 14.24,
+      "duration": 0.38
+    },
+    {
+      "text": "Works",
+      "start": 14.929,
+      "duration": 0.304
+    },
+    {
+      "text": "with",
+      "start": 15.244,
+      "duration": 0.109
+    },
+    {
+      "text": "Cursor",
+      "start": 15.364,
+      "duration": 0.446
+    },
+    {
+      "text": "Windsurf",
+      "start": 16.06,
+      "duration": 0.424
+    },
+    {
+      "text": "and",
+      "start": 16.766,
+      "duration": 0.054
+    },
+    {
+      "text": "Cline",
+      "start": 16.831,
+      "duration": 0.326
+    },
+    {
+      "text": "Comment",
+      "start": 17.184,
+      "duration": 0.413
+    },
+    {
+      "text": "MAGIC",
+      "start": 17.608,
+      "duration": 0.315
+    },
+    {
+      "text": "for",
+      "start": 17.934,
+      "duration": 0.098
+    },
+    {
+      "text": "the",
+      "start": 18.043,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 18.129,
+      "duration": 0.38
+    }
+  ]
+}
