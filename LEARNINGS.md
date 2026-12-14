@@ -34,3 +34,8 @@
 - **Mistake**: Animated laser bar above <pre> triggered text_occluded, and white text on rgba(255,253,248,0.20) over coral scored 2.42:1 contrast
 - **Fix**: Put scan beam at z-index: 1 behind <pre data-layout-allow-occlusion> (z-index: 2) and switched pills on coral to solid #1C1C21 or #B91C1C
 - **Rule**: Always place moving overlays behind text with data-layout-allow-occlusion and use solid high-contrast badges (>=3:1) over coral backgrounds
+
+### [2026-12-14] (shannon-pentester) Omit lock-screen date and clock from Beat 15 DM CTA
+- **Mistake**: Showing a hardcoded date and 9:41 clock above the DM notification looked dated and cluttered the CTA phone card
+- **Fix**: Removed .ios-clock (.ios-date and .ios-time) from ios_dm_cta_html in scripts/reel_shell.py
+- **Rule**: Keep the Beat 15 DM CTA phone card focused solely on the DM notification preview and Comment CTA pill without date or clock

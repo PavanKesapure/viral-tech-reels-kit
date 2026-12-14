@@ -72,21 +72,18 @@ def _wav_duration(path: Path) -> float:
 def ios_dm_cta_html(
     *,
     handle: str | None = None,
-    date_label: str = "Sunday, December 13",
+    date_label: str = "",
     msg: str = "here&rsquo;s the GitHub link",
     link_title: str,
     link_sub: str,
     keyword: str,
 ) -> str:
-    """Return the canonical Beat 15 iOS Lock Screen DM CTA card markup."""
+    """Return the canonical Beat 15 DM CTA phone card markup (no lock-screen date/time)."""
     handle = handle or default_handle()
+    _ = date_label
     return f"""
             <div class="b15-phone" id="b15phone">
               <div class="ios-notch"></div>
-              <div class="ios-clock" id="b15clk">
-                <div class="ios-date">{date_label}</div>
-                <div class="ios-time">9:41</div>
-              </div>
               <div class="ios-notif" id="b15notif">
                 <div class="ios-nrow">
                   <img class="ios-ava" src="assets/character/avatar.png" alt="{handle}"/>
@@ -169,17 +166,14 @@ BASE_CSS = """
       }
       .cursor-ptr { position: absolute; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
 
-      /* iOS Lock Screen DM CTA */
+      /* DM CTA Phone Card */
       .b15-phone {
         width: 100%; background: rgba(24,22,22,0.92); border: 2px solid rgba(255,255,255,0.16);
-        border-radius: 44px; padding: 26px 34px 40px; margin-top: 8px;
-        display: flex; flex-direction: column; align-items: center; gap: 26px;
+        border-radius: 44px; padding: 30px 36px 46px; margin-top: 44px;
+        display: flex; flex-direction: column; align-items: center; gap: 34px;
         box-shadow: 0 38px 90px rgba(0,0,0,0.55);
       }
       .ios-notch { width: 170px; height: 28px; border-radius: 999px; background: #0B0B0C; }
-      .ios-clock { text-align: center; }
-      .ios-date { font-size: 27px; font-weight: 600; color: rgba(255,253,248,0.78); }
-      .ios-time { font-family: "Grotesk", sans-serif; font-size: 134px; font-weight: 700; line-height: 0.94; letter-spacing: -0.04em; color: #FFFDF8; margin-top: 6px; }
       .ios-notif { width: 100%; background: rgba(46,42,40,0.92); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 28px; padding: 26px; box-shadow: 0 22px 48px rgba(0,0,0,0.4); }
       .ios-nrow { display: flex; align-items: center; gap: 18px; }
       .ios-ava { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; border: 2px solid var(--coral); }
