@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "gap": 0.10,
+  "tail_pad": 0.42,
+  "sentences": [
+    {
+      "text": "Stop copy-pasting code from ChatGPT. Meet Aider.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop copy-pasting from ChatGPT." },
+        { "word": "Meet", "occ": 0, "caption": "Meet Aider." }
+      ]
+    },
+    {
+      "text": "Normal chatbots forget your files, but Aider maps your entire repo, edits multiple files in one prompt, and auto-commits clean diffs to Git.",
+      "anchors": [
+        { "word": "Normal", "occ": 0, "caption": "Chatbots forget your codebase." },
+        { "word": "Aider", "occ": 0, "caption": "Aider maps your entire repo," },
+        { "word": "edits", "occ": 0, "caption": "edits multiple files" },
+        { "word": "in", "occ": 0, "caption": "in one prompt," },
+        { "word": "and", "occ": 0, "caption": "auto-commits to Git." }
+      ]
+    },
+    {
+      "text": "It even runs your tests and fixes its own bugs automatically.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Runs your tests" },
+        { "word": "and", "occ": 0, "caption": "and fixes its own bugs." }
+      ]
+    },
+    {
+      "text": "Works with Claude, DeepSeek, or local Ollama with zero vendor lock-in.",
+      "anchors": [
+        { "word": "Works", "occ": 0, "caption": "Works with Claude," },
+        { "word": "DeepSeek", "occ": 0, "caption": "DeepSeek, or local Ollama." },
+        { "word": "zero", "occ": 0, "caption": "Zero vendor lock-in." }
+      ]
+    },
+    {
+      "text": "One pip install. Completely free and open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One pip install." },
+        { "word": "Completely", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment AIDER and I'll DM you the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment AIDER — I'll DM you the repo." }
+      ]
+    }
+  ]
+}

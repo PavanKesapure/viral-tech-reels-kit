@@ -1,0 +1,426 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "gap": 0.1,
+  "tail_pad": 0.42,
+  "duration": 23.175,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop copy-pasting from ChatGPT.",
+      "duration": 2.617
+    },
+    {
+      "start": 2.617,
+      "text": "Meet Aider.",
+      "duration": 0.581
+    },
+    {
+      "start": 3.198,
+      "text": "Chatbots forget your codebase.",
+      "duration": 2.188
+    },
+    {
+      "start": 5.386,
+      "text": "Aider maps your entire repo,",
+      "duration": 1.841
+    },
+    {
+      "start": 7.227,
+      "text": "edits multiple files",
+      "duration": 1.038
+    },
+    {
+      "start": 8.265,
+      "text": "in one prompt,",
+      "duration": 1.016
+    },
+    {
+      "start": 9.281,
+      "text": "auto-commits to Git.",
+      "duration": 1.597
+    },
+    {
+      "start": 10.878,
+      "text": "Runs your tests",
+      "duration": 1.094
+    },
+    {
+      "start": 11.972,
+      "text": "and fixes its own bugs.",
+      "duration": 1.943
+    },
+    {
+      "start": 13.915,
+      "text": "Works with Claude,",
+      "duration": 1.128
+    },
+    {
+      "start": 15.043,
+      "text": "DeepSeek, or local Ollama.",
+      "duration": 1.707
+    },
+    {
+      "start": 16.75,
+      "text": "Zero vendor lock-in.",
+      "duration": 1.057
+    },
+    {
+      "start": 17.807,
+      "text": "One pip install.",
+      "duration": 1.234
+    },
+    {
+      "start": 19.041,
+      "text": "Free. Open source.",
+      "duration": 1.894
+    },
+    {
+      "start": 20.935,
+      "text": "Comment AIDER \u2014 I'll DM you the repo.",
+      "duration": 2.24
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.335
+    },
+    {
+      "text": "copy-pasting",
+      "start": 0.376,
+      "duration": 0.647
+    },
+    {
+      "text": "code",
+      "start": 1.034,
+      "duration": 0.279
+    },
+    {
+      "text": "from",
+      "start": 1.325,
+      "duration": 0.134
+    },
+    {
+      "text": "ChatGPT",
+      "start": 1.47,
+      "duration": 0.859
+    },
+    {
+      "text": "Meet",
+      "start": 2.647,
+      "duration": 0.223
+    },
+    {
+      "text": "Aider",
+      "start": 2.893,
+      "duration": 0.301
+    },
+    {
+      "text": "Normal",
+      "start": 3.228,
+      "duration": 0.346
+    },
+    {
+      "text": "chatbots",
+      "start": 3.585,
+      "duration": 0.48
+    },
+    {
+      "text": "forget",
+      "start": 4.076,
+      "duration": 0.268
+    },
+    {
+      "text": "your",
+      "start": 4.355,
+      "duration": 0.089
+    },
+    {
+      "text": "files",
+      "start": 4.456,
+      "duration": 0.491
+    },
+    {
+      "text": "but",
+      "start": 5.159,
+      "duration": 0.156
+    },
+    {
+      "text": "Aider",
+      "start": 5.416,
+      "duration": 0.201
+    },
+    {
+      "text": "maps",
+      "start": 5.628,
+      "duration": 0.29
+    },
+    {
+      "text": "your",
+      "start": 5.929,
+      "duration": 0.089
+    },
+    {
+      "text": "entire",
+      "start": 6.029,
+      "duration": 0.458
+    },
+    {
+      "text": "repo",
+      "start": 6.498,
+      "duration": 0.379
+    },
+    {
+      "text": "edits",
+      "start": 7.257,
+      "duration": 0.223
+    },
+    {
+      "text": "multiple",
+      "start": 7.492,
+      "duration": 0.413
+    },
+    {
+      "text": "files",
+      "start": 7.916,
+      "duration": 0.368
+    },
+    {
+      "text": "in",
+      "start": 8.295,
+      "duration": 0.078
+    },
+    {
+      "text": "one",
+      "start": 8.384,
+      "duration": 0.167
+    },
+    {
+      "text": "prompt",
+      "start": 8.563,
+      "duration": 0.368
+    },
+    {
+      "text": "and",
+      "start": 9.311,
+      "duration": 0.112
+    },
+    {
+      "text": "auto-commits",
+      "start": 9.445,
+      "duration": 0.48
+    },
+    {
+      "text": "clean",
+      "start": 9.936,
+      "duration": 0.324
+    },
+    {
+      "text": "diffs",
+      "start": 10.271,
+      "duration": 0.223
+    },
+    {
+      "text": "to",
+      "start": 10.505,
+      "duration": 0.078
+    },
+    {
+      "text": "Git",
+      "start": 10.594,
+      "duration": 0.257
+    },
+    {
+      "text": "It",
+      "start": 10.908,
+      "duration": 0.167
+    },
+    {
+      "text": "even",
+      "start": 11.087,
+      "duration": 0.223
+    },
+    {
+      "text": "runs",
+      "start": 11.321,
+      "duration": 0.212
+    },
+    {
+      "text": "your",
+      "start": 11.544,
+      "duration": 0.078
+    },
+    {
+      "text": "tests",
+      "start": 11.634,
+      "duration": 0.357
+    },
+    {
+      "text": "and",
+      "start": 12.002,
+      "duration": 0.078
+    },
+    {
+      "text": "fixes",
+      "start": 12.091,
+      "duration": 0.368
+    },
+    {
+      "text": "its",
+      "start": 12.471,
+      "duration": 0.134
+    },
+    {
+      "text": "own",
+      "start": 12.627,
+      "duration": 0.201
+    },
+    {
+      "text": "bugs",
+      "start": 12.839,
+      "duration": 0.324
+    },
+    {
+      "text": "automatically",
+      "start": 13.174,
+      "duration": 0.692
+    },
+    {
+      "text": "Works",
+      "start": 13.945,
+      "duration": 0.312
+    },
+    {
+      "text": "with",
+      "start": 14.269,
+      "duration": 0.123
+    },
+    {
+      "text": "Claude",
+      "start": 14.403,
+      "duration": 0.413
+    },
+    {
+      "text": "DeepSeek",
+      "start": 15.073,
+      "duration": 0.513
+    },
+    {
+      "text": "or",
+      "start": 15.932,
+      "duration": 0.056
+    },
+    {
+      "text": "local",
+      "start": 15.999,
+      "duration": 0.324
+    },
+    {
+      "text": "Ollama",
+      "start": 16.334,
+      "duration": 0.29
+    },
+    {
+      "text": "with",
+      "start": 16.646,
+      "duration": 0.123
+    },
+    {
+      "text": "zero",
+      "start": 16.78,
+      "duration": 0.301
+    },
+    {
+      "text": "vendor",
+      "start": 17.093,
+      "duration": 0.246
+    },
+    {
+      "text": "lock-in",
+      "start": 17.349,
+      "duration": 0.413
+    },
+    {
+      "text": "One",
+      "start": 17.837,
+      "duration": 0.257
+    },
+    {
+      "text": "pip",
+      "start": 18.105,
+      "duration": 0.201
+    },
+    {
+      "text": "install",
+      "start": 18.317,
+      "duration": 0.435
+    },
+    {
+      "text": "Completely",
+      "start": 19.071,
+      "duration": 0.513
+    },
+    {
+      "text": "free",
+      "start": 19.595,
+      "duration": 0.435
+    },
+    {
+      "text": "and",
+      "start": 20.098,
+      "duration": 0.123
+    },
+    {
+      "text": "open",
+      "start": 20.232,
+      "duration": 0.223
+    },
+    {
+      "text": "source",
+      "start": 20.466,
+      "duration": 0.435
+    },
+    {
+      "text": "Comment",
+      "start": 20.965,
+      "duration": 0.413
+    },
+    {
+      "text": "AIDER",
+      "start": 21.389,
+      "duration": 0.268
+    },
+    {
+      "text": "and",
+      "start": 21.702,
+      "duration": 0.089
+    },
+    {
+      "text": "I'll",
+      "start": 21.802,
+      "duration": 0.112
+    },
+    {
+      "text": "DM",
+      "start": 21.925,
+      "duration": 0.301
+    },
+    {
+      "text": "you",
+      "start": 22.237,
+      "duration": 0.078
+    },
+    {
+      "text": "the",
+      "start": 22.327,
+      "duration": 0.078
+    },
+    {
+      "text": "repo",
+      "start": 22.416,
+      "duration": 0.391
+    }
+  ]
+}

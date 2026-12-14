@@ -1,0 +1,436 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "gap": 0.08,
+  "tail_pad": 0.4,
+  "duration": 22.612,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Turn VS Code autonomous.",
+      "duration": 2.259
+    },
+    {
+      "start": 2.259,
+      "text": "Meet Cline.",
+      "duration": 0.499
+    },
+    {
+      "start": 2.758,
+      "text": "Not just autocomplete.",
+      "duration": 1.612
+    },
+    {
+      "start": 4.37,
+      "text": "Cline plans every step,",
+      "duration": 1.261
+    },
+    {
+      "start": 5.631,
+      "text": "creates real files,",
+      "duration": 0.954
+    },
+    {
+      "start": 6.585,
+      "text": "runs terminal commands,",
+      "duration": 1.261
+    },
+    {
+      "start": 7.846,
+      "text": "and fixes build errors.",
+      "duration": 1.478
+    },
+    {
+      "start": 9.324,
+      "text": "Opens a real browser",
+      "duration": 1.349
+    },
+    {
+      "start": 10.673,
+      "text": "and tests your UI.",
+      "duration": 1.698
+    },
+    {
+      "start": 12.371,
+      "text": "Human-in-the-loop safety.",
+      "duration": 1.803
+    },
+    {
+      "start": 14.174,
+      "text": "Approve every diff.",
+      "duration": 1.84
+    },
+    {
+      "start": 16.014,
+      "text": "Any model. Your API key.",
+      "duration": 2.976
+    },
+    {
+      "start": 18.99,
+      "text": "Free. Open source.",
+      "duration": 1.289
+    },
+    {
+      "start": 20.279,
+      "text": "Comment CLINE \u2014 I'll DM you the link.",
+      "duration": 2.333
+    }
+  ],
+  "words": [
+    {
+      "text": "Turn",
+      "start": 0.03,
+      "duration": 0.296
+    },
+    {
+      "text": "VS",
+      "start": 0.337,
+      "duration": 0.329
+    },
+    {
+      "text": "Code",
+      "start": 0.677,
+      "duration": 0.296
+    },
+    {
+      "text": "into",
+      "start": 0.984,
+      "duration": 0.175
+    },
+    {
+      "text": "an",
+      "start": 1.17,
+      "duration": 0.099
+    },
+    {
+      "text": "autonomous",
+      "start": 1.28,
+      "duration": 0.592
+    },
+    {
+      "text": "engineer",
+      "start": 1.883,
+      "duration": 0.395
+    },
+    {
+      "text": "with",
+      "start": 2.289,
+      "duration": 0.11
+    },
+    {
+      "text": "Cline",
+      "start": 2.409,
+      "duration": 0.384
+    },
+    {
+      "text": "Unlike",
+      "start": 2.788,
+      "duration": 0.395
+    },
+    {
+      "text": "normal",
+      "start": 3.194,
+      "duration": 0.307
+    },
+    {
+      "text": "autocomplete",
+      "start": 3.512,
+      "duration": 0.614
+    },
+    {
+      "text": "Cline",
+      "start": 4.4,
+      "duration": 0.307
+    },
+    {
+      "text": "plans",
+      "start": 4.718,
+      "duration": 0.318
+    },
+    {
+      "text": "tasks",
+      "start": 5.047,
+      "duration": 0.515
+    },
+    {
+      "text": "creates",
+      "start": 5.661,
+      "duration": 0.296
+    },
+    {
+      "text": "files",
+      "start": 5.968,
+      "duration": 0.45
+    },
+    {
+      "text": "runs",
+      "start": 6.615,
+      "duration": 0.219
+    },
+    {
+      "text": "terminal",
+      "start": 6.845,
+      "duration": 0.362
+    },
+    {
+      "text": "commands",
+      "start": 7.218,
+      "duration": 0.482
+    },
+    {
+      "text": "and",
+      "start": 7.876,
+      "duration": 0.088
+    },
+    {
+      "text": "fixes",
+      "start": 7.975,
+      "duration": 0.362
+    },
+    {
+      "text": "build",
+      "start": 8.347,
+      "duration": 0.252
+    },
+    {
+      "text": "errors",
+      "start": 8.632,
+      "duration": 0.263
+    },
+    {
+      "text": "on",
+      "start": 8.907,
+      "duration": 0.077
+    },
+    {
+      "text": "its",
+      "start": 8.994,
+      "duration": 0.121
+    },
+    {
+      "text": "own",
+      "start": 9.126,
+      "duration": 0.208
+    },
+    {
+      "text": "It",
+      "start": 9.354,
+      "duration": 0.175
+    },
+    {
+      "text": "even",
+      "start": 9.541,
+      "duration": 0.175
+    },
+    {
+      "text": "opens",
+      "start": 9.727,
+      "duration": 0.263
+    },
+    {
+      "text": "a",
+      "start": 10.001,
+      "duration": 0.044
+    },
+    {
+      "text": "real",
+      "start": 10.056,
+      "duration": 0.252
+    },
+    {
+      "text": "browser",
+      "start": 10.319,
+      "duration": 0.373
+    },
+    {
+      "text": "to",
+      "start": 10.703,
+      "duration": 0.088
+    },
+    {
+      "text": "click",
+      "start": 10.802,
+      "duration": 0.252
+    },
+    {
+      "text": "buttons",
+      "start": 11.065,
+      "duration": 0.296
+    },
+    {
+      "text": "and",
+      "start": 11.372,
+      "duration": 0.055
+    },
+    {
+      "text": "verify",
+      "start": 11.437,
+      "duration": 0.417
+    },
+    {
+      "text": "your",
+      "start": 11.865,
+      "duration": 0.143
+    },
+    {
+      "text": "UI",
+      "start": 12.019,
+      "duration": 0.318
+    },
+    {
+      "text": "Best",
+      "start": 12.401,
+      "duration": 0.252
+    },
+    {
+      "text": "part",
+      "start": 12.664,
+      "duration": 0.285
+    },
+    {
+      "text": "It",
+      "start": 13.261,
+      "duration": 0.164
+    },
+    {
+      "text": "asks",
+      "start": 13.436,
+      "duration": 0.274
+    },
+    {
+      "text": "your",
+      "start": 13.721,
+      "duration": 0.077
+    },
+    {
+      "text": "permission",
+      "start": 13.809,
+      "duration": 0.384
+    },
+    {
+      "text": "before",
+      "start": 14.204,
+      "duration": 0.373
+    },
+    {
+      "text": "every",
+      "start": 14.61,
+      "duration": 0.23
+    },
+    {
+      "text": "risky",
+      "start": 14.851,
+      "duration": 0.285
+    },
+    {
+      "text": "command",
+      "start": 15.147,
+      "duration": 0.384
+    },
+    {
+      "text": "or",
+      "start": 15.553,
+      "duration": 0.088
+    },
+    {
+      "text": "diff",
+      "start": 15.651,
+      "duration": 0.362
+    },
+    {
+      "text": "Plug",
+      "start": 16.044,
+      "duration": 0.274
+    },
+    {
+      "text": "in",
+      "start": 16.329,
+      "duration": 0.088
+    },
+    {
+      "text": "Claude",
+      "start": 16.427,
+      "duration": 0.384
+    },
+    {
+      "text": "OpenAI",
+      "start": 17.151,
+      "duration": 0.559
+    },
+    {
+      "text": "or",
+      "start": 17.929,
+      "duration": 0.077
+    },
+    {
+      "text": "local",
+      "start": 18.017,
+      "duration": 0.241
+    },
+    {
+      "text": "models",
+      "start": 18.269,
+      "duration": 0.439
+    },
+    {
+      "text": "Free",
+      "start": 19.02,
+      "duration": 0.439
+    },
+    {
+      "text": "and",
+      "start": 19.513,
+      "duration": 0.132
+    },
+    {
+      "text": "open",
+      "start": 19.656,
+      "duration": 0.197
+    },
+    {
+      "text": "source",
+      "start": 19.864,
+      "duration": 0.417
+    },
+    {
+      "text": "Comment",
+      "start": 20.309,
+      "duration": 0.373
+    },
+    {
+      "text": "CLINE",
+      "start": 20.693,
+      "duration": 0.362
+    },
+    {
+      "text": "and",
+      "start": 21.12,
+      "duration": 0.099
+    },
+    {
+      "text": "I'll",
+      "start": 21.23,
+      "duration": 0.088
+    },
+    {
+      "text": "DM",
+      "start": 21.329,
+      "duration": 0.296
+    },
+    {
+      "text": "you",
+      "start": 21.636,
+      "duration": 0.066
+    },
+    {
+      "text": "the",
+      "start": 21.713,
+      "duration": 0.066
+    },
+    {
+      "text": "extension",
+      "start": 21.789,
+      "duration": 0.504
+    }
+  ]
+}

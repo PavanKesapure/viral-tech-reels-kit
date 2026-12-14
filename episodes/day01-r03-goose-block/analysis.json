@@ -1,0 +1,33 @@
+{
+  "video": "output/day01-r03-goose-block-final.mp4",
+  "duration_s": 22.7,
+  "scores": {
+    "total": 95,
+    "hook": 25,
+    "pacing": 20,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 3.82,
+    "hook_words": 5,
+    "beat_count": 15,
+    "avg_beat_s": 1.51,
+    "max_beat_s": 2.69,
+    "surface_switch_ratio": 0.93,
+    "unique_svg_assets": 23,
+    "gsap_tweens": 119,
+    "lufs": -14.3,
+    "true_peak_db": -1.48,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [
+    "Long static beat detected (2.69s > 2.5s)"
+  ],
+  "recommendations": [
+    "Split any >2.4s beat into two micro-beats or add mid-beat GSAP motion"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Block just open-sourced their internal AI engineer. Meet Goose.",
+      "anchors": [
+        { "word": "Block", "occ": 0, "caption": "Block open-sourced their AI agent." },
+        { "word": "Meet", "occ": 0, "caption": "Meet Goose." }
+      ]
+    },
+    {
+      "text": "It runs right in your terminal, connects to any MCP tool, writes code, and executes full workflows automatically.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Runs in your terminal," },
+        { "word": "connects", "occ": 0, "caption": "connects to MCP tools," },
+        { "word": "writes", "occ": 0, "caption": "writes real code," },
+        { "word": "and", "occ": 0, "caption": "and runs full workflows." }
+      ]
+    },
+    {
+      "text": "Unlike locked-in cloud agents, Goose works with Claude, OpenAI, or local Ollama on your laptop.",
+      "anchors": [
+        { "word": "Unlike", "occ": 0, "caption": "Zero cloud lock-in." },
+        { "word": "Goose", "occ": 0, "caption": "Use Claude, OpenAI," },
+        { "word": "or", "occ": 0, "caption": "or local Ollama offline." }
+      ]
+    },
+    {
+      "text": "Add extensions for GitHub, Docker, and Postgres in seconds.",
+      "anchors": [
+        { "word": "Add", "occ": 0, "caption": "Plug in GitHub," },
+        { "word": "Docker", "occ": 0, "caption": "Docker, and Postgres" },
+        { "word": "in", "occ": 0, "caption": "in seconds." }
+      ]
+    },
+    {
+      "text": "One curl install. Apache two licensed and completely free.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One curl install." },
+        { "word": "Apache", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment GOOSE for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment GOOSE — I'll DM you the repo." }
+      ]
+    }
+  ]
+}

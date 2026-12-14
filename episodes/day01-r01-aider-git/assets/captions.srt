@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:02,617
+Stop copy-pasting from ChatGPT.
+
+2
+00:00:02,617 --> 00:00:03,198
+Meet Aider.
+
+3
+00:00:03,198 --> 00:00:05,386
+Chatbots forget your codebase.
+
+4
+00:00:05,386 --> 00:00:07,227
+Aider maps your entire repo,
+
+5
+00:00:07,227 --> 00:00:08,265
+edits multiple files
+
+6
+00:00:08,265 --> 00:00:09,281
+in one prompt,
+
+7
+00:00:09,281 --> 00:00:10,878
+auto-commits to Git.
+
+8
+00:00:10,878 --> 00:00:11,972
+Runs your tests
+
+9
+00:00:11,972 --> 00:00:13,915
+and fixes its own bugs.
+
+10
+00:00:13,915 --> 00:00:15,043
+Works with Claude,
+
+11
+00:00:15,043 --> 00:00:16,750
+DeepSeek, or local Ollama.
+
+12
+00:00:16,750 --> 00:00:17,807
+Zero vendor lock-in.
+
+13
+00:00:17,807 --> 00:00:19,041
+One pip install.
+
+14
+00:00:19,041 --> 00:00:20,935
+Free. Open source.
+
+15
+00:00:20,935 --> 00:00:23,175
+Comment AIDER — I'll DM you the repo.

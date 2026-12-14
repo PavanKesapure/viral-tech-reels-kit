@@ -39,3 +39,8 @@
 - **Mistake**: Showing a hardcoded date and 9:41 clock above the DM notification looked dated and cluttered the CTA phone card
 - **Fix**: Removed .ios-clock (.ios-date and .ios-time) from ios_dm_cta_html in scripts/reel_shell.py
 - **Rule**: Keep the Beat 15 DM CTA phone card focused solely on the DM notification preview and Comment CTA pill without date or clock
+
+### [2026-12-14] (day01-r01-aider-git) Keep Beat 1 motion active across 0-1.5s and cap every beat <=2.2s
+- **Mistake**: Beat 1 entrance finished at 0.53s (hook_motion_delta 2.57 < 3.0) and one beat hit 2.62s
+- **Fix**: Add continuous 0.05-1.45s bob/sweep tweens in Beat 1 and place tighter WordBoundary anchors
+- **Rule**: Target hook_motion_delta >= 5.0 and max_beat_s <= 2.2s in every reel

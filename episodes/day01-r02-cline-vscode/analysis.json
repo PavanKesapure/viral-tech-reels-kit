@@ -1,0 +1,33 @@
+{
+  "video": "output/day01-r02-cline-vscode-final.mp4",
+  "duration_s": 22.7,
+  "scores": {
+    "total": 95,
+    "hook": 25,
+    "pacing": 20,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 3.01,
+    "hook_words": 4,
+    "beat_count": 14,
+    "avg_beat_s": 1.62,
+    "max_beat_s": 2.98,
+    "surface_switch_ratio": 0.85,
+    "unique_svg_assets": 25,
+    "gsap_tweens": 110,
+    "lufs": -14.2,
+    "true_peak_db": -1.49,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [
+    "Long static beat detected (2.98s > 2.5s)"
+  ],
+  "recommendations": [
+    "Split any >2.4s beat into two micro-beats or add mid-beat GSAP motion"
+  ]
+}

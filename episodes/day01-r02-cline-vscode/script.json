@@ -1,0 +1,52 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "gap": 0.08,
+  "tail_pad": 0.40,
+  "sentences": [
+    {
+      "text": "Turn VS Code into an autonomous engineer with Cline.",
+      "anchors": [
+        { "word": "Turn", "occ": 0, "caption": "Turn VS Code autonomous." },
+        { "word": "with", "occ": 0, "caption": "Meet Cline." }
+      ]
+    },
+    {
+      "text": "Unlike normal autocomplete, Cline plans tasks, creates files, runs terminal commands, and fixes build errors on its own.",
+      "anchors": [
+        { "word": "Unlike", "occ": 0, "caption": "Not just autocomplete." },
+        { "word": "Cline", "occ": 0, "caption": "Cline plans every step," },
+        { "word": "creates", "occ": 0, "caption": "creates real files," },
+        { "word": "runs", "occ": 0, "caption": "runs terminal commands," },
+        { "word": "and", "occ": 0, "caption": "and fixes build errors." }
+      ]
+    },
+    {
+      "text": "It even opens a real browser to click buttons and verify your UI.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Opens a real browser" },
+        { "word": "to", "occ": 0, "caption": "and tests your UI." }
+      ]
+    },
+    {
+      "text": "Best part? It asks your permission before every risky command or diff.",
+      "anchors": [
+        { "word": "Best", "occ": 0, "caption": "Human-in-the-loop safety." },
+        { "word": "before", "occ": 0, "caption": "Approve every diff." }
+      ]
+    },
+    {
+      "text": "Plug in Claude, OpenAI, or local models. Free and open source.",
+      "anchors": [
+        { "word": "Plug", "occ": 0, "caption": "Any model. Your API key." },
+        { "word": "Free", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment CLINE and I'll DM you the extension.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment CLINE — I'll DM you the link." }
+      ]
+    }
+  ]
+}

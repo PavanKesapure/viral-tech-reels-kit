@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:02,259
+Turn VS Code autonomous.
+
+2
+00:00:02,259 --> 00:00:02,758
+Meet Cline.
+
+3
+00:00:02,758 --> 00:00:04,370
+Not just autocomplete.
+
+4
+00:00:04,370 --> 00:00:05,631
+Cline plans every step,
+
+5
+00:00:05,631 --> 00:00:06,585
+creates real files,
+
+6
+00:00:06,585 --> 00:00:07,846
+runs terminal commands,
+
+7
+00:00:07,846 --> 00:00:09,324
+and fixes build errors.
+
+8
+00:00:09,324 --> 00:00:10,673
+Opens a real browser
+
+9
+00:00:10,673 --> 00:00:12,371
+and tests your UI.
+
+10
+00:00:12,371 --> 00:00:14,174
+Human-in-the-loop safety.
+
+11
+00:00:14,174 --> 00:00:16,014
+Approve every diff.
+
+12
+00:00:16,014 --> 00:00:18,990
+Any model. Your API key.
+
+13
+00:00:18,990 --> 00:00:20,279
+Free. Open source.
+
+14
+00:00:20,279 --> 00:00:22,612
+Comment CLINE — I'll DM you the link.

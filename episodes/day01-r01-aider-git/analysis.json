@@ -1,0 +1,35 @@
+{
+  "video": "output/day01-r01-aider-git-final.mp4",
+  "duration_s": 23.2,
+  "scores": {
+    "total": 87,
+    "hook": 17,
+    "pacing": 20,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 2.57,
+    "hook_words": 4,
+    "beat_count": 15,
+    "avg_beat_s": 1.55,
+    "max_beat_s": 2.62,
+    "surface_switch_ratio": 0.71,
+    "unique_svg_assets": 24,
+    "gsap_tweens": 118,
+    "lufs": -14.0,
+    "true_peak_db": -1.45,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [
+    "Low 0-1.5s hook visual motion delta (2.57 < 3.0)",
+    "Long static beat detected (2.62s > 2.5s)"
+  ],
+  "recommendations": [
+    "Add immediate entrance motion (scale/slide/orbit) at t=0.05s in Beat 1",
+    "Split any >2.4s beat into two micro-beats or add mid-beat GSAP motion"
+  ]
+}
