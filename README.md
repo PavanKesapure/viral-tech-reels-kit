@@ -218,7 +218,9 @@ viral-tech-reels-kit/
 │   ├── music/ & sfx/                   # Lo-fi tech bed + 24 CC0 UI/whoosh/riser/impact WAVs
 │   └── vendor/gsap.min.js              # Offline GSAP runtime
 ├── docs/media/                         # Animated README demo GIF + showcase strips
-├── episodes/context-mode/              # Golden working 15-beat reference episode
+├── episodes/
+│   ├── context-mode/                   # Golden 15-beat example (mksglu/context-mode)
+│   └── shannon-pentester/              # High-motion SVGL/Lucide example (KeygraphHQ/shannon)
 ├── references/                         # Studied @itsflxkzy grammar + contact sheets
 ├── scripts/
 │   ├── voice_timeline.py               # Continuous edge-tts + WordBoundary mapper

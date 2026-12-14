@@ -17,6 +17,7 @@ Alternate surfaces across beat groups so the viewer's eye resets every 2–3 sec
 - Headlines: `y: 28 -> 0`, `opacity: 0 -> 1` (`0.26s`, `power3.out`) + `.hl` pop `scale: 0.84 -> 1` (`0.30s`, `back.out(2.2)`).
 - UI cards: `y: 40 -> 0`, `scale: 0.93 -> 1`, `0.26–0.34s` — fast enough to settle inside `0.8s–1.3s` beats.
 - Micro-interactions inside beats: animated cursor moving & clicking toggles/buttons, progress meters filling, chat bubbles popping sequentially, stamped badges (`scale: 1.85 -> 1`) slamming on key claims, seeded confetti on payoff beats.
+- High-motion asset-rich polish (see `episodes/shannon-pentester/build.py`): continuous camera micro-zoom (`scale: 1 -> 1.032` on `#bi<N>`), live ticking numeric counters, self-drawing SVG sparklines (`stroke-dashoffset`), floating SVGL/Lucide orbit chips (`data-layout-allow-overlap`), laser code scans (`z-index: 1` behind `<pre data-layout-allow-occlusion>`), and elastic card micro-shake on stamp slams.
 - Never tween `display`, `visibility`, or `autoAlpha` on `.clip` elements (`HyperFrames` manages `.clip` visibility from `data-start` and `data-duration`).
 - Always pass `immediateRender: false` on repeated `tl.fromTo("#pavanPop", ...)` calls after the first one so `seek(0)` stays clean.
 

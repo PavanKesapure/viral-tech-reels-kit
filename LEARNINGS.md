@@ -29,3 +29,8 @@
 ---
 
 ## Agent-Logged Retrospectives (Newest Below)
+
+### [2026-12-13] (shannon-pentester) Layer animated scanlines behind code text and avoid translucent coral pills
+- **Mistake**: Animated laser bar above <pre> triggered text_occluded, and white text on rgba(255,253,248,0.20) over coral scored 2.42:1 contrast
+- **Fix**: Put scan beam at z-index: 1 behind <pre data-layout-allow-occlusion> (z-index: 2) and switched pills on coral to solid #1C1C21 or #B91C1C
+- **Rule**: Always place moving overlays behind text with data-layout-allow-occlusion and use solid high-contrast badges (>=3:1) over coral backgrounds

@@ -56,6 +56,17 @@ class TestViralReelsKit(unittest.TestCase):
         self.assertTrue((ROOT / "assets" / "character" / "character.json").is_file())
         self.assertTrue((ROOT / "assets" / "character" / "incoming" / "DROP_YOUR_CHARACTER_HERE.md").is_file())
 
+    def test_shannon_pentester_builds_valid_composition(self) -> None:
+        ep = ROOT / "episodes" / "shannon-pentester"
+        r = subprocess.run([sys.executable, str(ep / "build.py")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (ep / "index.html").read_text(encoding="utf-8")
+        tl = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(tl["beats"]), 15)
+        self.assertIn("assets/logos/claude-ai-icon.svg", html)
+        self.assertIn("assets/icons/shield-check.svg", html)
+        self.assertIn("InstrumentSerif", html)
+
     def test_swap_character_single_mode_in_memory(self) -> None:
         sys.path.insert(0, str(ROOT / "scripts"))
         import reel_shell
