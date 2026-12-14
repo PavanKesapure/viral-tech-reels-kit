@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Give any AI agent real eyes and hands on the web.",
+      "anchors": [
+        { "word": "Give", "occ": 0, "caption": "Give AI real eyes" },
+        { "word": "hands", "occ": 0, "caption": "and hands on the web." }
+      ]
+    },
+    {
+      "text": "Meet Browser-Use. It launches Chromium, reads every button on the page, and clicks through workflows like a human.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Browser-Use." },
+        { "word": "launches", "occ": 0, "caption": "Launches real Chromium," },
+        { "word": "reads", "occ": 0, "caption": "maps every button," },
+        { "word": "and", "occ": 0, "caption": "and clicks like a human." }
+      ]
+    },
+    {
+      "text": "No brittle CSS selectors that break every time a site updates.",
+      "anchors": [
+        { "word": "No", "occ": 0, "caption": "No brittle CSS selectors" },
+        { "word": "every", "occ": 0, "caption": "that break on redesigns." }
+      ]
+    },
+    {
+      "text": "Book flights, fill job forms, or scrape live dashboards in ten lines of Python.",
+      "anchors": [
+        { "word": "Book", "occ": 0, "caption": "Book flights & fill forms," },
+        { "word": "or", "occ": 0, "caption": "or scrape live dashboards" },
+        { "word": "in", "occ": 0, "caption": "in 10 lines of Python." }
+      ]
+    },
+    {
+      "text": "Works with Claude, GPT-4o, Gemini, or local Ollama. Free and open source.",
+      "anchors": [
+        { "word": "Works", "occ": 0, "caption": "Works with Claude," },
+        { "word": "Gemini", "occ": 0, "caption": "Gemini, or local Ollama." },
+        { "word": "Free", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment BROWSER for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment BROWSER — I'll DM the repo." }
+      ]
+    }
+  ]
+}

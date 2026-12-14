@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:02,472
+Stop feeding messy HTML.
+
+2
+00:00:02,472 --> 00:00:03,595
+Meet Crawl4AI.
+
+3
+00:00:03,595 --> 00:00:05,138
+Old scrapers dump
+
+4
+00:00:05,138 --> 00:00:07,128
+megabytes of noisy HTML
+
+5
+00:00:07,128 --> 00:00:08,329
+and burn your tokens.
+
+6
+00:00:08,329 --> 00:00:10,807
+Renders full JS,
+
+7
+00:00:10,807 --> 00:00:11,742
+strips the junk,
+
+8
+00:00:11,742 --> 00:00:13,514
+outputs clean Markdown
+
+9
+00:00:13,514 --> 00:00:14,267
+in milliseconds.
+
+10
+00:00:14,267 --> 00:00:15,858
+Need tables or prices?
+
+11
+00:00:15,858 --> 00:00:17,390
+Structured JSON output
+
+12
+00:00:17,390 --> 00:00:18,793
+with zero CSS selectors.
+
+13
+00:00:18,793 --> 00:00:20,885
+Runs in Docker or Python.
+
+14
+00:00:20,885 --> 00:00:22,713
+Free. Open source.
+
+15
+00:00:22,713 --> 00:00:24,213
+Comment CRAWL — I'll DM the repo.

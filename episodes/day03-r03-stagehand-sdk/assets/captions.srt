@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:01,809
+Playwright scripts break weekly.
+
+2
+00:00:01,809 --> 00:00:02,631
+Meet Stagehand.
+
+3
+00:00:02,631 --> 00:00:04,685
+Playwright + AI hybrid.
+
+4
+00:00:04,685 --> 00:00:06,305
+3 simple primitives:
+
+5
+00:00:06,305 --> 00:00:08,076
+act, extract, observe.
+
+6
+00:00:08,076 --> 00:00:09,793
+Plain English clicks,
+
+7
+00:00:09,793 --> 00:00:11,108
+typed Zod schemas,
+
+8
+00:00:11,108 --> 00:00:12,611
+preview before running.
+
+9
+00:00:12,611 --> 00:00:15,002
+Caches every AI step.
+
+10
+00:00:15,002 --> 00:00:16,820
+Repeat runs cost $0.
+
+11
+00:00:16,820 --> 00:00:18,151
+One npm install.
+
+12
+00:00:18,151 --> 00:00:19,825
+TypeScript & Python.
+
+13
+00:00:19,825 --> 00:00:20,845
+Free. Open source.
+
+14
+00:00:20,845 --> 00:00:22,389
+Comment STAGE — I'll DM the repo.

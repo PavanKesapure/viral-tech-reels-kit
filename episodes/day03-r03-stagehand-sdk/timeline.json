@@ -1,0 +1,391 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 22.389,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Playwright scripts break weekly.",
+      "duration": 1.809
+    },
+    {
+      "start": 1.809,
+      "text": "Meet Stagehand.",
+      "duration": 0.822
+    },
+    {
+      "start": 2.631,
+      "text": "Playwright + AI hybrid.",
+      "duration": 2.054
+    },
+    {
+      "start": 4.685,
+      "text": "3 simple primitives:",
+      "duration": 1.62
+    },
+    {
+      "start": 6.305,
+      "text": "act, extract, observe.",
+      "duration": 1.771
+    },
+    {
+      "start": 8.076,
+      "text": "Plain English clicks,",
+      "duration": 1.717
+    },
+    {
+      "start": 9.793,
+      "text": "typed Zod schemas,",
+      "duration": 1.315
+    },
+    {
+      "start": 11.108,
+      "text": "preview before running.",
+      "duration": 1.503
+    },
+    {
+      "start": 12.611,
+      "text": "Caches every AI step.",
+      "duration": 2.391
+    },
+    {
+      "start": 15.002,
+      "text": "Repeat runs cost $0.",
+      "duration": 1.818
+    },
+    {
+      "start": 16.82,
+      "text": "One npm install.",
+      "duration": 1.331
+    },
+    {
+      "start": 18.151,
+      "text": "TypeScript & Python.",
+      "duration": 1.674
+    },
+    {
+      "start": 19.825,
+      "text": "Free. Open source.",
+      "duration": 1.02
+    },
+    {
+      "start": 20.845,
+      "text": "Comment STAGE \u2014 I'll DM the repo.",
+      "duration": 1.544
+    }
+  ],
+  "words": [
+    {
+      "text": "Playwright",
+      "start": 0.03,
+      "duration": 0.402
+    },
+    {
+      "text": "scripts",
+      "start": 0.443,
+      "duration": 0.293
+    },
+    {
+      "text": "break",
+      "start": 0.747,
+      "duration": 0.228
+    },
+    {
+      "text": "every",
+      "start": 1.052,
+      "duration": 0.196
+    },
+    {
+      "text": "week",
+      "start": 1.258,
+      "duration": 0.272
+    },
+    {
+      "text": "Meet",
+      "start": 1.839,
+      "duration": 0.217
+    },
+    {
+      "text": "Stagehand",
+      "start": 2.067,
+      "duration": 0.565
+    },
+    {
+      "text": "It",
+      "start": 2.661,
+      "duration": 0.163
+    },
+    {
+      "text": "mixes",
+      "start": 2.835,
+      "duration": 0.293
+    },
+    {
+      "text": "deterministic",
+      "start": 3.139,
+      "duration": 0.652
+    },
+    {
+      "text": "Playwright",
+      "start": 3.802,
+      "duration": 0.402
+    },
+    {
+      "text": "code",
+      "start": 4.215,
+      "duration": 0.315
+    },
+    {
+      "text": "with",
+      "start": 4.563,
+      "duration": 0.141
+    },
+    {
+      "text": "three",
+      "start": 4.715,
+      "duration": 0.217
+    },
+    {
+      "text": "simple",
+      "start": 4.943,
+      "duration": 0.326
+    },
+    {
+      "text": "AI",
+      "start": 5.28,
+      "duration": 0.228
+    },
+    {
+      "text": "primitives",
+      "start": 5.519,
+      "duration": 0.5
+    },
+    {
+      "text": "act",
+      "start": 6.335,
+      "duration": 0.25
+    },
+    {
+      "text": "extract",
+      "start": 6.867,
+      "duration": 0.467
+    },
+    {
+      "text": "and",
+      "start": 7.574,
+      "duration": 0.065
+    },
+    {
+      "text": "observe",
+      "start": 7.65,
+      "duration": 0.424
+    },
+    {
+      "text": "Write",
+      "start": 8.106,
+      "duration": 0.228
+    },
+    {
+      "text": "plain",
+      "start": 8.345,
+      "duration": 0.25
+    },
+    {
+      "text": "English",
+      "start": 8.649,
+      "duration": 0.261
+    },
+    {
+      "text": "to",
+      "start": 8.921,
+      "duration": 0.076
+    },
+    {
+      "text": "click",
+      "start": 9.008,
+      "duration": 0.261
+    },
+    {
+      "text": "buttons",
+      "start": 9.28,
+      "duration": 0.38
+    },
+    {
+      "text": "pull",
+      "start": 9.823,
+      "duration": 0.152
+    },
+    {
+      "text": "typed",
+      "start": 9.986,
+      "duration": 0.261
+    },
+    {
+      "text": "Zod",
+      "start": 10.258,
+      "duration": 0.217
+    },
+    {
+      "text": "schemas",
+      "start": 10.486,
+      "duration": 0.5
+    },
+    {
+      "text": "and",
+      "start": 11.138,
+      "duration": 0.098
+    },
+    {
+      "text": "preview",
+      "start": 11.247,
+      "duration": 0.359
+    },
+    {
+      "text": "actions",
+      "start": 11.617,
+      "duration": 0.413
+    },
+    {
+      "text": "before",
+      "start": 12.041,
+      "duration": 0.326
+    },
+    {
+      "text": "running",
+      "start": 12.377,
+      "duration": 0.272
+    },
+    {
+      "text": "Even",
+      "start": 12.641,
+      "duration": 0.261
+    },
+    {
+      "text": "better",
+      "start": 12.913,
+      "duration": 0.315
+    },
+    {
+      "text": "Stagehand",
+      "start": 13.543,
+      "duration": 0.5
+    },
+    {
+      "text": "caches",
+      "start": 14.054,
+      "duration": 0.391
+    },
+    {
+      "text": "AI",
+      "start": 14.456,
+      "duration": 0.228
+    },
+    {
+      "text": "steps",
+      "start": 14.695,
+      "duration": 0.326
+    },
+    {
+      "text": "so",
+      "start": 15.032,
+      "duration": 0.152
+    },
+    {
+      "text": "repeat",
+      "start": 15.195,
+      "duration": 0.315
+    },
+    {
+      "text": "runs",
+      "start": 15.522,
+      "duration": 0.207
+    },
+    {
+      "text": "cost",
+      "start": 15.739,
+      "duration": 0.326
+    },
+    {
+      "text": "zero",
+      "start": 16.076,
+      "duration": 0.228
+    },
+    {
+      "text": "tokens",
+      "start": 16.315,
+      "duration": 0.5
+    },
+    {
+      "text": "One",
+      "start": 16.85,
+      "duration": 0.228
+    },
+    {
+      "text": "npm",
+      "start": 17.089,
+      "duration": 0.348
+    },
+    {
+      "text": "install",
+      "start": 17.448,
+      "duration": 0.424
+    },
+    {
+      "text": "TypeScript",
+      "start": 18.181,
+      "duration": 0.576
+    },
+    {
+      "text": "and",
+      "start": 18.789,
+      "duration": 0.087
+    },
+    {
+      "text": "Python",
+      "start": 18.887,
+      "duration": 0.446
+    },
+    {
+      "text": "ready",
+      "start": 19.344,
+      "duration": 0.283
+    },
+    {
+      "text": "MIT",
+      "start": 19.855,
+      "duration": 0.402
+    },
+    {
+      "text": "licensed",
+      "start": 20.268,
+      "duration": 0.565
+    },
+    {
+      "text": "Comment",
+      "start": 20.875,
+      "duration": 0.391
+    },
+    {
+      "text": "STAGE",
+      "start": 21.277,
+      "duration": 0.283
+    },
+    {
+      "text": "for",
+      "start": 21.571,
+      "duration": 0.098
+    },
+    {
+      "text": "the",
+      "start": 21.679,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 21.766,
+      "duration": 0.37
+    }
+  ]
+}

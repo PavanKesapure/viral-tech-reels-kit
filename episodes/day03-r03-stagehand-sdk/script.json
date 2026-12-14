@@ -1,0 +1,52 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Playwright scripts break every week. Meet Stagehand.",
+      "anchors": [
+        { "word": "Playwright", "occ": 0, "caption": "Playwright scripts break weekly." },
+        { "word": "Meet", "occ": 0, "caption": "Meet Stagehand." }
+      ]
+    },
+    {
+      "text": "It mixes deterministic Playwright code with three simple AI primitives: act, extract, and observe.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Playwright + AI hybrid." },
+        { "word": "three", "occ": 0, "caption": "3 simple primitives:" },
+        { "word": "act", "occ": 0, "caption": "act, extract, observe." }
+      ]
+    },
+    {
+      "text": "Write plain English to click buttons, pull typed Zod schemas, and preview actions before running.",
+      "anchors": [
+        { "word": "Write", "occ": 0, "caption": "Plain English clicks," },
+        { "word": "pull", "occ": 0, "caption": "typed Zod schemas," },
+        { "word": "and", "occ": 0, "caption": "preview before running." }
+      ]
+    },
+    {
+      "text": "Even better: Stagehand caches AI steps so repeat runs cost zero tokens.",
+      "anchors": [
+        { "word": "Even", "occ": 0, "caption": "Caches every AI step." },
+        { "word": "so", "occ": 0, "caption": "Repeat runs cost $0." }
+      ]
+    },
+    {
+      "text": "One npm install. TypeScript and Python ready, MIT licensed.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One npm install." },
+        { "word": "TypeScript", "occ": 0, "caption": "TypeScript & Python." },
+        { "word": "MIT", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment STAGE for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment STAGE — I'll DM the repo." }
+      ]
+    }
+  ]
+}

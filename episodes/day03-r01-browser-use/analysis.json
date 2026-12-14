@@ -1,0 +1,33 @@
+{
+  "video": "output/day03-r01-browser-use-final.mp4",
+  "duration_s": 22.3,
+  "scores": {
+    "total": 95,
+    "hook": 25,
+    "pacing": 20,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 4.05,
+    "hook_words": 4,
+    "beat_count": 15,
+    "avg_beat_s": 1.49,
+    "max_beat_s": 2.62,
+    "surface_switch_ratio": 1.0,
+    "unique_svg_assets": 22,
+    "gsap_tweens": 119,
+    "lufs": -14.3,
+    "true_peak_db": -1.49,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [
+    "Long static beat detected (2.62s > 2.5s)"
+  ],
+  "recommendations": [
+    "Split any >2.4s beat into two micro-beats or add mid-beat GSAP motion"
+  ]
+}

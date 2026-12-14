@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:01,565
+Give AI real eyes
+
+2
+00:00:01,565 --> 00:00:02,400
+and hands on the web.
+
+3
+00:00:02,400 --> 00:00:03,753
+Meet Browser-Use.
+
+4
+00:00:03,753 --> 00:00:04,774
+Launches real Chromium,
+
+5
+00:00:04,774 --> 00:00:06,274
+maps every button,
+
+6
+00:00:06,274 --> 00:00:07,878
+and clicks like a human.
+
+7
+00:00:07,878 --> 00:00:09,845
+No brittle CSS selectors
+
+8
+00:00:09,845 --> 00:00:11,074
+that break on redesigns.
+
+9
+00:00:11,074 --> 00:00:12,791
+Book flights & fill forms,
+
+10
+00:00:12,791 --> 00:00:13,944
+or scrape live dashboards
+
+11
+00:00:13,944 --> 00:00:15,123
+in 10 lines of Python.
+
+12
+00:00:15,123 --> 00:00:17,742
+Works with Claude,
+
+13
+00:00:17,742 --> 00:00:19,366
+Gemini, or local Ollama.
+
+14
+00:00:19,366 --> 00:00:20,657
+Free. Open source.
+
+15
+00:00:20,657 --> 00:00:22,245
+Comment BROWSER — I'll DM the repo.

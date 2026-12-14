@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop feeding messy HTML to your AI. Meet Crawl4AI.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop feeding messy HTML." },
+        { "word": "Meet", "occ": 0, "caption": "Meet Crawl4AI." }
+      ]
+    },
+    {
+      "text": "Normal scrapers dump megabytes of noisy divs, navbars, and ads that burn your token budget.",
+      "anchors": [
+        { "word": "Normal", "occ": 0, "caption": "Old scrapers dump" },
+        { "word": "noisy", "occ": 0, "caption": "megabytes of noisy HTML" },
+        { "word": "that", "occ": 0, "caption": "and burn your tokens." }
+      ]
+    },
+    {
+      "text": "Crawl4AI renders JavaScript pages, strips the junk, and outputs clean LLM-ready Markdown in milliseconds.",
+      "anchors": [
+        { "word": "Crawl4AI", "occ": 0, "caption": "Renders full JS," },
+        { "word": "strips", "occ": 0, "caption": "strips the junk," },
+        { "word": "and", "occ": 0, "caption": "outputs clean Markdown" },
+        { "word": "in", "occ": 0, "caption": "in milliseconds." }
+      ]
+    },
+    {
+      "text": "Need tables or prices? Extract structured JSON with zero CSS selectors.",
+      "anchors": [
+        { "word": "Need", "occ": 0, "caption": "Need tables or prices?" },
+        { "word": "Extract", "occ": 0, "caption": "Structured JSON output" },
+        { "word": "zero", "occ": 0, "caption": "with zero CSS selectors." }
+      ]
+    },
+    {
+      "text": "Runs locally in Docker or Python. Completely free and open source.",
+      "anchors": [
+        { "word": "Runs", "occ": 0, "caption": "Runs in Docker or Python." },
+        { "word": "Completely", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment CRAWL for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment CRAWL — I'll DM the repo." }
+      ]
+    }
+  ]
+}
