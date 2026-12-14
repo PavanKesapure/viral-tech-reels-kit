@@ -1,0 +1,52 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Your AI forgets everything the moment you close the tab.",
+      "anchors": [
+        { "word": "Your", "occ": 0, "caption": "Your AI forgets everything" },
+        { "word": "the", "occ": 0, "caption": "when you close the tab." }
+      ]
+    },
+    {
+      "text": "Meet Mem0. It gives any LLM a persistent memory layer that learns from every chat.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Mem0." },
+        { "word": "gives", "occ": 0, "caption": "Persistent AI memory" },
+        { "word": "that", "occ": 0, "caption": "that learns every chat." }
+      ]
+    },
+    {
+      "text": "Instead of stuffing huge histories, Mem0 stores only key facts and recalls them fast.",
+      "anchors": [
+        { "word": "Instead", "occ": 0, "caption": "Stop stuffing huge histories." },
+        { "word": "Mem0", "occ": 0, "caption": "Mem0 stores key facts" },
+        { "word": "and", "occ": 0, "caption": "and recalls them fast." }
+      ]
+    },
+    {
+      "text": "Ninety percent lower token costs and twenty-six percent higher accuracy.",
+      "anchors": [
+        { "word": "Ninety", "occ": 0, "caption": "90% lower token costs." },
+        { "word": "and", "occ": 0, "caption": "26% higher accuracy." }
+      ]
+    },
+    {
+      "text": "Plug into OpenAI, Claude, or LangGraph in three lines. Apache two open source.",
+      "anchors": [
+        { "word": "Plug", "occ": 0, "caption": "Plug into OpenAI," },
+        { "word": "in", "occ": 0, "caption": "or LangGraph in 3 lines." },
+        { "word": "Apache", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment MEM0 for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment MEM0 — I'll DM the repo." }
+      ]
+    }
+  ]
+}

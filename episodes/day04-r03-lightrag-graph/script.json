@@ -1,0 +1,51 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Vector search misses the big picture.",
+      "anchors": [
+        { "word": "Vector", "occ": 0, "caption": "Vector search misses" },
+        { "word": "big", "occ": 0, "caption": "the big picture." }
+      ]
+    },
+    {
+      "text": "Meet LightRAG. It builds a live knowledge graph from your docs.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet LightRAG." },
+        { "word": "builds", "occ": 0, "caption": "Builds a knowledge graph" },
+        { "word": "from", "occ": 0, "caption": "from your documents." }
+      ]
+    },
+    {
+      "text": "Instead of flat chunks, LightRAG links entities and relationships automatically.",
+      "anchors": [
+        { "word": "Instead", "occ": 0, "caption": "No more flat chunks." },
+        { "word": "LightRAG", "occ": 0, "caption": "Links entities & relations" },
+        { "word": "automatically", "occ": 0, "caption": "automatically." }
+      ]
+    },
+    {
+      "text": "Ten times fewer tokens than GraphRAG with instant incremental updates.",
+      "anchors": [
+        { "word": "Ten", "occ": 0, "caption": "10x fewer tokens" },
+        { "word": "with", "occ": 0, "caption": "and instant updates." }
+      ]
+    },
+    {
+      "text": "One pip install. MIT licensed and open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One pip install." },
+        { "word": "MIT", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment LIGHTRAG for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment LIGHTRAG — I'll DM the repo." }
+      ]
+    }
+  ]
+}

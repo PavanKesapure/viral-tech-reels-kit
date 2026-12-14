@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:01,380
+Stop letting broken PDFs
+
+2
+00:00:01,380 --> 00:00:02,513
+ruin your RAG pipeline.
+
+3
+00:00:02,513 --> 00:00:04,300
+Meet Docling.
+
+4
+00:00:04,300 --> 00:00:05,615
+Parses complex tables,
+
+5
+00:00:05,615 --> 00:00:06,778
+multi-column PDFs,
+
+6
+00:00:06,778 --> 00:00:07,900
+and scanned docs locally.
+
+7
+00:00:07,900 --> 00:00:09,346
+No more garbled text.
+
+8
+00:00:09,346 --> 00:00:11,107
+Exports clean Markdown
+
+9
+00:00:11,107 --> 00:00:12,946
+HTML & structured JSON.
+
+10
+00:00:12,946 --> 00:00:15,218
+Runs offline with OCR.
+
+11
+00:00:15,218 --> 00:00:17,169
+Built-in OCR. $0 fees.
+
+12
+00:00:17,169 --> 00:00:18,369
+One pip install.
+
+13
+00:00:18,369 --> 00:00:20,238
+Free. Open source.
+
+14
+00:00:20,238 --> 00:00:21,834
+Comment DOCLING — I'll DM the repo.

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+
+      @font-face { font-family: "Grotesk"; src: url("assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype"); font-weight: 300 700; }
+      @font-face { font-family: "Sans"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 400 700; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+
+      :root {
+        --cream: #F4F1EA;
+        --coral: #D9684B;
+        --ink: #141414;
+        --dark: #141414;
+        --muted: #7C766B;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--coral); font-family: "Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      .prog { position: absolute; left: 96px; right: 96px; top: 186px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.22); z-index: 65; overflow: hidden; pointer-events: none; }
+      .prog i { display: block; width: 100%; height: 100%; background: #FFFDF8; transform-origin: left center; }
+
+      .beat { position: absolute; inset: 0; z-index: 10; }
+      .bg-tex { position: absolute; inset: 0; pointer-events: none; }
+
+      .surf-coral { background: radial-gradient(circle at 50% 30%, #E47659 0%, #D45F42 100%); color: #FFFDF8; }
+      .surf-cream { background: var(--cream); color: var(--ink); }
+      .surf-cream .bg-tex {
+        background-image: radial-gradient(rgba(20,20,20,0.16) 1.6px, transparent 1.7px);
+        background-size: 28px 28px; background-position: 8px 12px;
+      }
+      .surf-dark { background: radial-gradient(circle at 50% 44%, #261C19 0%, #141414 70%); color: #F5F2EA; }
+      .surf-lock { background: radial-gradient(circle at 50% 44%, #3D231A 0%, #161413 56%, #0D0D0E 100%); color: #FFFDF8; }
+
+      .beat-inner { position: absolute; inset: 0; z-index: 15; }
+
+      .hl-title {
+        position: absolute; left: 80px; width: 920px; top: 236px; text-align: center;
+        font-family: "Sans", sans-serif; font-weight: 700; font-size: 70px;
+        line-height: 1.12; letter-spacing: -0.035em;
+      }
+      .hl-title .hl {
+        display: inline-block; padding: 4px 20px 8px; border-radius: 16px;
+        transform: rotate(-1.2deg); margin-left: 4px;
+      }
+      .surf-coral .hl-title .hl { background: #FFFDF8; color: #D45F42; }
+      .surf-cream .hl-title .hl { background: var(--coral); color: #FFFDF8; }
+      .surf-dark .hl-title .hl, .surf-lock .hl-title .hl { background: var(--coral); color: #FFFDF8; }
+
+      .stage { position: absolute; left: 96px; width: 888px; top: 410px; height: 830px; display: flex; align-items: flex-start; justify-content: center; }
+
+      .ui-card {
+        width: 100%; background: #FFFDF8; color: var(--ink); border-radius: 32px;
+        border: 1.5px solid rgba(20,20,20,0.10);
+        box-shadow: 0 36px 78px rgba(18,12,8,0.24), 0 2px 0 rgba(255,255,255,0.9) inset;
+      }
+      .dark-card {
+        width: 100%; background: #1C1C21; color: #F5F2EA; border-radius: 32px;
+        border: 1.5px solid rgba(255,255,255,0.12);
+        box-shadow: 0 36px 80px rgba(0,0,0,0.50);
+      }
+      .cursor-ptr { position: absolute; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+
+      /* DM CTA Phone Card */
+      .b15-phone {
+        width: 100%; background: rgba(24,22,22,0.92); border: 2px solid rgba(255,255,255,0.16);
+        border-radius: 44px; padding: 30px 36px 46px; margin-top: 44px;
+        display: flex; flex-direction: column; align-items: center; gap: 34px;
+        box-shadow: 0 38px 90px rgba(0,0,0,0.55);
+      }
+      .ios-notch { width: 170px; height: 28px; border-radius: 999px; background: #0B0B0C; }
+      .ios-notif { width: 100%; background: rgba(46,42,40,0.92); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 28px; padding: 26px; box-shadow: 0 22px 48px rgba(0,0,0,0.4); }
+      .ios-nrow { display: flex; align-items: center; gap: 18px; }
+      .ios-ava { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; border: 2px solid var(--coral); }
+      .ios-ntxt { flex: 1; }
+      .ios-nhead { display: flex; justify-content: space-between; font-size: 27px; }
+      .ios-nhead span { color: rgba(255,255,255,0.55); font-size: 23px; }
+      .ios-nmsg { font-size: 30px; color: #EAE5D9; margin-top: 4px; }
+      .ios-preview { margin-top: 18px; background: #FFFDF8; color: var(--ink); border-radius: 18px; padding: 20px 24px; }
+      .ios-ptop { font-family: "Mono", monospace; font-size: 26px; font-weight: 700; color: var(--coral); }
+      .ios-psub { font-size: 24px; color: #524E46; margin-top: 4px; font-weight: 600; }
+      .cta-pill { background: var(--coral); color: #FFFDF8; font-size: 36px; font-weight: 700; padding: 20px 42px; border-radius: 999px; box-shadow: 0 20px 44px rgba(217,104,75,0.45); }
+
+      /* Presenter bottom-center */
+      .presenter { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 670px; height: 670px; z-index: 45; pointer-events: none; }
+      .pavan-rig, .pavan-pop { position: relative; width: 100%; height: 100%; }
+      .pavan-pose { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 18px 34px rgba(0,0,0,0.28)); }
+
+      .grain { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply; }
+
+
+      .ico-w { width: 28px; height: 28px; filter: brightness(0) invert(1); flex: none; }
+      .ico-d { width: 26px; height: 26px; flex: none; }
+      .ico-o { width: 28px; height: 28px; filter: invert(53%) sepia(56%) saturate(1352%) hue-rotate(334deg) brightness(91%) contrast(91%); flex: none; }
+      .ico-g { width: 28px; height: 28px; filter: invert(64%) sepia(52%) saturate(585%) hue-rotate(96deg) brightness(92%) contrast(92%); flex: none; }
+      .ico-r { width: 28px; height: 28px; filter: invert(32%) sepia(93%) saturate(3012%) hue-rotate(347deg) brightness(90%) contrast(96%); flex: none; }
+
+      .b1-stage { position: relative; width: 888px; height: 470px; display: flex; align-items: center; justify-content: center; }
+      .b1-ring { position: absolute; width: 450px; height: 450px; border-radius: 50%; border: 4px dashed rgba(255,253,248,0.42); }
+      .b1-hero { width: 800px; background: #141418; border-radius: 30px; padding: 36px 40px; color: #FFFDF8; box-shadow: 0 30px 64px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 22px; z-index: 2; }
+      .b1-top { display: flex; align-items: center; gap: 12px; font-size: 26px; color: #D4D4D8; }
+      .b1-tag { margin-left: auto; padding: 6px 14px; border-radius: 999px; background: #D9684B; color: #FFFDF8; font-size: 19px; font-weight: 800; }
+      .b1-cmd { font-family: "Mono", monospace; font-size: 25px; font-weight: 700; color: #4ADE80; }
+      .b1-meter { width: 100%; height: 18px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+      .b1-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #D9684B, #FBBF24, #4ADE80); transform-origin: left center; }
+      .b1-sub { display: flex; align-items: center; gap: 12px; font-size: 25px; color: #E4E4E7; font-weight: 600; }
+      .chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px; background: #FFFDF8; color: #141414; font-size: 25px; font-weight: 800; box-shadow: 0 14px 30px rgba(0,0,0,0.22); z-index: 3; }
+      .chip img { width: 26px; height: 26px; }
+      .cl { top: 14px; left: 24px; }
+      .cr { bottom: 14px; right: 24px; }
+
+      .tall-card { min-height: 380px; padding: 38px 42px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+      .center-card { align-items: center; text-align: center; }
+      .row-top, .d-hdr { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; }
+      .lg-ico { width: 42px; height: 42px; }
+      .tag-blk { margin-left: auto; padding: 8px 18px; border-radius: 999px; background: #141414; color: #FFFDF8; font-size: 20px; font-weight: 800; }
+      .big-stat { display: flex; align-items: center; gap: 20px; font-family: "Condensed", sans-serif; font-size: 88px; font-weight: 800; line-height: 1; }
+      .stat-ico { width: 64px; height: 64px; filter: invert(53%) sepia(56%) saturate(1352%) hue-rotate(334deg) brightness(91%) contrast(91%); }
+      .sub-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .sub-grid div { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: #F4EFE4; font-size: 25px; font-weight: 700; }
+
+      .d-step { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: rgba(255,255,255,0.07); font-size: 27px; font-weight: 600; }
+      .d-step.light { background: #F4EFE4; color: #141414; }
+      .term-l { font-family: "Mono", monospace; font-size: 26px; color: #E4E4E7; padding: 18px 22px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+      .term-ok { display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 800; color: #4ADE80; }
+
+      .bar-row { display: flex; align-items: center; gap: 18px; font-size: 25px; font-weight: 700; }
+      .bar-row > span { width: 150px; flex: none; }
+      .bar-trk { flex: 1; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.1); overflow: hidden; padding: 4px; }
+      .bar-f { height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 14px; font-weight: 800; color: #FFFDF8; }
+      .bar-f.red { background: #EF4444; }
+      .bar-f.grn { background: #22C55E; }
+      .gh-big { width: 78px; height: 78px; }
+      .gh-name { font-size: 46px; font-weight: 800; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-layout-allow-overflow data-composition-id="main" data-start="0" data-duration="16.912" data-width="1080" data-height="1920" data-fps="30">
+      <div class="prog" id="progTrack" data-layout-allow-safe-zone><i id="progFill"></i></div>
+      
+      <section class="beat surf-coral clip" id="b1" data-start="0.0" data-duration="1.043" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi1">
+          <h1 class="hl-title" id="ht1" data-layout-allow-safe-zone>Vector search <span class="hl">misses</span></h1>
+          <div class="stage" id="st1" data-layout-allow-safe-zone>
+            <div class="b1-stage">
+              <div class="b1-ring" id="b1ring"></div>
+              <div class="b1-hero" id="b1hero">
+                <div class="b1-top"><img class="ico-w" src="assets/icons/share-2.svg" alt=""/><span>HKUDS / <b>LightRAG</b></span><span class="b1-tag">GRAPHRAG</span></div>
+                <div class="b1-cmd">rag.query("How do A &amp; B connect?", mode="hybrid")</div>
+                <div class="b1-meter"><div class="b1-fill" id="b1fill"></div></div>
+                <div class="b1-sub"><img class="ico-g" src="assets/icons/zap.svg" alt=""/><span>Dual-level graph + vector retrieval</span></div>
+              </div>
+              <div class="chip cl" id="b1c1" data-layout-allow-overlap><img src="assets/icons/sparkles.svg" alt=""/>10x Cheaper</div>
+              <div class="chip cr" id="b1c2" data-layout-allow-overlap><img src="assets/logos/python.svg" alt=""/>Fast Graph</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b2" data-start="1.043" data-duration="0.605" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi2">
+          <h1 class="hl-title" id="ht2" data-layout-allow-safe-zone>the <span class="hl">big picture.</span></h1>
+          <div class="stage" id="st2" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b2card">
+              <div class="d-hdr"><img class="ico-r" src="assets/icons/circle-x.svg" alt=""/><span>Naive RAG Blind Spot</span></div>
+              <div class="d-step"><img class="ico-r" src="assets/icons/bug.svg" alt=""/>Top-K chunks miss cross-document links</div>
+              <div class="d-step"><img class="ico-r" src="assets/icons/flame.svg" alt=""/>Fails on multi-hop global questions</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b3" data-start="1.648" data-duration="1.32" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi3">
+          <h1 class="hl-title" id="ht3" data-layout-allow-safe-zone>Meet <span class="hl">LightRAG.</span></h1>
+          <div class="stage" id="st3" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b3card">
+              <div class="row-top"><img class="lg-ico" src="assets/logos/github_light.svg" alt=""/><span>HKUDS / <b>LightRAG</b></span><span class="tag-blk">MIT</span></div>
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/star.svg" alt=""/><span>16,000+ Stars</span></div>
+              <div class="sub-grid"><div><img class="ico-d" src="assets/icons/share-2.svg" alt=""/>Simple &amp; Fast GraphRAG</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b4" data-start="2.968" data-duration="1.13" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi4">
+          <h1 class="hl-title" id="ht4" data-layout-allow-safe-zone>Builds a <span class="hl">knowledge graph</span></h1>
+          <div class="stage" id="st4" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b4card">
+              <div class="d-hdr"><img class="ico-o" src="assets/icons/share-2.svg" alt=""/><span>Entity &rarr; Edge Index</span></div>
+              <div class="d-step"><img class="ico-g" src="assets/icons/check.svg" alt=""/>[Auth Service] &mdash;depends_on&rarr; [Redis]</div>
+              <div class="d-step"><img class="ico-g" src="assets/icons/check.svg" alt=""/>[Redis] &mdash;configured_in&rarr; [deploy.yaml]</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b5" data-start="4.098" data-duration="0.707" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi5">
+          <h1 class="hl-title" id="ht5" data-layout-allow-safe-zone>from your <span class="hl">documents.</span></h1>
+          <div class="stage" id="st5" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b5card">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/file-code.svg" alt=""/><span>Any Input Format</span></div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/check.svg" alt=""/>PDFs, Markdown, Codebases &amp; CSVs</div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/check.svg" alt=""/>Built-in Web UI &amp; Graph Visualizer</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b6" data-start="4.805" data-duration="1.315" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi6">
+          <h1 class="hl-title" id="ht6" data-layout-allow-safe-zone>No more <span class="hl">flat chunks.</span></h1>
+          <div class="stage" id="st6" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b6card">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/layers.svg" alt=""/><span>Dual-Level Retrieval</span></div>
+              <div class="d-step light"><img class="ico-d" src="assets/icons/search.svg" alt=""/>Low-level: exact entity &amp; fact lookup</div>
+              <div class="d-step light"><img class="ico-d" src="assets/icons/globe.svg" alt=""/>High-level: broad thematic reasoning</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b7" data-start="6.12" data-duration="1.869" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi7">
+          <h1 class="hl-title" id="ht7" data-layout-allow-safe-zone>Links <span class="hl">entities</span> &amp; relations</h1>
+          <div class="stage" id="st7" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b7card">
+              <div class="d-hdr"><img class="ico-g" src="assets/icons/database.svg" alt=""/><span>Hybrid Vector + Graph</span></div>
+              <div class="term-l">await rag.ainsert(docs)</div>
+              <div class="term-ok"><img class="ico-g" src="assets/icons/circle-check.svg" alt=""/>Deduplicates entities automatically</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b8" data-start="7.989" data-duration="0.671" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi8">
+          <h1 class="hl-title" id="ht8" data-layout-allow-safe-zone><span class="hl">automatically.</span></h1>
+          <div class="stage" id="st8" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card" id="b8card">
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/sparkles.svg" alt=""/><span>Zero Manual</span></div>
+              <div class="sub-grid"><div><img class="ico-d" src="assets/icons/check.svg" alt=""/>Works with OpenAI, Gemini &amp; Ollama</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b9" data-start="8.66" data-duration="2.044" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi9">
+          <h1 class="hl-title" id="ht9" data-layout-allow-safe-zone><span class="hl">10x fewer</span> tokens</h1>
+          <div class="stage" id="st9" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b9card">
+              <div class="d-hdr"><img class="ico-o" src="assets/icons/chart-bar.svg" alt=""/><span>Query Token Cost</span></div>
+              <div class="bar-row"><span>GraphRAG</span><div class="bar-trk"><div class="bar-f red" style="width:92%">610K tok</div></div></div>
+              <div class="bar-row"><span>LightRAG</span><div class="bar-trk"><div class="bar-f grn" id="b9bar" style="width:20%">100 tok</div></div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b10" data-start="10.704" data-duration="1.424" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi10">
+          <h1 class="hl-title" id="ht10" data-layout-allow-safe-zone>and <span class="hl">instant updates.</span></h1>
+          <div class="stage" id="st10" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card" id="b10card">
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/refresh-cw.svg" alt=""/><span>Incremental</span></div>
+              <div class="sub-grid"><div><img class="ico-d" src="assets/icons/zap.svg" alt=""/>Add new docs without rebuilding the whole graph</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b11" data-start="12.128" data-duration="1.2" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi11">
+          <h1 class="hl-title" id="ht11" data-layout-allow-safe-zone>One <span class="hl">pip install.</span></h1>
+          <div class="stage" id="st11" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b11card">
+              <div class="d-hdr"><img class="ico-g" src="assets/icons/terminal.svg" alt=""/><span>Quickstart</span></div>
+              <div class="term-l">$ pip install lightrag-hku</div>
+              <div class="term-ok"><img class="ico-g" src="assets/icons/rocket.svg" alt=""/>Includes REST API server + Web UI</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b12" data-start="13.328" data-duration="1.868" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi12">
+          <h1 class="hl-title" id="ht12" data-layout-allow-safe-zone>Free. <span class="hl">Open source.</span></h1>
+          <div class="stage" id="st12" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card" id="b12card">
+              <img class="gh-big" src="assets/logos/github_light.svg" alt=""/>
+              <div class="gh-name">HKUDS / LightRAG</div>
+              <div class="sub-grid">
+                <div><img class="ico-d" src="assets/icons/star.svg" alt=""/>16K+ Stars</div>
+                <div><img class="ico-d" src="assets/icons/shield-check.svg" alt=""/>MIT License</div>
+              </div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b13" data-start="15.196" data-duration="1.716" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi13">
+          <h1 class="hl-title" id="ht13" data-layout-allow-safe-zone>Comment <span class="hl">&ldquo;LIGHTRAG&rdquo;</span></h1>
+          <div class="stage" id="st13" data-layout-allow-safe-zone>
+            <div class="b15-phone" id="b15phone">
+              <div class="ios-notch"></div>
+              <div class="ios-notif" id="b15notif">
+                <div class="ios-nrow">
+                  <img class="ios-ava" src="assets/character/avatar.png" alt="@pvntypo"/>
+                  <div class="ios-ntxt">
+                    <div class="ios-nhead"><b>@pvntypo</b><span>now</span></div>
+                    <div class="ios-nmsg">here&rsquo;s the LightRAG GitHub link</div>
+                  </div>
+                </div>
+                <div class="ios-preview">
+                  <div class="ios-ptop">HKUDS / LightRAG</div>
+                  <div class="ios-psub">github.com/HKUDS/LightRAG &middot; Fast GraphRAG framework</div>
+                </div>
+              </div>
+              <div class="cta-pill" id="b15cta">Comment <b>&ldquo;LIGHTRAG&rdquo;</b></div>
+            </div></div>
+        </div>
+      </section>
+
+      <div class="presenter" id="presenter" data-layout-allow-overflow>
+        <div class="pavan-rig" id="pavanRig">
+          <div class="pavan-pop" id="pavanPop">
+            <img class="pavan-pose" id="pose_point_up" src="assets/character/point_up.png" alt="Presenter pointing up" />
+            <img class="pavan-pose" id="pose_shocked" src="assets/character/shocked.png" alt="Presenter shocked" />
+            <img class="pavan-pose" id="pose_thinking" src="assets/character/thinking.png" alt="Presenter thinking" />
+            <img class="pavan-pose" id="pose_explain" src="assets/character/explain.png" alt="Presenter explaining" />
+            <img class="pavan-pose" id="pose_celebrate" src="assets/character/celebrate.png" alt="Presenter celebrating" />
+          </div>
+        </div>
+      </div>
+
+      <audio id="voice" data-start="0" data-duration="16.912" data-track-index="5" src="assets/voice.wav"></audio>
+      <audio id="bgm" data-start="0" data-duration="16.912" data-track-index="6" data-volume="0.11" src="assets/music.wav"></audio>
+      <audio id="sfx1" data-start="0.03" data-duration="0.25" data-track-index="7" data-volume="0.32" src="assets/sfx/whoosh-fast-soft.wav"></audio>
+      <audio id="sfx2" data-start="1.043" data-duration="0.567" data-track-index="7" data-volume="0.3" src="assets/sfx/notification-error-soft.wav"></audio>
+      <audio id="sfx3" data-start="1.648" data-duration="1.145" data-track-index="7" data-volume="0.3" src="assets/sfx/impact-deep-firm.wav"></audio>
+      <audio id="sfx4" data-start="2.968" data-duration="0.019" data-track-index="7" data-volume="0.28" src="assets/sfx/click-button-firm.wav"></audio>
+      <audio id="sfx5" data-start="4.098" data-duration="0.04" data-track-index="7" data-volume="0.28" src="assets/sfx/pop-small-in.wav"></audio>
+      <audio id="sfx6" data-start="4.805" data-duration="0.223" data-track-index="7" data-volume="0.28" src="assets/sfx/swish-soft.wav"></audio>
+      <audio id="sfx7" data-start="6.12" data-duration="0.09" data-track-index="7" data-volume="0.28" src="assets/sfx/keyboard-return-firm.wav"></audio>
+      <audio id="sfx8" data-start="7.989" data-duration="0.06" data-track-index="7" data-volume="0.28" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx9" data-start="8.66" data-duration="1.145" data-track-index="7" data-volume="0.3" src="assets/sfx/impact-deep-firm.wav"></audio>
+      <audio id="sfx10" data-start="10.704" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx11" data-start="12.128" data-duration="0.089" data-track-index="7" data-volume="0.28" src="assets/sfx/keyboard-letter-soft.wav"></audio>
+      <audio id="sfx12" data-start="13.328" data-duration="1.19" data-track-index="7" data-volume="0.26" src="assets/sfx/riser-1s-soft.wav"></audio>
+      <audio id="sfx13" data-start="15.196" data-duration="0.328" data-track-index="7" data-volume="0.34" src="assets/sfx/notification-attention-soft.wav"></audio>
+
+      <svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)" opacity="0.12"/></svg>
+    </div>
+    <script>
+            const gsap = window.gsap;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const D = 16.912;
+      tl.fromTo("#progFill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+      tl.to("#pavanRig", { y: -8, duration: 0.95, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 0.95) - 1), yoyo: true }, 0);
+      gsap.set(["#pose_shocked", "#pose_thinking", "#pose_explain", "#pose_celebrate"], { autoAlpha: 0 });
+      gsap.set("#pose_point_up", { autoAlpha: 1 });
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 0.0);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 0.0);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 1.043);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 1.043);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 1.043);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 1.043);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)" }, 1.043);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 1.648);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 1.648);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 1.648);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 2.968);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 2.968);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 2.968);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 2.968);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 2.968);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 4.098);
+      tl.set("#pose_point_up", { autoAlpha: 1 }, 4.098);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 4.098);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 4.098);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 4.098);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 4.805);
+      tl.set("#pose_thinking", { autoAlpha: 1 }, 4.805);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 4.805);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 4.805);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 4.805);
+      tl.set("#pose_thinking", { autoAlpha: 0 }, 6.12);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 6.12);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 6.12);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 6.12);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 6.12);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 7.989);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 7.989);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 7.989);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 7.989);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 7.989);
+      tl.set("#pose_celebrate", { autoAlpha: 0 }, 8.66);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 8.66);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 8.66);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 8.66);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 8.66);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 10.704);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 10.704);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 10.704);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 10.704);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 10.704);
+      tl.set("#pose_celebrate", { autoAlpha: 0 }, 12.128);
+      tl.set("#pose_point_up", { autoAlpha: 1 }, 12.128);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 12.128);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 12.128);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 12.128);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 13.328);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 13.328);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 13.328);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 13.328);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 13.328);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 15.196);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 15.196);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 15.196);
+      tl.fromTo("#ht1", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 0.0);
+      tl.fromTo("#ht1 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 0.06);
+      tl.fromTo("#ht2", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 1.043);
+      tl.fromTo("#ht2 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 1.103);
+      tl.fromTo("#ht3", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 1.648);
+      tl.fromTo("#ht3 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 1.708);
+      tl.fromTo("#ht4", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 2.968);
+      tl.fromTo("#ht4 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 3.028);
+      tl.fromTo("#ht5", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 4.098);
+      tl.fromTo("#ht5 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 4.158);
+      tl.fromTo("#ht6", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 4.805);
+      tl.fromTo("#ht6 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 4.865);
+      tl.fromTo("#ht7", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 6.12);
+      tl.fromTo("#ht7 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 6.18);
+      tl.fromTo("#ht8", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 7.989);
+      tl.fromTo("#ht8 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 8.049);
+      tl.fromTo("#ht9", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 8.66);
+      tl.fromTo("#ht9 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 8.72);
+      tl.fromTo("#ht10", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 10.704);
+      tl.fromTo("#ht10 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 10.764);
+      tl.fromTo("#ht11", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 12.128);
+      tl.fromTo("#ht11 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 12.188);
+      tl.fromTo("#ht12", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 13.328);
+      tl.fromTo("#ht12 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 13.388);
+      tl.fromTo("#ht13", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 15.196);
+      tl.fromTo("#ht13 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 15.256);
+      
+      tl.fromTo("#b1hero", { y: 55, scale: 0.85, opacity: 0.7 }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: "back.out(1.6)" }, 0.02);
+      tl.fromTo("#b1fill", { scaleX: 0.05 }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0.04);
+      tl.fromTo("#b1ring", { scale: 0.65, rotation: 0 }, { scale: 1.18, rotation: 180, duration: 1.45, ease: "power1.inOut" }, 0.02);
+      tl.fromTo("#b1c1", { x: -60, y: 20 }, { x: 0, y: -12, duration: 0.9, ease: "sine.inOut" }, 0.1);
+      tl.fromTo("#b1c2", { x: 60, y: -20 }, { x: 0, y: 12, duration: 0.9, ease: "sine.inOut" }, 0.2);
+
+      tl.fromTo("#b2card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 1.043);
+      tl.fromTo("#b3card", { y: 24, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.22 }, 1.648);
+      tl.fromTo("#b4card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 2.968);
+      tl.fromTo("#b5card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 4.098);
+      tl.fromTo("#b6card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 4.805);
+      tl.fromTo("#b7card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 6.12);
+      tl.fromTo("#b8card", { y: 24, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.22 }, 7.989);
+      tl.fromTo("#b9card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 8.66);
+      tl.fromTo("#b9bar", { scaleX: 1.8, transformOrigin: "left center" }, { scaleX: 1, duration: 0.45 }, 8.76);
+      tl.fromTo("#b10card", { y: 24, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.22 }, 10.704);
+      tl.fromTo("#b11card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 12.128);
+      tl.fromTo("#b12card", { y: 24, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.22 }, 13.328);
+      tl.fromTo("#b15phone", { y: 38, scale: 0.93, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.5)" }, 15.196);
+      tl.fromTo("#b15cta", { scale: 0.88, opacity: 0.85 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 15.336);
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

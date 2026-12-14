@@ -1,0 +1,52 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop letting broken PDFs ruin your RAG pipeline.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop letting broken PDFs" },
+        { "word": "ruin", "occ": 0, "caption": "ruin your RAG pipeline." }
+      ]
+    },
+    {
+      "text": "Meet Docling from IBM. It parses complex tables, multi-column layouts, and scanned docs locally.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Docling." },
+        { "word": "parses", "occ": 0, "caption": "Parses complex tables," },
+        { "word": "multi-column", "occ": 0, "caption": "multi-column PDFs," },
+        { "word": "and", "occ": 0, "caption": "and scanned docs locally." }
+      ]
+    },
+    {
+      "text": "Instead of garbled text, Docling exports clean Markdown, HTML, and structured JSON.",
+      "anchors": [
+        { "word": "Instead", "occ": 0, "caption": "No more garbled text." },
+        { "word": "Docling", "occ": 0, "caption": "Exports clean Markdown" },
+        { "word": "HTML", "occ": 0, "caption": "HTML & structured JSON." }
+      ]
+    },
+    {
+      "text": "Runs offline on CPU or GPU with built-in OCR and zero cloud fees.",
+      "anchors": [
+        { "word": "Runs", "occ": 0, "caption": "Runs offline with OCR." },
+        { "word": "built-in", "occ": 0, "caption": "Built-in OCR. $0 fees." }
+      ]
+    },
+    {
+      "text": "One pip install. MIT licensed and open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One pip install." },
+        { "word": "MIT", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment DOCLING for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment DOCLING — I'll DM the repo." }
+      ]
+    }
+  ]
+}

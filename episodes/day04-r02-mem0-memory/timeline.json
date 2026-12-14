@@ -1,0 +1,416 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 22.188,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Your AI forgets everything",
+      "duration": 1.087
+    },
+    {
+      "start": 1.087,
+      "text": "when you close the tab.",
+      "duration": 1.23
+    },
+    {
+      "start": 2.317,
+      "text": "Meet Mem0.",
+      "duration": 1.547
+    },
+    {
+      "start": 3.864,
+      "text": "Persistent AI memory",
+      "duration": 2.055
+    },
+    {
+      "start": 5.919,
+      "text": "that learns every chat.",
+      "duration": 1.137
+    },
+    {
+      "start": 7.056,
+      "text": "Stop stuffing huge histories.",
+      "duration": 1.793
+    },
+    {
+      "start": 8.849,
+      "text": "Mem0 stores key facts",
+      "duration": 1.968
+    },
+    {
+      "start": 10.817,
+      "text": "and recalls them fast.",
+      "duration": 1.059
+    },
+    {
+      "start": 11.876,
+      "text": "90% lower token costs.",
+      "duration": 1.521
+    },
+    {
+      "start": 13.397,
+      "text": "26% higher accuracy.",
+      "duration": 1.912
+    },
+    {
+      "start": 15.309,
+      "text": "Plug into OpenAI,",
+      "duration": 2.391
+    },
+    {
+      "start": 17.7,
+      "text": "or LangGraph in 3 lines.",
+      "duration": 1.015
+    },
+    {
+      "start": 18.715,
+      "text": "Free. Open source.",
+      "duration": 1.41
+    },
+    {
+      "start": 20.125,
+      "text": "Comment MEM0 \u2014 I'll DM the repo.",
+      "duration": 2.063
+    }
+  ],
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.03,
+      "duration": 0.207
+    },
+    {
+      "text": "AI",
+      "start": 0.247,
+      "duration": 0.217
+    },
+    {
+      "text": "forgets",
+      "start": 0.476,
+      "duration": 0.293
+    },
+    {
+      "text": "everything",
+      "start": 0.791,
+      "duration": 0.315
+    },
+    {
+      "text": "the",
+      "start": 1.117,
+      "duration": 0.054
+    },
+    {
+      "text": "moment",
+      "start": 1.182,
+      "duration": 0.293
+    },
+    {
+      "text": "you",
+      "start": 1.487,
+      "duration": 0.076
+    },
+    {
+      "text": "close",
+      "start": 1.573,
+      "duration": 0.283
+    },
+    {
+      "text": "the",
+      "start": 1.867,
+      "duration": 0.087
+    },
+    {
+      "text": "tab",
+      "start": 1.965,
+      "duration": 0.326
+    },
+    {
+      "text": "Meet",
+      "start": 2.346,
+      "duration": 0.239
+    },
+    {
+      "text": "Mem0",
+      "start": 2.618,
+      "duration": 0.804
+    },
+    {
+      "text": "It",
+      "start": 3.731,
+      "duration": 0.152
+    },
+    {
+      "text": "gives",
+      "start": 3.894,
+      "duration": 0.239
+    },
+    {
+      "text": "any",
+      "start": 4.177,
+      "duration": 0.196
+    },
+    {
+      "text": "LLM",
+      "start": 4.383,
+      "duration": 0.424
+    },
+    {
+      "text": "a",
+      "start": 4.818,
+      "duration": 0.054
+    },
+    {
+      "text": "persistent",
+      "start": 4.883,
+      "duration": 0.478
+    },
+    {
+      "text": "memory",
+      "start": 5.373,
+      "duration": 0.315
+    },
+    {
+      "text": "layer",
+      "start": 5.699,
+      "duration": 0.239
+    },
+    {
+      "text": "that",
+      "start": 5.949,
+      "duration": 0.141
+    },
+    {
+      "text": "learns",
+      "start": 6.101,
+      "duration": 0.217
+    },
+    {
+      "text": "from",
+      "start": 6.329,
+      "duration": 0.141
+    },
+    {
+      "text": "every",
+      "start": 6.525,
+      "duration": 0.174
+    },
+    {
+      "text": "chat",
+      "start": 6.71,
+      "duration": 0.348
+    },
+    {
+      "text": "Instead",
+      "start": 7.086,
+      "duration": 0.38
+    },
+    {
+      "text": "of",
+      "start": 7.477,
+      "duration": 0.065
+    },
+    {
+      "text": "stuffing",
+      "start": 7.553,
+      "duration": 0.326
+    },
+    {
+      "text": "huge",
+      "start": 7.89,
+      "duration": 0.261
+    },
+    {
+      "text": "histories",
+      "start": 8.162,
+      "duration": 0.522
+    },
+    {
+      "text": "Mem0",
+      "start": 8.879,
+      "duration": 0.685
+    },
+    {
+      "text": "stores",
+      "start": 9.575,
+      "duration": 0.38
+    },
+    {
+      "text": "only",
+      "start": 9.977,
+      "duration": 0.228
+    },
+    {
+      "text": "key",
+      "start": 10.216,
+      "duration": 0.174
+    },
+    {
+      "text": "facts",
+      "start": 10.401,
+      "duration": 0.435
+    },
+    {
+      "text": "and",
+      "start": 10.847,
+      "duration": 0.12
+    },
+    {
+      "text": "recalls",
+      "start": 10.977,
+      "duration": 0.326
+    },
+    {
+      "text": "them",
+      "start": 11.314,
+      "duration": 0.109
+    },
+    {
+      "text": "fast",
+      "start": 11.434,
+      "duration": 0.446
+    },
+    {
+      "text": "Ninety",
+      "start": 11.906,
+      "duration": 0.304
+    },
+    {
+      "text": "percent",
+      "start": 12.221,
+      "duration": 0.326
+    },
+    {
+      "text": "lower",
+      "start": 12.558,
+      "duration": 0.207
+    },
+    {
+      "text": "token",
+      "start": 12.775,
+      "duration": 0.293
+    },
+    {
+      "text": "costs",
+      "start": 13.079,
+      "duration": 0.337
+    },
+    {
+      "text": "and",
+      "start": 13.427,
+      "duration": 0.098
+    },
+    {
+      "text": "twenty-six",
+      "start": 13.536,
+      "duration": 0.489
+    },
+    {
+      "text": "percent",
+      "start": 14.036,
+      "duration": 0.359
+    },
+    {
+      "text": "higher",
+      "start": 14.406,
+      "duration": 0.348
+    },
+    {
+      "text": "accuracy",
+      "start": 14.764,
+      "duration": 0.543
+    },
+    {
+      "text": "Plug",
+      "start": 15.339,
+      "duration": 0.25
+    },
+    {
+      "text": "into",
+      "start": 15.599,
+      "duration": 0.163
+    },
+    {
+      "text": "OpenAI",
+      "start": 15.773,
+      "duration": 0.587
+    },
+    {
+      "text": "Claude",
+      "start": 16.578,
+      "duration": 0.391
+    },
+    {
+      "text": "or",
+      "start": 17.241,
+      "duration": 0.043
+    },
+    {
+      "text": "LangGraph",
+      "start": 17.295,
+      "duration": 0.424
+    },
+    {
+      "text": "in",
+      "start": 17.73,
+      "duration": 0.076
+    },
+    {
+      "text": "three",
+      "start": 17.817,
+      "duration": 0.207
+    },
+    {
+      "text": "lines",
+      "start": 18.034,
+      "duration": 0.402
+    },
+    {
+      "text": "Apache",
+      "start": 18.745,
+      "duration": 0.478
+    },
+    {
+      "text": "two",
+      "start": 19.234,
+      "duration": 0.196
+    },
+    {
+      "text": "open",
+      "start": 19.441,
+      "duration": 0.239
+    },
+    {
+      "text": "source",
+      "start": 19.691,
+      "duration": 0.424
+    },
+    {
+      "text": "Comment",
+      "start": 20.155,
+      "duration": 0.424
+    },
+    {
+      "text": "MEM0",
+      "start": 20.623,
+      "duration": 0.728
+    },
+    {
+      "text": "for",
+      "start": 21.362,
+      "duration": 0.109
+    },
+    {
+      "text": "the",
+      "start": 21.481,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 21.568,
+      "duration": 0.38
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:01,087
+Your AI forgets everything
+
+2
+00:00:01,087 --> 00:00:02,317
+when you close the tab.
+
+3
+00:00:02,317 --> 00:00:03,864
+Meet Mem0.
+
+4
+00:00:03,864 --> 00:00:05,919
+Persistent AI memory
+
+5
+00:00:05,919 --> 00:00:07,056
+that learns every chat.
+
+6
+00:00:07,056 --> 00:00:08,849
+Stop stuffing huge histories.
+
+7
+00:00:08,849 --> 00:00:10,817
+Mem0 stores key facts
+
+8
+00:00:10,817 --> 00:00:11,876
+and recalls them fast.
+
+9
+00:00:11,876 --> 00:00:13,397
+90% lower token costs.
+
+10
+00:00:13,397 --> 00:00:15,309
+26% higher accuracy.
+
+11
+00:00:15,309 --> 00:00:17,700
+Plug into OpenAI,
+
+12
+00:00:17,700 --> 00:00:18,715
+or LangGraph in 3 lines.
+
+13
+00:00:18,715 --> 00:00:20,125
+Free. Open source.
+
+14
+00:00:20,125 --> 00:00:22,188
+Comment MEM0 — I'll DM the repo.
