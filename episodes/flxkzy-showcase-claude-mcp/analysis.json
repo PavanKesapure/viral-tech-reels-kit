@@ -10,14 +10,14 @@
     "cta_discipline": 10
   },
   "metrics": {
-    "hook_motion_delta": 3.92,
+    "hook_motion_delta": 3.69,
     "hook_words": 5,
     "beat_count": 12,
     "avg_beat_s": 1.56,
     "max_beat_s": 2.37,
     "surface_switch_ratio": 1.0,
-    "unique_svg_assets": 19,
-    "gsap_tweens": 105,
+    "unique_svg_assets": 21,
+    "gsap_tweens": 112,
     "lufs": -14.3,
     "true_peak_db": -1.5,
     "onset_delay_s": 0.0,

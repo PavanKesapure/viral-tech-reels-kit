@@ -11,7 +11,7 @@
     "status": "PASS"
   },
   "signals": {
-    "mean_frame_delta": 40.4,
+    "mean_frame_delta": 40.36,
     "distinct_eases": [
       "back.out(1.5)",
       "back.out(1.6)",
@@ -26,7 +26,7 @@
       "power3.out",
       "sine.inOut"
     ],
-    "gsap_tweens": 61,
+    "gsap_tweens": 68,
     "has_halftone_wipe": true,
     "surface_switch_ratio": 1.0
   }

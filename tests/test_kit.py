@@ -104,6 +104,28 @@ class TestViralReelsKit(unittest.TestCase):
         for tok in (".handle-pill", ".part-pill", ".k-setup", ".k-stamp", ".halftone-wipe", ".spotlight"):
             self.assertIn(tok, reel_shell.BASE_CSS)
 
+    def test_prop_assets_and_new_logos_exist(self) -> None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import prop_assets
+        self.assertIn(".prop-macbook", prop_assets.PROP_CSS)
+        self.assertIn("prop-macbook", prop_assets.macbook_frame("<div>hi</div>"))
+        self.assertIn("prop-browser", prop_assets.browser_window("https://example.com", "<p>ok</p>"))
+        self.assertIn("prop-folder", prop_assets.folder_prop("DOCS"))
+        self.assertIn("VERIFIED", prop_assets.stamp_badge("VERIFIED"))
+        self.assertIn("<svg", prop_assets.cable_connector())
+        self.assertIn("85%", prop_assets.analog_gauge(85))
+        self.assertIn("prop-cursor", prop_assets.cursor_pointer())
+        self.assertIn("prop-confetti", prop_assets.confetti_burst())
+        new_logos = [
+            "ollama.svg", "huggingface.svg", "vercel.svg", "supabase.svg",
+            "tailwindcss.svg", "postgresql.svg", "stripe.svg", "vscode.svg",
+            "n8n.svg", "langchain.svg", "apple.svg", "anthropic_icon.svg",
+        ]
+        for name in new_logos:
+            p = ROOT / "assets" / "logos" / name
+            self.assertTrue(p.is_file(), f"Missing logo: {name}")
+            self.assertIn("<svg", p.read_text(encoding="utf-8", errors="ignore"))
+
 
 if __name__ == "__main__":
     unittest.main()
