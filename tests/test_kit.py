@@ -88,6 +88,12 @@ class TestViralReelsKit(unittest.TestCase):
                 self.assertEqual(p.size, (760, 760))
                 self.assertEqual(p.mode, "RGBA")
 
+    def test_reel_analyzer_module_and_cli(self) -> None:
+        self.assertTrue((ROOT / "scripts" / "reel_analyzer.py").is_file())
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "reel_analyzer.py"), "--help"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Score a rendered reel", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
