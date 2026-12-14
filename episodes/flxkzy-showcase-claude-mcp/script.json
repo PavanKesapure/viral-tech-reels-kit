@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Why are devs deleting custom API glue overnight?",
+      "anchors": [
+        { "word": "Why", "occ": 0, "caption": "Why devs deleted API glue." }
+      ]
+    },
+    {
+      "text": "One hidden config file turns Claude into a full engineering team.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One hidden config file." },
+        { "word": "turns", "occ": 0, "caption": "Turns Claude autonomous." }
+      ]
+    },
+    {
+      "text": "Instead of copy-pasting logs, Claude reads Postgres, checks GitHub PRs, and runs browser tests.",
+      "anchors": [
+        { "word": "Instead", "occ": 0, "caption": "No more copy-paste." },
+        { "word": "reads", "occ": 0, "caption": "Reads live Postgres," },
+        { "word": "checks", "occ": 0, "caption": "checks GitHub PRs," },
+        { "word": "and", "occ": 0, "caption": "runs real browser tests." }
+      ]
+    },
+    {
+      "text": "Every tool plugs in over MCP like USB-C, with zero backend code.",
+      "anchors": [
+        { "word": "Every", "occ": 0, "caption": "USB-C for AI tools." },
+        { "word": "like", "occ": 0, "caption": "Zero backend glue code." }
+      ]
+    },
+    {
+      "text": "And it grades its own diffs before you ever hit commit.",
+      "anchors": [
+        { "word": "And", "occ": 0, "caption": "Grades its own diffs" },
+        { "word": "before", "occ": 0, "caption": "before you hit commit." }
+      ]
+    },
+    {
+      "text": "Comment KIT for the setup.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment KIT — I'll DM the setup." }
+      ]
+    }
+  ]
+}

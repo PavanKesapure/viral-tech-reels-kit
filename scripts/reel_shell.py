@@ -192,6 +192,36 @@ BASE_CSS = """
       .pavan-pose { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 18px 34px rgba(0,0,0,0.28)); }
 
       .grain { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply; }
+
+      /* Opt-in @itsflxkzy Chrome, Kinetic Type, Halftone Wipe & Studio Spotlight */
+      .handle-pill {
+        position: absolute; top: 114px; left: 96px; z-index: 66;
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 10px 22px; border-radius: 999px;
+        background: rgba(20,20,20,0.72); color: #FFFDF8;
+        font-family: "Mono", monospace; font-size: 24px; font-weight: 700;
+        border: 1.5px solid rgba(255,255,255,0.18); pointer-events: none;
+      }
+      .handle-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+      .part-pill {
+        position: absolute; top: 114px; right: 96px; z-index: 66;
+        padding: 10px 22px; border-radius: 999px;
+        background: rgba(255,253,248,0.90); color: #141414;
+        font-family: "Mono", monospace; font-size: 22px; font-weight: 800;
+        letter-spacing: 0.06em; pointer-events: none;
+      }
+      .k-setup { display: block; font-family: "Sans", sans-serif; font-size: 40px; font-weight: 600; opacity: 0.88; margin-bottom: 6px; letter-spacing: -0.02em; }
+      .k-stamp { display: inline-block; font-family: "Condensed", sans-serif; font-size: 98px; font-weight: 800; line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em; }
+      .halftone-wipe {
+        position: absolute; inset: 0; z-index: 55; pointer-events: none; opacity: 0;
+        background-image: radial-gradient(#0B0B0C 38%, transparent 40%);
+        background-size: 38px 38px;
+      }
+      .spotlight {
+        position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: 820px; height: 1150px; pointer-events: none; z-index: 12;
+        background: radial-gradient(ellipse at 50% 0%, rgba(255,248,235,0.20) 0%, rgba(255,248,235,0.05) 48%, transparent 74%);
+      }
 """
 
 
@@ -202,6 +232,9 @@ def render_composition(
     extra_css: str,
     custom_js: str,
     music_volume: float = 0.11,
+    handle_pill: bool = False,
+    chapter_labels: list[str] | None = None,
+    halftone_at: list[float] | None = None,
 ) -> Path:
     """Build ep_dir/index.html from timeline.json + bespoke beat specs."""
     bootstrap_assets(ep_dir)
@@ -214,11 +247,14 @@ def render_composition(
     sections = []
     for i, (surf, _pose, headline, stage) in enumerate(specs, 1):
         b = beats[i - 1]
+        part_tag = ""
+        if chapter_labels and i - 1 < len(chapter_labels) and chapter_labels[i - 1]:
+            part_tag = f'\n          <div class="part-pill" data-layout-allow-safe-zone>{chapter_labels[i - 1]}</div>'
         sections.append(
             f"""
       <section class="beat {surf} clip" id="b{i}" data-start="{b['start']}" data-duration="{b['duration']}" data-track-index="1">
         <div class="bg-tex"></div>
-        <div class="beat-inner" id="bi{i}">
+        <div class="beat-inner" id="bi{i}">{part_tag}
           <h1 class="hl-title" id="ht{i}" data-layout-allow-safe-zone>{headline}</h1>
           <div class="stage" id="st{i}" data-layout-allow-safe-zone>{stage}</div>
         </div>
@@ -277,9 +313,20 @@ def render_composition(
         js_lines.append(f'tl.fromTo("#ht{i} .hl", {{ scale: 0.84 }}, {{ scale: 1, duration: 0.30, ease: "back.out(2.2)" }}, {round(s + 0.06, 3)});')
 
     js_lines.append(custom_js)
+    for ht in (halftone_at or []):
+        t0 = max(0.0, round(float(ht) - 0.14, 3))
+        js_lines.append(f'tl.fromTo("#halftoneWipe", {{ opacity: 0, scale: 0.9 }}, {{ opacity: 0.82, scale: 1.08, duration: 0.14, ease: "power2.in" }}, {t0});')
+        js_lines.append(f'tl.to("#halftoneWipe", {{ opacity: 0, scale: 1.18, duration: 0.16, ease: "power2.out" }}, {round(float(ht), 3)});')
     js_lines.append('window.__timelines = window.__timelines || {};')
     js_lines.append('window.__timelines["main"] = tl;')
     js_lines.append('tl.seek(0);')
+
+    handle_html = (
+        f'\n      <div class="handle-pill" data-layout-allow-safe-zone><img src="assets/character/avatar.png" alt=""/><span>{default_handle()}</span></div>'
+        if handle_pill
+        else ""
+    )
+    wipe_html = '\n      <div class="halftone-wipe" id="halftoneWipe" data-layout-allow-overflow></div>' if halftone_at else ""
 
     html = f"""<!doctype html>
 <html lang="en">
@@ -294,7 +341,7 @@ def render_composition(
   </head>
   <body>
     <div id="root" data-layout-allow-overflow data-composition-id="main" data-start="0" data-duration="{total}" data-width="1080" data-height="1920" data-fps="30">
-      <div class="prog" id="progTrack" data-layout-allow-safe-zone><i id="progFill"></i></div>
+      <div class="prog" id="progTrack" data-layout-allow-safe-zone><i id="progFill"></i></div>{handle_html}{wipe_html}
       {"".join(sections)}
 
       <div class="presenter" id="presenter" data-layout-allow-overflow>

@@ -94,6 +94,16 @@ class TestViralReelsKit(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Score a rendered reel", r.stdout)
 
+    def test_motion_grade_and_flxkzy_shell_primitives(self) -> None:
+        self.assertTrue((ROOT / "scripts" / "motion_grade.py").is_file())
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "motion_grade.py"), "--help"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("TRAVEL", r.stdout)
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import reel_shell
+        for tok in (".handle-pill", ".part-pill", ".k-setup", ".k-stamp", ".halftone-wipe", ".spotlight"):
+            self.assertIn(tok, reel_shell.BASE_CSS)
+
 
 if __name__ == "__main__":
     unittest.main()

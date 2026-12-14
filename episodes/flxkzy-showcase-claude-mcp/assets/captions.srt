@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,374
+Why devs deleted API glue.
+
+2
+00:00:02,374 --> 00:00:03,537
+One hidden config file.
+
+3
+00:00:03,537 --> 00:00:05,427
+Turns Claude autonomous.
+
+4
+00:00:05,427 --> 00:00:07,448
+No more copy-paste.
+
+5
+00:00:07,448 --> 00:00:08,459
+Reads live Postgres,
+
+6
+00:00:08,459 --> 00:00:09,622
+checks GitHub PRs,
+
+7
+00:00:09,622 --> 00:00:10,708
+runs real browser tests.
+
+8
+00:00:10,708 --> 00:00:12,295
+USB-C for AI tools.
+
+9
+00:00:12,295 --> 00:00:14,527
+Zero backend glue code.
+
+10
+00:00:14,527 --> 00:00:15,701
+Grades its own diffs
+
+11
+00:00:15,701 --> 00:00:16,868
+before you hit commit.
+
+12
+00:00:16,868 --> 00:00:18,650
+Comment KIT — I'll DM the setup.

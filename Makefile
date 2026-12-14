@@ -1,12 +1,13 @@
 PY ?= python3
 EP ?= context-mode
+FPS ?= 30
 HEADLESS := $(shell command -v headless_shell || command -v chromium || command -v chromium-browser || true)
 ifneq ($(HEADLESS),)
 export PUPPETEER_EXECUTABLE_PATH ?= $(HEADLESS)
 export CHROMIUM_FLAGS ?= --no-sandbox --disable-gpu --disable-dev-shm-usage
 endif
 
-.PHONY: test build voice check snapshot sheet render qa swap
+.PHONY: test build voice check snapshot sheet render qa grade swap
 
 test:
 
@@ -32,14 +33,17 @@ sheet:
 
 render: build
 	mkdir -p work output
-	cd episodes/$(EP) && hyperframes render . -o ../../output/$(EP)-raw.mp4 --fps 30
+	cd episodes/$(EP) && hyperframes render . -o ../../output/$(EP)-raw.mp4 --fps $(FPS)
 	$(PY) scripts/finalize_reel.py output/$(EP)-raw.mp4 output/$(EP)-final.mp4 \
 		--composition episodes/$(EP)/index.html \
-		--captions episodes/$(EP)/assets/captions.srt --poster-time 1.5 --expect-fps 30
-	$(PY) scripts/video_qa.py output/$(EP)-final.mp4
+		--captions episodes/$(EP)/assets/captions.srt --poster-time 1.5 --expect-fps $(FPS)
+	$(PY) scripts/video_qa.py output/$(EP)-final.mp4 --expect-fps $(FPS)
 
 qa:
 	$(PY) scripts/video_qa.py output/$(EP)-final.mp4
+
+grade:
+	$(PY) scripts/motion_grade.py output/$(EP)-final.mp4 --episode episodes/$(EP)
 
 swap:
 	$(PY) scripts/swap_character.py --auto $(if $(HANDLE),--handle $(HANDLE),) $(if $(NAME),--name $(NAME),)

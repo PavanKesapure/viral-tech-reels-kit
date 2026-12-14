@@ -1,0 +1,33 @@
+{
+  "video": "output/flxkzy-showcase-claude-mcp-final.mp4",
+  "duration_s": 18.7,
+  "motion_grade": {
+    "TRAVEL": 10.0,
+    "SMOOTH": 10.0,
+    "FLAT": 8.26,
+    "CLUTTER": 10.0,
+    "SLIDE": 10.0,
+    "OVERALL": 9.65,
+    "status": "PASS"
+  },
+  "signals": {
+    "mean_frame_delta": 40.4,
+    "distinct_eases": [
+      "back.out(1.5)",
+      "back.out(1.6)",
+      "back.out(1.7)",
+      "back.out(2)",
+      "back.out(2.2)",
+      "none",
+      "power1.inOut",
+      "power2.in",
+      "power2.inOut",
+      "power2.out",
+      "power3.out",
+      "sine.inOut"
+    ],
+    "gsap_tweens": 61,
+    "has_halftone_wipe": true,
+    "surface_switch_ratio": 1.0
+  }
+}

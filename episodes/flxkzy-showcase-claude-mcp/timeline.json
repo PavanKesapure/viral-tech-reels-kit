@@ -1,0 +1,376 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 18.65,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Why devs deleted API glue.",
+      "duration": 2.374
+    },
+    {
+      "start": 2.374,
+      "text": "One hidden config file.",
+      "duration": 1.163
+    },
+    {
+      "start": 3.537,
+      "text": "Turns Claude autonomous.",
+      "duration": 1.89
+    },
+    {
+      "start": 5.427,
+      "text": "No more copy-paste.",
+      "duration": 2.021
+    },
+    {
+      "start": 7.448,
+      "text": "Reads live Postgres,",
+      "duration": 1.011
+    },
+    {
+      "start": 8.459,
+      "text": "checks GitHub PRs,",
+      "duration": 1.163
+    },
+    {
+      "start": 9.622,
+      "text": "runs real browser tests.",
+      "duration": 1.086
+    },
+    {
+      "start": 10.708,
+      "text": "USB-C for AI tools.",
+      "duration": 1.587
+    },
+    {
+      "start": 12.295,
+      "text": "Zero backend glue code.",
+      "duration": 2.232
+    },
+    {
+      "start": 14.527,
+      "text": "Grades its own diffs",
+      "duration": 1.174
+    },
+    {
+      "start": 15.701,
+      "text": "before you hit commit.",
+      "duration": 1.167
+    },
+    {
+      "start": 16.868,
+      "text": "Comment KIT \u2014 I'll DM the setup.",
+      "duration": 1.782
+    }
+  ],
+  "words": [
+    {
+      "text": "Why",
+      "start": 0.03,
+      "duration": 0.196
+    },
+    {
+      "text": "are",
+      "start": 0.237,
+      "duration": 0.076
+    },
+    {
+      "text": "devs",
+      "start": 0.323,
+      "duration": 0.163
+    },
+    {
+      "text": "deleting",
+      "start": 0.497,
+      "duration": 0.304
+    },
+    {
+      "text": "custom",
+      "start": 0.813,
+      "duration": 0.326
+    },
+    {
+      "text": "API",
+      "start": 1.16,
+      "duration": 0.5
+    },
+    {
+      "text": "glue",
+      "start": 1.671,
+      "duration": 0.207
+    },
+    {
+      "text": "overnight",
+      "start": 1.889,
+      "duration": 0.478
+    },
+    {
+      "text": "One",
+      "start": 2.404,
+      "duration": 0.207
+    },
+    {
+      "text": "hidden",
+      "start": 2.621,
+      "duration": 0.185
+    },
+    {
+      "text": "config",
+      "start": 2.817,
+      "duration": 0.348
+    },
+    {
+      "text": "file",
+      "start": 3.176,
+      "duration": 0.37
+    },
+    {
+      "text": "turns",
+      "start": 3.567,
+      "duration": 0.304
+    },
+    {
+      "text": "Claude",
+      "start": 3.882,
+      "duration": 0.348
+    },
+    {
+      "text": "into",
+      "start": 4.241,
+      "duration": 0.163
+    },
+    {
+      "text": "a",
+      "start": 4.415,
+      "duration": 0.065
+    },
+    {
+      "text": "full",
+      "start": 4.491,
+      "duration": 0.283
+    },
+    {
+      "text": "engineering",
+      "start": 4.784,
+      "duration": 0.402
+    },
+    {
+      "text": "team",
+      "start": 5.197,
+      "duration": 0.25
+    },
+    {
+      "text": "Instead",
+      "start": 5.457,
+      "duration": 0.359
+    },
+    {
+      "text": "of",
+      "start": 5.826,
+      "duration": 0.076
+    },
+    {
+      "text": "copy-pasting",
+      "start": 5.913,
+      "duration": 0.696
+    },
+    {
+      "text": "logs",
+      "start": 6.62,
+      "duration": 0.38
+    },
+    {
+      "text": "Claude",
+      "start": 7.152,
+      "duration": 0.315
+    },
+    {
+      "text": "reads",
+      "start": 7.478,
+      "duration": 0.196
+    },
+    {
+      "text": "Postgres",
+      "start": 7.685,
+      "duration": 0.576
+    },
+    {
+      "text": "checks",
+      "start": 8.489,
+      "duration": 0.25
+    },
+    {
+      "text": "GitHub",
+      "start": 8.75,
+      "duration": 0.261
+    },
+    {
+      "text": "PRs",
+      "start": 9.022,
+      "duration": 0.457
+    },
+    {
+      "text": "and",
+      "start": 9.652,
+      "duration": 0.12
+    },
+    {
+      "text": "runs",
+      "start": 9.783,
+      "duration": 0.174
+    },
+    {
+      "text": "browser",
+      "start": 9.967,
+      "duration": 0.326
+    },
+    {
+      "text": "tests",
+      "start": 10.304,
+      "duration": 0.402
+    },
+    {
+      "text": "Every",
+      "start": 10.738,
+      "duration": 0.283
+    },
+    {
+      "text": "tool",
+      "start": 11.031,
+      "duration": 0.196
+    },
+    {
+      "text": "plugs",
+      "start": 11.238,
+      "duration": 0.304
+    },
+    {
+      "text": "in",
+      "start": 11.553,
+      "duration": 0.076
+    },
+    {
+      "text": "over",
+      "start": 11.64,
+      "duration": 0.217
+    },
+    {
+      "text": "MCP",
+      "start": 11.868,
+      "duration": 0.446
+    },
+    {
+      "text": "like",
+      "start": 12.325,
+      "duration": 0.174
+    },
+    {
+      "text": "USB-C",
+      "start": 12.51,
+      "duration": 0.75
+    },
+    {
+      "text": "with",
+      "start": 13.455,
+      "duration": 0.12
+    },
+    {
+      "text": "zero",
+      "start": 13.586,
+      "duration": 0.272
+    },
+    {
+      "text": "backend",
+      "start": 13.868,
+      "duration": 0.315
+    },
+    {
+      "text": "code",
+      "start": 14.194,
+      "duration": 0.326
+    },
+    {
+      "text": "And",
+      "start": 14.557,
+      "duration": 0.152
+    },
+    {
+      "text": "it",
+      "start": 14.72,
+      "duration": 0.065
+    },
+    {
+      "text": "grades",
+      "start": 14.796,
+      "duration": 0.293
+    },
+    {
+      "text": "its",
+      "start": 15.1,
+      "duration": 0.12
+    },
+    {
+      "text": "own",
+      "start": 15.242,
+      "duration": 0.196
+    },
+    {
+      "text": "diffs",
+      "start": 15.448,
+      "duration": 0.272
+    },
+    {
+      "text": "before",
+      "start": 15.731,
+      "duration": 0.348
+    },
+    {
+      "text": "you",
+      "start": 16.089,
+      "duration": 0.109
+    },
+    {
+      "text": "ever",
+      "start": 16.209,
+      "duration": 0.152
+    },
+    {
+      "text": "hit",
+      "start": 16.372,
+      "duration": 0.141
+    },
+    {
+      "text": "commit",
+      "start": 16.524,
+      "duration": 0.337
+    },
+    {
+      "text": "Comment",
+      "start": 16.898,
+      "duration": 0.38
+    },
+    {
+      "text": "KIT",
+      "start": 17.289,
+      "duration": 0.565
+    },
+    {
+      "text": "for",
+      "start": 17.865,
+      "duration": 0.109
+    },
+    {
+      "text": "the",
+      "start": 17.985,
+      "duration": 0.054
+    },
+    {
+      "text": "setup",
+      "start": 18.05,
+      "duration": 0.37
+    }
+  ]
+}
