@@ -1,0 +1,441 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 24.09,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Turn old laptops & phones",
+      "duration": 1.63
+    },
+    {
+      "start": 1.63,
+      "text": "into one AI cluster.",
+      "duration": 1.412
+    },
+    {
+      "start": 3.042,
+      "text": "Meet Exo.",
+      "duration": 1.058
+    },
+    {
+      "start": 4.1,
+      "text": "Links Mac, Linux & phones",
+      "duration": 2.49
+    },
+    {
+      "start": 6.59,
+      "text": "over home Wi-Fi",
+      "duration": 0.739
+    },
+    {
+      "start": 7.329,
+      "text": "into one memory pool.",
+      "duration": 1.675
+    },
+    {
+      "start": 9.004,
+      "text": "Skip $10,000 GPUs.",
+      "duration": 2.478
+    },
+    {
+      "start": 11.482,
+      "text": "Exo auto-shards",
+      "duration": 0.25
+    },
+    {
+      "start": 11.732,
+      "text": "70B+ models",
+      "duration": 1.914
+    },
+    {
+      "start": 13.646,
+      "text": "across every device.",
+      "duration": 1.492
+    },
+    {
+      "start": 15.138,
+      "text": "Zero master node.",
+      "duration": 1.413
+    },
+    {
+      "start": 16.551,
+      "text": "Auto peer discovery.",
+      "duration": 1.369
+    },
+    {
+      "start": 17.92,
+      "text": "Local OpenAI API.",
+      "duration": 2.043
+    },
+    {
+      "start": 19.963,
+      "text": "One command to launch.",
+      "duration": 1.254
+    },
+    {
+      "start": 21.217,
+      "text": "Free. Open source.",
+      "duration": 1.261
+    },
+    {
+      "start": 22.478,
+      "text": "Comment EXO \u2014 I'll DM the repo.",
+      "duration": 1.612
+    }
+  ],
+  "words": [
+    {
+      "text": "Turn",
+      "start": 0.03,
+      "duration": 0.272
+    },
+    {
+      "text": "your",
+      "start": 0.313,
+      "duration": 0.141
+    },
+    {
+      "text": "old",
+      "start": 0.465,
+      "duration": 0.196
+    },
+    {
+      "text": "laptops",
+      "start": 0.671,
+      "duration": 0.533
+    },
+    {
+      "text": "and",
+      "start": 1.215,
+      "duration": 0.065
+    },
+    {
+      "text": "phones",
+      "start": 1.291,
+      "duration": 0.359
+    },
+    {
+      "text": "into",
+      "start": 1.66,
+      "duration": 0.174
+    },
+    {
+      "text": "one",
+      "start": 1.845,
+      "duration": 0.163
+    },
+    {
+      "text": "AI",
+      "start": 2.019,
+      "duration": 0.283
+    },
+    {
+      "text": "supercomputer",
+      "start": 2.313,
+      "duration": 0.739
+    },
+    {
+      "text": "Meet",
+      "start": 3.072,
+      "duration": 0.217
+    },
+    {
+      "text": "Exo",
+      "start": 3.3,
+      "duration": 0.359
+    },
+    {
+      "text": "It",
+      "start": 3.967,
+      "duration": 0.152
+    },
+    {
+      "text": "connects",
+      "start": 4.13,
+      "duration": 0.326
+    },
+    {
+      "text": "every",
+      "start": 4.511,
+      "duration": 0.228
+    },
+    {
+      "text": "Apple",
+      "start": 4.75,
+      "duration": 0.348
+    },
+    {
+      "text": "Linux",
+      "start": 5.283,
+      "duration": 0.391
+    },
+    {
+      "text": "and",
+      "start": 5.75,
+      "duration": 0.12
+    },
+    {
+      "text": "Android",
+      "start": 5.88,
+      "duration": 0.37
+    },
+    {
+      "text": "device",
+      "start": 6.261,
+      "duration": 0.348
+    },
+    {
+      "text": "on",
+      "start": 6.62,
+      "duration": 0.087
+    },
+    {
+      "text": "your",
+      "start": 6.717,
+      "duration": 0.098
+    },
+    {
+      "text": "Wi-Fi",
+      "start": 6.826,
+      "duration": 0.5
+    },
+    {
+      "text": "into",
+      "start": 7.359,
+      "duration": 0.174
+    },
+    {
+      "text": "a",
+      "start": 7.544,
+      "duration": 0.076
+    },
+    {
+      "text": "single",
+      "start": 7.63,
+      "duration": 0.37
+    },
+    {
+      "text": "unified",
+      "start": 8.011,
+      "duration": 0.424
+    },
+    {
+      "text": "memory",
+      "start": 8.446,
+      "duration": 0.272
+    },
+    {
+      "text": "pool",
+      "start": 8.728,
+      "duration": 0.25
+    },
+    {
+      "text": "So",
+      "start": 9.034,
+      "duration": 0.228
+    },
+    {
+      "text": "instead",
+      "start": 9.273,
+      "duration": 0.272
+    },
+    {
+      "text": "of",
+      "start": 9.556,
+      "duration": 0.054
+    },
+    {
+      "text": "buying",
+      "start": 9.621,
+      "duration": 0.228
+    },
+    {
+      "text": "a",
+      "start": 9.86,
+      "duration": 0.054
+    },
+    {
+      "text": "ten-thousand-dollar",
+      "start": 9.926,
+      "duration": 0.685
+    },
+    {
+      "text": "GPU",
+      "start": 10.621,
+      "duration": 0.62
+    },
+    {
+      "text": "Exo",
+      "start": 11.512,
+      "duration": 0.239
+    },
+    {
+      "text": "splits",
+      "start": 11.762,
+      "duration": 0.326
+    },
+    {
+      "text": "huge",
+      "start": 12.099,
+      "duration": 0.326
+    },
+    {
+      "text": "Llama",
+      "start": 12.436,
+      "duration": 0.348
+    },
+    {
+      "text": "and",
+      "start": 12.795,
+      "duration": 0.076
+    },
+    {
+      "text": "DeepSeek",
+      "start": 12.882,
+      "duration": 0.446
+    },
+    {
+      "text": "models",
+      "start": 13.339,
+      "duration": 0.326
+    },
+    {
+      "text": "across",
+      "start": 13.676,
+      "duration": 0.326
+    },
+    {
+      "text": "devices",
+      "start": 14.012,
+      "duration": 0.478
+    },
+    {
+      "text": "automatically",
+      "start": 14.502,
+      "duration": 0.62
+    },
+    {
+      "text": "Zero",
+      "start": 15.168,
+      "duration": 0.413
+    },
+    {
+      "text": "master",
+      "start": 15.592,
+      "duration": 0.359
+    },
+    {
+      "text": "node",
+      "start": 15.961,
+      "duration": 0.315
+    },
+    {
+      "text": "automatic",
+      "start": 16.581,
+      "duration": 0.413
+    },
+    {
+      "text": "peer",
+      "start": 17.005,
+      "duration": 0.174
+    },
+    {
+      "text": "discovery",
+      "start": 17.189,
+      "duration": 0.543
+    },
+    {
+      "text": "and",
+      "start": 17.95,
+      "duration": 0.098
+    },
+    {
+      "text": "an",
+      "start": 18.059,
+      "duration": 0.098
+    },
+    {
+      "text": "OpenAI-compatible",
+      "start": 18.168,
+      "duration": 0.989
+    },
+    {
+      "text": "local",
+      "start": 19.168,
+      "duration": 0.272
+    },
+    {
+      "text": "API",
+      "start": 19.45,
+      "duration": 0.467
+    },
+    {
+      "text": "Run",
+      "start": 19.993,
+      "duration": 0.196
+    },
+    {
+      "text": "it",
+      "start": 20.199,
+      "duration": 0.065
+    },
+    {
+      "text": "in",
+      "start": 20.276,
+      "duration": 0.065
+    },
+    {
+      "text": "one",
+      "start": 20.352,
+      "duration": 0.13
+    },
+    {
+      "text": "command",
+      "start": 20.493,
+      "duration": 0.446
+    },
+    {
+      "text": "Completely",
+      "start": 21.247,
+      "duration": 0.533
+    },
+    {
+      "text": "open",
+      "start": 21.791,
+      "duration": 0.228
+    },
+    {
+      "text": "source",
+      "start": 22.03,
+      "duration": 0.435
+    },
+    {
+      "text": "Comment",
+      "start": 22.508,
+      "duration": 0.413
+    },
+    {
+      "text": "EXO",
+      "start": 22.932,
+      "duration": 0.326
+    },
+    {
+      "text": "for",
+      "start": 23.269,
+      "duration": 0.098
+    },
+    {
+      "text": "the",
+      "start": 23.377,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 23.464,
+      "duration": 0.38
+    }
+  ]
+}

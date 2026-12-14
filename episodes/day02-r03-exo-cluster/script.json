@@ -1,0 +1,54 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Turn your old laptops and phones into one AI supercomputer.",
+      "anchors": [
+        { "word": "Turn", "occ": 0, "caption": "Turn old laptops & phones" },
+        { "word": "into", "occ": 0, "caption": "into one AI cluster." }
+      ]
+    },
+    {
+      "text": "Meet Exo. It connects every Apple, Linux, and Android device on your Wi-Fi into a single unified memory pool.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Exo." },
+        { "word": "connects", "occ": 0, "caption": "Links Mac, Linux & phones" },
+        { "word": "on", "occ": 0, "caption": "over home Wi-Fi" },
+        { "word": "into", "occ": 0, "caption": "into one memory pool." }
+      ]
+    },
+    {
+      "text": "So instead of buying a ten-thousand-dollar GPU, Exo splits huge Llama and DeepSeek models across devices automatically.",
+      "anchors": [
+        { "word": "So", "occ": 0, "caption": "Skip $10,000 GPUs." },
+        { "word": "Exo", "occ": 0, "caption": "Exo auto-shards" },
+        { "word": "splits", "occ": 0, "caption": "70B+ models" },
+        { "word": "across", "occ": 0, "caption": "across every device." }
+      ]
+    },
+    {
+      "text": "Zero master node, automatic peer discovery, and an OpenAI-compatible local API.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero master node." },
+        { "word": "automatic", "occ": 0, "caption": "Auto peer discovery." },
+        { "word": "and", "occ": 0, "caption": "Local OpenAI API." }
+      ]
+    },
+    {
+      "text": "Run it in one command. Completely open source.",
+      "anchors": [
+        { "word": "Run", "occ": 0, "caption": "One command to launch." },
+        { "word": "Completely", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment EXO for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment EXO — I'll DM the repo." }
+      ]
+    }
+  ]
+}

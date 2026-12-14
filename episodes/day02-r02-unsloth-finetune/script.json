@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Fine-tuning LLMs used to need massive cloud GPUs. Meet Unsloth.",
+      "anchors": [
+        { "word": "Fine-tuning", "occ": 0, "caption": "Fine-tuning LLMs" },
+        { "word": "massive", "occ": 0, "caption": "needed huge cloud GPUs." },
+        { "word": "Meet", "occ": 0, "caption": "Meet Unsloth." }
+      ]
+    },
+    {
+      "text": "Unsloth rewrites Triton kernels by hand so training runs two times faster with seventy percent less VRAM.",
+      "anchors": [
+        { "word": "Unsloth", "occ": 0, "caption": "Custom Triton kernels" },
+        { "word": "training", "occ": 0, "caption": "train 2x faster" },
+        { "word": "with", "occ": 0, "caption": "with 70% less VRAM." }
+      ]
+    },
+    {
+      "text": "That means you can fine-tune Llama, Qwen, or DeepSeek on a free Colab GPU.",
+      "anchors": [
+        { "word": "That", "occ": 0, "caption": "Fine-tune Llama" },
+        { "word": "Qwen", "occ": 0, "caption": "Qwen, or DeepSeek" },
+        { "word": "on", "occ": 0, "caption": "on a free Colab T4." }
+      ]
+    },
+    {
+      "text": "Zero accuracy loss, full LoRA support, and instant export to Ollama GGUF.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "0% accuracy loss." },
+        { "word": "full", "occ": 0, "caption": "Full LoRA & QLoRA." },
+        { "word": "and", "occ": 0, "caption": "Export straight to Ollama." }
+      ]
+    },
+    {
+      "text": "One pip install. Completely open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One pip install." },
+        { "word": "Completely", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment UNSLOTH for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment UNSLOTH — I'll DM the repo." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+
+      @font-face { font-family: "Grotesk"; src: url("assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype"); font-weight: 300 700; }
+      @font-face { font-family: "Sans"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 400 700; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+
+      :root {
+        --cream: #F4F1EA;
+        --coral: #D9684B;
+        --ink: #141414;
+        --dark: #141414;
+        --muted: #7C766B;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--coral); font-family: "Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      .prog { position: absolute; left: 96px; right: 96px; top: 186px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.22); z-index: 65; overflow: hidden; pointer-events: none; }
+      .prog i { display: block; width: 100%; height: 100%; background: #FFFDF8; transform-origin: left center; }
+
+      .beat { position: absolute; inset: 0; z-index: 10; }
+      .bg-tex { position: absolute; inset: 0; pointer-events: none; }
+
+      .surf-coral { background: radial-gradient(circle at 50% 30%, #E47659 0%, #D45F42 100%); color: #FFFDF8; }
+      .surf-cream { background: var(--cream); color: var(--ink); }
+      .surf-cream .bg-tex {
+        background-image: radial-gradient(rgba(20,20,20,0.16) 1.6px, transparent 1.7px);
+        background-size: 28px 28px; background-position: 8px 12px;
+      }
+      .surf-dark { background: radial-gradient(circle at 50% 44%, #261C19 0%, #141414 70%); color: #F5F2EA; }
+      .surf-lock { background: radial-gradient(circle at 50% 44%, #3D231A 0%, #161413 56%, #0D0D0E 100%); color: #FFFDF8; }
+
+      .beat-inner { position: absolute; inset: 0; z-index: 15; }
+
+      .hl-title {
+        position: absolute; left: 80px; width: 920px; top: 236px; text-align: center;
+        font-family: "Sans", sans-serif; font-weight: 700; font-size: 70px;
+        line-height: 1.12; letter-spacing: -0.035em;
+      }
+      .hl-title .hl {
+        display: inline-block; padding: 4px 20px 8px; border-radius: 16px;
+        transform: rotate(-1.2deg); margin-left: 4px;
+      }
+      .surf-coral .hl-title .hl { background: #FFFDF8; color: #D45F42; }
+      .surf-cream .hl-title .hl { background: var(--coral); color: #FFFDF8; }
+      .surf-dark .hl-title .hl, .surf-lock .hl-title .hl { background: var(--coral); color: #FFFDF8; }
+
+      .stage { position: absolute; left: 96px; width: 888px; top: 410px; height: 830px; display: flex; align-items: flex-start; justify-content: center; }
+
+      .ui-card {
+        width: 100%; background: #FFFDF8; color: var(--ink); border-radius: 32px;
+        border: 1.5px solid rgba(20,20,20,0.10);
+        box-shadow: 0 36px 78px rgba(18,12,8,0.24), 0 2px 0 rgba(255,255,255,0.9) inset;
+      }
+      .dark-card {
+        width: 100%; background: #1C1C21; color: #F5F2EA; border-radius: 32px;
+        border: 1.5px solid rgba(255,255,255,0.12);
+        box-shadow: 0 36px 80px rgba(0,0,0,0.50);
+      }
+      .cursor-ptr { position: absolute; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+
+      /* DM CTA Phone Card */
+      .b15-phone {
+        width: 100%; background: rgba(24,22,22,0.92); border: 2px solid rgba(255,255,255,0.16);
+        border-radius: 44px; padding: 30px 36px 46px; margin-top: 44px;
+        display: flex; flex-direction: column; align-items: center; gap: 34px;
+        box-shadow: 0 38px 90px rgba(0,0,0,0.55);
+      }
+      .ios-notch { width: 170px; height: 28px; border-radius: 999px; background: #0B0B0C; }
+      .ios-notif { width: 100%; background: rgba(46,42,40,0.92); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 28px; padding: 26px; box-shadow: 0 22px 48px rgba(0,0,0,0.4); }
+      .ios-nrow { display: flex; align-items: center; gap: 18px; }
+      .ios-ava { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; border: 2px solid var(--coral); }
+      .ios-ntxt { flex: 1; }
+      .ios-nhead { display: flex; justify-content: space-between; font-size: 27px; }
+      .ios-nhead span { color: rgba(255,255,255,0.55); font-size: 23px; }
+      .ios-nmsg { font-size: 30px; color: #EAE5D9; margin-top: 4px; }
+      .ios-preview { margin-top: 18px; background: #FFFDF8; color: var(--ink); border-radius: 18px; padding: 20px 24px; }
+      .ios-ptop { font-family: "Mono", monospace; font-size: 26px; font-weight: 700; color: var(--coral); }
+      .ios-psub { font-size: 24px; color: #524E46; margin-top: 4px; font-weight: 600; }
+      .cta-pill { background: var(--coral); color: #FFFDF8; font-size: 36px; font-weight: 700; padding: 20px 42px; border-radius: 999px; box-shadow: 0 20px 44px rgba(217,104,75,0.45); }
+
+      /* Presenter bottom-center */
+      .presenter { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 670px; height: 670px; z-index: 45; pointer-events: none; }
+      .pavan-rig, .pavan-pop { position: relative; width: 100%; height: 100%; }
+      .pavan-pose { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 18px 34px rgba(0,0,0,0.28)); }
+
+      .grain { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply; }
+
+
+      .ico-w { width: 28px; height: 28px; filter: brightness(0) invert(1); flex: none; }
+      .ico-d { width: 26px; height: 26px; flex: none; }
+      .ico-o { width: 28px; height: 28px; filter: invert(53%) sepia(56%) saturate(1352%) hue-rotate(334deg) brightness(91%) contrast(91%); flex: none; }
+      .ico-g { width: 28px; height: 28px; filter: invert(64%) sepia(52%) saturate(585%) hue-rotate(96deg) brightness(92%) contrast(92%); flex: none; }
+
+      .b1-stage { position: relative; width: 888px; height: 470px; display: flex; align-items: center; justify-content: center; }
+      .b1-ring { position: absolute; width: 450px; height: 450px; border-radius: 50%; border: 4px dashed rgba(255,253,248,0.42); }
+      .b1-hero { width: 800px; background: #141418; border-radius: 30px; padding: 36px 40px; color: #FFFDF8; box-shadow: 0 30px 64px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 22px; z-index: 2; }
+      .b1-top { display: flex; align-items: center; gap: 12px; font-size: 26px; color: #D4D4D8; }
+      .b1-tag { margin-left: auto; padding: 6px 14px; border-radius: 999px; background: #D9684B; color: #FFFDF8; font-size: 19px; font-weight: 800; }
+      .b1-cmd { font-family: "Mono", monospace; font-size: 36px; font-weight: 700; color: #4ADE80; }
+      .b1-meter { width: 100%; height: 18px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+      .b1-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #D9684B, #FBBF24, #4ADE80); transform-origin: left center; }
+      .b1-sub { display: flex; align-items: center; gap: 12px; font-size: 25px; color: #E4E4E7; font-weight: 600; }
+      .chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px; background: #FFFDF8; color: #141414; font-size: 25px; font-weight: 800; box-shadow: 0 14px 30px rgba(0,0,0,0.22); z-index: 3; }
+      .chip img { width: 26px; height: 26px; }
+      .cl { top: 14px; left: 24px; }
+      .cr { bottom: 14px; right: 24px; }
+
+      .tall-card { min-height: 380px; padding: 38px 42px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+      .center-card { align-items: center; text-align: center; }
+      .row-top, .d-hdr { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; }
+      .lg-ico { width: 42px; height: 42px; }
+      .tag-org { margin-left: auto; padding: 8px 18px; border-radius: 999px; background: #D9684B; color: #FFFDF8; font-size: 20px; font-weight: 800; }
+      .big-stat { display: flex; align-items: center; gap: 20px; font-family: "Condensed", sans-serif; font-size: 88px; font-weight: 800; line-height: 1; }
+      .stat-ico { width: 64px; height: 64px; filter: invert(53%) sepia(56%) saturate(1352%) hue-rotate(334deg) brightness(91%) contrast(91%); }
+      .sub-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .sub-grid div { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: #F4EFE4; font-size: 25px; font-weight: 700; }
+
+      .d-step { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: rgba(255,255,255,0.07); font-size: 27px; font-weight: 600; }
+      .d-step.light { background: #F4EFE4; color: #141414; }
+      .term-l { font-family: "Mono", monospace; font-size: 28px; color: #E4E4E7; padding: 18px 22px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+      .term-ok { display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 800; color: #4ADE80; }
+
+      .bar-row { display: flex; align-items: center; gap: 18px; font-size: 26px; font-weight: 700; }
+      .bar-row > span { width: 150px; flex: none; }
+      .bar-trk { flex: 1; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.1); overflow: hidden; padding: 4px; }
+      .bar-trk.light { background: #F4EFE4; }
+      .bar-f { height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-weight: 800; color: #FFFDF8; }
+      .bar-f.dim { background: #52525B; }
+      .bar-f.hot { background: linear-gradient(90deg, #D9684B, #22C55E); }
+      .bar-f.red { background: #EF4444; }
+      .bar-f.grn { background: #22C55E; }
+
+      .m-grid3 { width: 888px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .m-box3 { width: auto; min-height: 330px; padding: 34px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+      .m-box3 img { width: 58px; height: 58px; }
+      .m-box3 b { font-size: 30px; }
+      .m-box3 span { font-size: 23px; color: #71717A; font-weight: 600; }
+      .gh-big { width: 78px; height: 78px; }
+      .gh-name { font-size: 48px; font-weight: 800; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-layout-allow-overflow data-composition-id="main" data-start="0" data-duration="22.388" data-width="1080" data-height="1920" data-fps="30">
+      <div class="prog" id="progTrack" data-layout-allow-safe-zone><i id="progFill"></i></div>
+      
+      <section class="beat surf-coral clip" id="b1" data-start="0.0" data-duration="1.457" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi1">
+          <h1 class="hl-title" id="ht1" data-layout-allow-safe-zone>Fine-tuning needed <span class="hl">huge GPUs.</span></h1>
+          <div class="stage" id="st1" data-layout-allow-safe-zone>
+            <div class="b1-stage">
+              <div class="b1-ring" id="b1ring"></div>
+              <div class="b1-hero" id="b1hero">
+                <div class="b1-top"><img class="ico-w" src="assets/icons/cpu.svg" alt=""/><span>unslothai / <b>unsloth</b></span><span class="b1-tag">2X FASTER</span></div>
+                <div class="b1-cmd">$ pip install unsloth</div>
+                <div class="b1-meter"><div class="b1-fill" id="b1fill"></div></div>
+                <div class="b1-sub"><img class="ico-g" src="assets/icons/zap.svg" alt=""/><span>70% less VRAM &middot; Single GPU</span></div>
+              </div>
+              <div class="chip cl" id="b1c1" data-layout-allow-overlap><img src="assets/icons/flame.svg" alt=""/>Triton Kernels</div>
+              <div class="chip cr" id="b1c2" data-layout-allow-overlap><img src="assets/logos/python.svg" alt=""/>PyTorch</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b2" data-start="1.457" data-duration="1.656" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi2">
+          <h1 class="hl-title" id="ht2" data-layout-allow-safe-zone>needed <span class="hl">huge cloud GPUs.</span></h1>
+          <div class="stage" id="st2" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b1bcard">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/flame.svg" alt=""/><span>Old Training Bottleneck</span></div>
+              <div class="d-step light"><img class="ico-d" src="assets/icons/circle-x.svg" alt=""/>40+ GB VRAM required just for 8B</div>
+              <div class="d-step light"><img class="ico-d" src="assets/icons/clock.svg" alt=""/>Slow PyTorch attention &amp; OOM crashes</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b3" data-start="3.113" data-duration="0.825" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi3">
+          <h1 class="hl-title" id="ht3" data-layout-allow-safe-zone>Meet <span class="hl">Unsloth.</span></h1>
+          <div class="stage" id="st3" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b2card">
+              <div class="d-hdr"><img class="lg-ico" src="assets/logos/github_dark.svg" alt=""/><span>unslothai / <b>unsloth</b></span><span class="tag-org">APACHE-2.0</span></div>
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/star.svg" alt=""/><span>36,000+ Stars</span></div>
+              <div class="d-step"><img class="ico-g" src="assets/icons/trending-up.svg" alt=""/>#1 open-source LLM fine-tuning engine</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b4" data-start="3.938" data-duration="2.315" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi4">
+          <h1 class="hl-title" id="ht4" data-layout-allow-safe-zone>Custom <span class="hl">Triton kernels</span></h1>
+          <div class="stage" id="st4" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b3card">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/sliders-horizontal.svg" alt=""/><span>Hand-Written GPU Math</span></div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/zap.svg" alt=""/>Backprop fused in OpenAI Triton</div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/check.svg" alt=""/>Zero redundant memory copies</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b5" data-start="6.253" data-duration="1.62" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi5">
+          <h1 class="hl-title" id="ht5" data-layout-allow-safe-zone>train <span class="hl">2x faster</span></h1>
+          <div class="stage" id="st5" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b4card">
+              <div class="d-hdr"><img class="ico-o" src="assets/icons/chart-bar.svg" alt=""/><span>Llama-3 8B Throughput</span></div>
+              <div class="bar-row"><span>HF + FA2</span><div class="bar-trk"><div class="bar-f dim" style="width:48%">1.0x</div></div></div>
+              <div class="bar-row"><span>Unsloth</span><div class="bar-trk"><div class="bar-f hot" id="b4bar" style="width:96%">2.2x</div></div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b6" data-start="7.873" data-duration="1.729" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi6">
+          <h1 class="hl-title" id="ht6" data-layout-allow-safe-zone>with <span class="hl">70% less VRAM.</span></h1>
+          <div class="stage" id="st6" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b5card">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/cpu.svg" alt=""/><span>Peak GPU Memory</span></div>
+              <div class="bar-row light"><span>Standard</span><div class="bar-trk light"><div class="bar-f red" style="width:92%">42 GB</div></div></div>
+              <div class="bar-row light"><span>Unsloth</span><div class="bar-trk light"><div class="bar-f grn" id="b5bar" style="width:28%">11 GB</div></div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b7" data-start="9.602" data-duration="1.511" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi7">
+          <h1 class="hl-title" id="ht7" data-layout-allow-safe-zone>Fine-tune <span class="hl">Llama</span></h1>
+          <div class="stage" id="st7" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card" id="b6acard">
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/sparkles.svg" alt=""/><span>Llama 3.3</span></div>
+              <div class="sub-grid"><div><img class="ico-d" src="assets/icons/check.svg" alt=""/>8B &amp; 70B QLoRA supported</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b8" data-start="11.113" data-duration="1.217" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi8">
+          <h1 class="hl-title" id="ht8" data-layout-allow-safe-zone><span class="hl">Qwen,</span> or DeepSeek</h1>
+          <div class="stage" id="st8" data-layout-allow-safe-zone>
+            <div class="m-grid3">
+              <div class="ui-card m-box3"><img class="ico-d" src="assets/icons/sparkles.svg" alt=""/><b>Llama 3.3</b><span>8B / 70B</span></div>
+              <div class="ui-card m-box3"><img class="ico-d" src="assets/icons/code.svg" alt=""/><b>Qwen 2.5</b><span>Coder</span></div>
+              <div class="ui-card m-box3"><img class="ico-d" src="assets/icons/cpu.svg" alt=""/><b>DeepSeek</b><span>R1 Distill</span></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b9" data-start="12.33" data-duration="1.396" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi9">
+          <h1 class="hl-title" id="ht9" data-layout-allow-safe-zone>on a <span class="hl">free Colab T4.</span></h1>
+          <div class="stage" id="st9" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card center-card" id="b7card">
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/zap.svg" alt=""/><span>16 GB T4</span></div>
+              <div class="d-step"><img class="ico-g" src="assets/icons/circle-check.svg" alt=""/>Runs in free Google Colab notebooks</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b10" data-start="13.726" data-duration="1.543" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi10">
+          <h1 class="hl-title" id="ht10" data-layout-allow-safe-zone><span class="hl">0%</span> accuracy loss.</h1>
+          <div class="stage" id="st10" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b8card">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/shield-check.svg" alt=""/><span>Exact Math Guarantee</span></div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/check.svg" alt=""/>No approximate quantization tricks</div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/check.svg" alt=""/>Identical loss curve to FP16</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b11" data-start="15.269" data-duration="1.163" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi11">
+          <h1 class="hl-title" id="ht11" data-layout-allow-safe-zone>Full <span class="hl">LoRA &amp; QLoRA.</span></h1>
+          <div class="stage" id="st11" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b9card">
+              <div class="d-hdr"><img class="ico-o" src="assets/icons/layers.svg" alt=""/><span>Adapter Config</span></div>
+              <div class="term-l">FastLanguageModel.get_peft_model(r=16)</div>
+              <div class="term-ok"><img class="ico-g" src="assets/icons/circle-check.svg" alt=""/>4-bit QLoRA + 16-bit LoRA ready</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b12" data-start="16.432" data-duration="1.759" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi12">
+          <h1 class="hl-title" id="ht12" data-layout-allow-safe-zone>Export straight to <span class="hl">Ollama.</span></h1>
+          <div class="stage" id="st12" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card" id="b10card">
+              <div class="row-top"><img class="lg-ico" src="assets/icons/rocket.svg" alt=""/><span>1-Line GGUF Export</span></div>
+              <div class="d-step light"><img class="ico-d" src="assets/icons/file-code.svg" alt=""/>model.save_pretrained_gguf("my-llm")</div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/terminal.svg" alt=""/>$ ollama run my-llm</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b13" data-start="18.191" data-duration="1.2" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi13">
+          <h1 class="hl-title" id="ht13" data-layout-allow-safe-zone>One <span class="hl">pip install.</span></h1>
+          <div class="stage" id="st13" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card" id="b11card">
+              <div class="d-hdr"><img class="ico-g" src="assets/icons/terminal.svg" alt=""/><span>Quickstart</span></div>
+              <div class="term-l">$ pip install unsloth</div>
+              <div class="term-ok"><img class="ico-g" src="assets/icons/check.svg" alt=""/>Colab + Linux + Windows WSL</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b14" data-start="19.391" data-duration="1.258" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi14">
+          <h1 class="hl-title" id="ht14" data-layout-allow-safe-zone>Free. <span class="hl">Open source.</span></h1>
+          <div class="stage" id="st14" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card" id="b12card">
+              <img class="gh-big" src="assets/logos/github_light.svg" alt=""/>
+              <div class="gh-name">unslothai / unsloth</div>
+              <div class="sub-grid">
+                <div><img class="ico-d" src="assets/icons/star.svg" alt=""/>36K+ Stars</div>
+                <div><img class="ico-d" src="assets/icons/shield-check.svg" alt=""/>Apache-2.0</div>
+              </div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b15" data-start="20.649" data-duration="1.739" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi15">
+          <h1 class="hl-title" id="ht15" data-layout-allow-safe-zone>Comment <span class="hl">&ldquo;UNSLOTH&rdquo;</span></h1>
+          <div class="stage" id="st15" data-layout-allow-safe-zone>
+            <div class="b15-phone" id="b15phone">
+              <div class="ios-notch"></div>
+              <div class="ios-notif" id="b15notif">
+                <div class="ios-nrow">
+                  <img class="ios-ava" src="assets/character/avatar.png" alt="@pvntypo"/>
+                  <div class="ios-ntxt">
+                    <div class="ios-nhead"><b>@pvntypo</b><span>now</span></div>
+                    <div class="ios-nmsg">here&rsquo;s the Unsloth GitHub link</div>
+                  </div>
+                </div>
+                <div class="ios-preview">
+                  <div class="ios-ptop">unslothai / unsloth</div>
+                  <div class="ios-psub">github.com/unslothai/unsloth &middot; 2x faster LLM fine-tuning</div>
+                </div>
+              </div>
+              <div class="cta-pill" id="b15cta">Comment <b>&ldquo;UNSLOTH&rdquo;</b></div>
+            </div></div>
+        </div>
+      </section>
+
+      <div class="presenter" id="presenter" data-layout-allow-overflow>
+        <div class="pavan-rig" id="pavanRig">
+          <div class="pavan-pop" id="pavanPop">
+            <img class="pavan-pose" id="pose_point_up" src="assets/character/point_up.png" alt="Presenter pointing up" />
+            <img class="pavan-pose" id="pose_shocked" src="assets/character/shocked.png" alt="Presenter shocked" />
+            <img class="pavan-pose" id="pose_thinking" src="assets/character/thinking.png" alt="Presenter thinking" />
+            <img class="pavan-pose" id="pose_explain" src="assets/character/explain.png" alt="Presenter explaining" />
+            <img class="pavan-pose" id="pose_celebrate" src="assets/character/celebrate.png" alt="Presenter celebrating" />
+          </div>
+        </div>
+      </div>
+
+      <audio id="voice" data-start="0" data-duration="22.388" data-track-index="5" src="assets/voice.wav"></audio>
+      <audio id="bgm" data-start="0" data-duration="22.388" data-track-index="6" data-volume="0.11" src="assets/music.wav"></audio>
+      <audio id="sfx1" data-start="0.03" data-duration="0.25" data-track-index="7" data-volume="0.32" src="assets/sfx/whoosh-fast-soft.wav"></audio>
+      <audio id="sfx2" data-start="1.457" data-duration="0.223" data-track-index="7" data-volume="0.28" src="assets/sfx/swish-soft.wav"></audio>
+      <audio id="sfx3" data-start="3.113" data-duration="1.145" data-track-index="7" data-volume="0.32" src="assets/sfx/impact-deep-firm.wav"></audio>
+      <audio id="sfx4" data-start="3.938" data-duration="0.019" data-track-index="7" data-volume="0.28" src="assets/sfx/click-button-firm.wav"></audio>
+      <audio id="sfx5" data-start="6.253" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx6" data-start="7.873" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx7" data-start="9.602" data-duration="0.04" data-track-index="7" data-volume="0.28" src="assets/sfx/pop-small-in.wav"></audio>
+      <audio id="sfx8" data-start="11.113" data-duration="0.04" data-track-index="7" data-volume="0.28" src="assets/sfx/pop-small-in.wav"></audio>
+      <audio id="sfx9" data-start="12.33" data-duration="0.223" data-track-index="7" data-volume="0.28" src="assets/sfx/swish-soft.wav"></audio>
+      <audio id="sfx10" data-start="13.726" data-duration="0.016" data-track-index="7" data-volume="0.28" src="assets/sfx/click-button-soft.wav"></audio>
+      <audio id="sfx11" data-start="15.269" data-duration="0.09" data-track-index="7" data-volume="0.28" src="assets/sfx/keyboard-return-firm.wav"></audio>
+      <audio id="sfx12" data-start="16.432" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx13" data-start="18.191" data-duration="0.089" data-track-index="7" data-volume="0.28" src="assets/sfx/keyboard-letter-soft.wav"></audio>
+      <audio id="sfx14" data-start="19.391" data-duration="1.19" data-track-index="7" data-volume="0.26" src="assets/sfx/riser-1s-soft.wav"></audio>
+      <audio id="sfx15" data-start="20.649" data-duration="0.328" data-track-index="7" data-volume="0.34" src="assets/sfx/notification-attention-soft.wav"></audio>
+
+      <svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)" opacity="0.12"/></svg>
+    </div>
+    <script>
+            const gsap = window.gsap;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const D = 22.388;
+      tl.fromTo("#progFill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+      tl.to("#pavanRig", { y: -8, duration: 0.95, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 0.95) - 1), yoyo: true }, 0);
+      gsap.set(["#pose_shocked", "#pose_thinking", "#pose_explain", "#pose_celebrate"], { autoAlpha: 0 });
+      gsap.set("#pose_point_up", { autoAlpha: 1 });
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 0.0);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 0.0);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 1.457);
+      tl.set("#pose_thinking", { autoAlpha: 1 }, 1.457);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 1.457);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 1.457);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)" }, 1.457);
+      tl.set("#pose_thinking", { autoAlpha: 0 }, 3.113);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 3.113);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 3.113);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 3.113);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 3.113);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 3.938);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 3.938);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 3.938);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 3.938);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 3.938);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 6.253);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 6.253);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 6.253);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 6.253);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 6.253);
+      tl.set("#pose_celebrate", { autoAlpha: 0 }, 7.873);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 7.873);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 7.873);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 7.873);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 7.873);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 9.602);
+      tl.set("#pose_point_up", { autoAlpha: 1 }, 9.602);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 9.602);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 9.602);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 9.602);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 11.113);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 11.113);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 11.113);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 12.33);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 12.33);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 12.33);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 12.33);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 12.33);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 13.726);
+      tl.set("#pose_thinking", { autoAlpha: 1 }, 13.726);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 13.726);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 13.726);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 13.726);
+      tl.set("#pose_thinking", { autoAlpha: 0 }, 15.269);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 15.269);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 15.269);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 15.269);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 15.269);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 16.432);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 16.432);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 16.432);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 16.432);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 16.432);
+      tl.set("#pose_celebrate", { autoAlpha: 0 }, 18.191);
+      tl.set("#pose_point_up", { autoAlpha: 1 }, 18.191);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 18.191);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 18.191);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 18.191);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 19.391);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 19.391);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 19.391);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 19.391);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 19.391);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 20.649);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 20.649);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 20.649);
+      tl.fromTo("#ht1", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 0.0);
+      tl.fromTo("#ht1 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 0.06);
+      tl.fromTo("#ht2", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 1.457);
+      tl.fromTo("#ht2 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 1.517);
+      tl.fromTo("#ht3", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 3.113);
+      tl.fromTo("#ht3 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 3.173);
+      tl.fromTo("#ht4", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 3.938);
+      tl.fromTo("#ht4 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 3.998);
+      tl.fromTo("#ht5", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 6.253);
+      tl.fromTo("#ht5 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 6.313);
+      tl.fromTo("#ht6", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 7.873);
+      tl.fromTo("#ht6 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 7.933);
+      tl.fromTo("#ht7", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 9.602);
+      tl.fromTo("#ht7 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 9.662);
+      tl.fromTo("#ht8", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 11.113);
+      tl.fromTo("#ht8 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 11.173);
+      tl.fromTo("#ht9", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 12.33);
+      tl.fromTo("#ht9 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 12.39);
+      tl.fromTo("#ht10", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 13.726);
+      tl.fromTo("#ht10 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 13.786);
+      tl.fromTo("#ht11", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 15.269);
+      tl.fromTo("#ht11 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 15.329);
+      tl.fromTo("#ht12", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 16.432);
+      tl.fromTo("#ht12 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 16.492);
+      tl.fromTo("#ht13", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 18.191);
+      tl.fromTo("#ht13 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 18.251);
+      tl.fromTo("#ht14", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 19.391);
+      tl.fromTo("#ht14 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 19.451);
+      tl.fromTo("#ht15", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 20.649);
+      tl.fromTo("#ht15 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 20.709);
+      
+      tl.fromTo("#b1hero", { y: 55, scale: 0.85, opacity: 0.7 }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: "back.out(1.6)" }, 0.02);
+      tl.fromTo("#b1fill", { scaleX: 0.05 }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0.04);
+      tl.fromTo("#b1ring", { scale: 0.65, rotation: 0 }, { scale: 1.18, rotation: 180, duration: 1.45, ease: "power1.inOut" }, 0.02);
+      tl.fromTo("#b1c1", { x: -60, y: 20 }, { x: 0, y: -12, duration: 0.9, ease: "sine.inOut" }, 0.1);
+      tl.fromTo("#b1c2", { x: 60, y: -20 }, { x: 0, y: 12, duration: 0.9, ease: "sine.inOut" }, 0.2);
+
+      tl.fromTo("#b2card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 3.113);
+      tl.fromTo("#b3card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 3.938);
+      tl.fromTo("#b4card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 6.253);
+      tl.fromTo("#b4bar", { scaleX: 0.2, transformOrigin: "left center" }, { scaleX: 1, duration: 0.45, ease: "back.out(1.4)" }, 6.353);
+      tl.fromTo("#b5card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 7.873);
+      tl.fromTo("#b5bar", { scaleX: 1.6, transformOrigin: "left center" }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, 7.973);
+      tl.fromTo("#b6acard", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 9.602);
+      tl.fromTo(".m-box3", { y: 24, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.22, stagger: 0.08 }, 11.113);
+      tl.fromTo("#b7card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 12.33);
+      tl.fromTo("#b8card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 13.726);
+      tl.fromTo("#b9card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 15.269);
+      tl.fromTo("#b10card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 16.432);
+      tl.fromTo("#b11card", { y: 24, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.22 }, 18.191);
+      tl.fromTo("#b12card", { y: 24, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.22 }, 19.391);
+      tl.fromTo("#b15phone", { y: 38, scale: 0.93, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.5)" }, 20.649);
+      tl.fromTo("#b15cta", { scale: 0.88, opacity: 0.85 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 20.789);
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

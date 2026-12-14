@@ -1,0 +1,52 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop paying monthly AI bills. Run models locally with Ollama.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop paying AI API bills." },
+        { "word": "Run", "occ": 0, "caption": "Run models locally." }
+      ]
+    },
+    {
+      "text": "Ollama packs DeepSeek, Llama, and Qwen into one tiny CLI that runs right on your laptop.",
+      "anchors": [
+        { "word": "Ollama", "occ": 0, "caption": "Meet Ollama." },
+        { "word": "DeepSeek", "occ": 0, "caption": "DeepSeek, Llama, Qwen" },
+        { "word": "into", "occ": 0, "caption": "in one tiny CLI" },
+        { "word": "that", "occ": 0, "caption": "right on your laptop." }
+      ]
+    },
+    {
+      "text": "One command downloads the weights and starts a local OpenAI-compatible server.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One terminal command" },
+        { "word": "starts", "occ": 0, "caption": "starts a local server." }
+      ]
+    },
+    {
+      "text": "Zero internet needed, zero data leaks, and zero token limits.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero internet needed." },
+        { "word": "zero", "occ": 1, "caption": "Zero data leaks." },
+        { "word": "and", "occ": 0, "caption": "Zero token limits." }
+      ]
+    },
+    {
+      "text": "Plug it into Cursor, Aider, or Python in seconds.",
+      "anchors": [
+        { "word": "Plug", "occ": 0, "caption": "Plug into Cursor or Aider." },
+        { "word": "in", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment OLLAMA and I'll DM the link.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment OLLAMA — I'll DM the link." }
+      ]
+    }
+  ]
+}

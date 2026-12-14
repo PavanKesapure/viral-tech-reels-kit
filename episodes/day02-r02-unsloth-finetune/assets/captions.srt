@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:01,457
+Fine-tuning LLMs
+
+2
+00:00:01,457 --> 00:00:03,113
+needed huge cloud GPUs.
+
+3
+00:00:03,113 --> 00:00:03,938
+Meet Unsloth.
+
+4
+00:00:03,938 --> 00:00:06,253
+Custom Triton kernels
+
+5
+00:00:06,253 --> 00:00:07,873
+train 2x faster
+
+6
+00:00:07,873 --> 00:00:09,602
+with 70% less VRAM.
+
+7
+00:00:09,602 --> 00:00:11,113
+Fine-tune Llama
+
+8
+00:00:11,113 --> 00:00:12,330
+Qwen, or DeepSeek
+
+9
+00:00:12,330 --> 00:00:13,726
+on a free Colab T4.
+
+10
+00:00:13,726 --> 00:00:15,269
+0% accuracy loss.
+
+11
+00:00:15,269 --> 00:00:16,432
+Full LoRA & QLoRA.
+
+12
+00:00:16,432 --> 00:00:18,191
+Export straight to Ollama.
+
+13
+00:00:18,191 --> 00:00:19,391
+One pip install.
+
+14
+00:00:19,391 --> 00:00:20,649
+Free. Open source.
+
+15
+00:00:20,649 --> 00:00:22,388
+Comment UNSLOTH — I'll DM the repo.

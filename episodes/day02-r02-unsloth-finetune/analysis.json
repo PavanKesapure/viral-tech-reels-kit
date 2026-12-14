@@ -1,0 +1,29 @@
+{
+  "video": "output/day02-r02-unsloth-finetune-final.mp4",
+  "duration_s": 22.4,
+  "scores": {
+    "total": 100,
+    "hook": 25,
+    "pacing": 25,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 4.08,
+    "hook_words": 2,
+    "beat_count": 15,
+    "avg_beat_s": 1.49,
+    "max_beat_s": 2.31,
+    "surface_switch_ratio": 1.0,
+    "unique_svg_assets": 21,
+    "gsap_tweens": 121,
+    "lufs": -14.2,
+    "true_peak_db": -1.49,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [],
+  "recommendations": []
+}
