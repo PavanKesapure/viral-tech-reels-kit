@@ -1,0 +1,351 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 19.805,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop uploading 50 files.",
+      "duration": 2.301
+    },
+    {
+      "start": 2.301,
+      "text": "Meet Repomix.",
+      "duration": 1.211
+    },
+    {
+      "start": 3.512,
+      "text": "Pack your entire codebase",
+      "duration": 1.054
+    },
+    {
+      "start": 4.566,
+      "text": "into one AI-ready file.",
+      "duration": 1.256
+    },
+    {
+      "start": 5.822,
+      "text": "Respects .gitignore,",
+      "duration": 2.478
+    },
+    {
+      "start": 8.3,
+      "text": "counts exact LLM tokens.",
+      "duration": 1.675
+    },
+    {
+      "start": 9.975,
+      "text": "Built-in Secretlint",
+      "duration": 1.673
+    },
+    {
+      "start": 11.648,
+      "text": "blocks leaked API keys.",
+      "duration": 2.015
+    },
+    {
+      "start": 13.663,
+      "text": "One npx command.",
+      "duration": 1.342
+    },
+    {
+      "start": 15.005,
+      "text": "Works on remote URLs.",
+      "duration": 1.684
+    },
+    {
+      "start": 16.689,
+      "text": "Free. Open source.",
+      "duration": 1.409
+    },
+    {
+      "start": 18.098,
+      "text": "Comment REPOMIX \u2014 I'll DM it.",
+      "duration": 1.707
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.326
+    },
+    {
+      "text": "uploading",
+      "start": 0.367,
+      "duration": 0.315
+    },
+    {
+      "text": "fifty",
+      "start": 0.693,
+      "duration": 0.304
+    },
+    {
+      "text": "files",
+      "start": 1.008,
+      "duration": 0.402
+    },
+    {
+      "text": "one",
+      "start": 1.421,
+      "duration": 0.13
+    },
+    {
+      "text": "by",
+      "start": 1.563,
+      "duration": 0.12
+    },
+    {
+      "text": "one",
+      "start": 1.693,
+      "duration": 0.163
+    },
+    {
+      "text": "to",
+      "start": 1.867,
+      "duration": 0.054
+    },
+    {
+      "text": "Claude",
+      "start": 1.932,
+      "duration": 0.37
+    },
+    {
+      "text": "Meet",
+      "start": 2.331,
+      "duration": 0.228
+    },
+    {
+      "text": "Repomix",
+      "start": 2.57,
+      "duration": 0.663
+    },
+    {
+      "text": "Pack",
+      "start": 3.542,
+      "duration": 0.228
+    },
+    {
+      "text": "your",
+      "start": 3.781,
+      "duration": 0.098
+    },
+    {
+      "text": "whole",
+      "start": 3.89,
+      "duration": 0.217
+    },
+    {
+      "text": "codebase",
+      "start": 4.118,
+      "duration": 0.467
+    },
+    {
+      "text": "into",
+      "start": 4.596,
+      "duration": 0.141
+    },
+    {
+      "text": "one",
+      "start": 4.749,
+      "duration": 0.141
+    },
+    {
+      "text": "AI-ready",
+      "start": 4.901,
+      "duration": 0.5
+    },
+    {
+      "text": "file",
+      "start": 5.412,
+      "duration": 0.391
+    },
+    {
+      "text": "It",
+      "start": 5.852,
+      "duration": 0.141
+    },
+    {
+      "text": "respects",
+      "start": 6.004,
+      "duration": 0.391
+    },
+    {
+      "text": "gitignore",
+      "start": 6.406,
+      "duration": 0.446
+    },
+    {
+      "text": "strips",
+      "start": 7.156,
+      "duration": 0.25
+    },
+    {
+      "text": "node",
+      "start": 7.417,
+      "duration": 0.185
+    },
+    {
+      "text": "modules",
+      "start": 7.613,
+      "duration": 0.554
+    },
+    {
+      "text": "and",
+      "start": 8.33,
+      "duration": 0.109
+    },
+    {
+      "text": "counts",
+      "start": 8.45,
+      "duration": 0.283
+    },
+    {
+      "text": "exact",
+      "start": 8.743,
+      "duration": 0.37
+    },
+    {
+      "text": "LLM",
+      "start": 9.124,
+      "duration": 0.348
+    },
+    {
+      "text": "tokens",
+      "start": 9.483,
+      "duration": 0.478
+    },
+    {
+      "text": "Even",
+      "start": 10.005,
+      "duration": 0.261
+    },
+    {
+      "text": "better",
+      "start": 10.276,
+      "duration": 0.304
+    },
+    {
+      "text": "built-in",
+      "start": 10.863,
+      "duration": 0.272
+    },
+    {
+      "text": "Secretlint",
+      "start": 11.146,
+      "duration": 0.522
+    },
+    {
+      "text": "blocks",
+      "start": 11.678,
+      "duration": 0.37
+    },
+    {
+      "text": "leaked",
+      "start": 12.059,
+      "duration": 0.196
+    },
+    {
+      "text": "API",
+      "start": 12.276,
+      "duration": 0.489
+    },
+    {
+      "text": "keys",
+      "start": 12.776,
+      "duration": 0.239
+    },
+    {
+      "text": "automatically",
+      "start": 13.026,
+      "duration": 0.62
+    },
+    {
+      "text": "One",
+      "start": 13.693,
+      "duration": 0.228
+    },
+    {
+      "text": "npx",
+      "start": 13.932,
+      "duration": 0.37
+    },
+    {
+      "text": "command",
+      "start": 14.313,
+      "duration": 0.413
+    },
+    {
+      "text": "Works",
+      "start": 15.035,
+      "duration": 0.337
+    },
+    {
+      "text": "on",
+      "start": 15.382,
+      "duration": 0.087
+    },
+    {
+      "text": "remote",
+      "start": 15.48,
+      "duration": 0.359
+    },
+    {
+      "text": "GitHub",
+      "start": 15.85,
+      "duration": 0.293
+    },
+    {
+      "text": "URLs",
+      "start": 16.154,
+      "duration": 0.554
+    },
+    {
+      "text": "and",
+      "start": 16.719,
+      "duration": 0.13
+    },
+    {
+      "text": "MIT",
+      "start": 16.861,
+      "duration": 0.543
+    },
+    {
+      "text": "open",
+      "start": 17.415,
+      "duration": 0.228
+    },
+    {
+      "text": "source",
+      "start": 17.654,
+      "duration": 0.435
+    },
+    {
+      "text": "Comment",
+      "start": 18.128,
+      "duration": 0.391
+    },
+    {
+      "text": "REPOMIX",
+      "start": 18.53,
+      "duration": 0.457
+    },
+    {
+      "text": "for",
+      "start": 18.998,
+      "duration": 0.087
+    },
+    {
+      "text": "the",
+      "start": 19.096,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 19.182,
+      "duration": 0.38
+    }
+  ]
+}

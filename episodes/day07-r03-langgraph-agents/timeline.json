@@ -1,0 +1,326 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 17.548,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Linear AI chains break.",
+      "duration": 2.267
+    },
+    {
+      "start": 2.267,
+      "text": "Meet LangGraph.",
+      "duration": 1.015
+    },
+    {
+      "start": 3.282,
+      "text": "Stateful multi-agent loops",
+      "duration": 1.5
+    },
+    {
+      "start": 4.782,
+      "text": "with full control.",
+      "duration": 0.765
+    },
+    {
+      "start": 5.547,
+      "text": "Retry, branch & loop",
+      "duration": 2.479
+    },
+    {
+      "start": 8.026,
+      "text": "in cyclic state graphs.",
+      "duration": 0.933
+    },
+    {
+      "start": 8.959,
+      "text": "Pause for human approval.",
+      "duration": 1.587
+    },
+    {
+      "start": 10.546,
+      "text": "Time-travel checkpoints.",
+      "duration": 1.364
+    },
+    {
+      "start": 11.91,
+      "text": "Python & TypeScript.",
+      "duration": 1.721
+    },
+    {
+      "start": 13.631,
+      "text": "Token streaming built in.",
+      "duration": 1.153
+    },
+    {
+      "start": 14.784,
+      "text": "Free. Open source.",
+      "duration": 1.177
+    },
+    {
+      "start": 15.961,
+      "text": "Comment LANGGRAPH \u2014 I'll DM it.",
+      "duration": 1.587
+    }
+  ],
+  "words": [
+    {
+      "text": "Linear",
+      "start": 0.03,
+      "duration": 0.38
+    },
+    {
+      "text": "AI",
+      "start": 0.421,
+      "duration": 0.293
+    },
+    {
+      "text": "chains",
+      "start": 0.726,
+      "duration": 0.326
+    },
+    {
+      "text": "break",
+      "start": 1.063,
+      "duration": 0.25
+    },
+    {
+      "text": "on",
+      "start": 1.323,
+      "duration": 0.13
+    },
+    {
+      "text": "real",
+      "start": 1.465,
+      "duration": 0.217
+    },
+    {
+      "text": "workflows",
+      "start": 1.693,
+      "duration": 0.565
+    },
+    {
+      "text": "Meet",
+      "start": 2.297,
+      "duration": 0.207
+    },
+    {
+      "text": "LangGraph",
+      "start": 2.514,
+      "duration": 0.489
+    },
+    {
+      "text": "Build",
+      "start": 3.312,
+      "duration": 0.261
+    },
+    {
+      "text": "stateful",
+      "start": 3.584,
+      "duration": 0.359
+    },
+    {
+      "text": "multi-agent",
+      "start": 3.954,
+      "duration": 0.598
+    },
+    {
+      "text": "loops",
+      "start": 4.562,
+      "duration": 0.239
+    },
+    {
+      "text": "with",
+      "start": 4.812,
+      "duration": 0.109
+    },
+    {
+      "text": "full",
+      "start": 4.932,
+      "duration": 0.185
+    },
+    {
+      "text": "control",
+      "start": 5.127,
+      "duration": 0.413
+    },
+    {
+      "text": "Agents",
+      "start": 5.577,
+      "duration": 0.37
+    },
+    {
+      "text": "can",
+      "start": 5.958,
+      "duration": 0.13
+    },
+    {
+      "text": "retry",
+      "start": 6.099,
+      "duration": 0.402
+    },
+    {
+      "text": "branch",
+      "start": 6.773,
+      "duration": 0.402
+    },
+    {
+      "text": "and",
+      "start": 7.414,
+      "duration": 0.087
+    },
+    {
+      "text": "call",
+      "start": 7.512,
+      "duration": 0.239
+    },
+    {
+      "text": "tools",
+      "start": 7.762,
+      "duration": 0.283
+    },
+    {
+      "text": "in",
+      "start": 8.056,
+      "duration": 0.076
+    },
+    {
+      "text": "cyclic",
+      "start": 8.143,
+      "duration": 0.359
+    },
+    {
+      "text": "graphs",
+      "start": 8.512,
+      "duration": 0.457
+    },
+    {
+      "text": "Pause",
+      "start": 8.989,
+      "duration": 0.326
+    },
+    {
+      "text": "any",
+      "start": 9.326,
+      "duration": 0.185
+    },
+    {
+      "text": "run",
+      "start": 9.521,
+      "duration": 0.196
+    },
+    {
+      "text": "for",
+      "start": 9.728,
+      "duration": 0.13
+    },
+    {
+      "text": "human",
+      "start": 9.869,
+      "duration": 0.261
+    },
+    {
+      "text": "approval",
+      "start": 10.141,
+      "duration": 0.424
+    },
+    {
+      "text": "and",
+      "start": 10.576,
+      "duration": 0.098
+    },
+    {
+      "text": "rewind",
+      "start": 10.684,
+      "duration": 0.391
+    },
+    {
+      "text": "state",
+      "start": 11.086,
+      "duration": 0.228
+    },
+    {
+      "text": "checkpoints",
+      "start": 11.326,
+      "duration": 0.587
+    },
+    {
+      "text": "Python",
+      "start": 11.94,
+      "duration": 0.511
+    },
+    {
+      "text": "and",
+      "start": 12.461,
+      "duration": 0.087
+    },
+    {
+      "text": "TypeScript",
+      "start": 12.559,
+      "duration": 0.5
+    },
+    {
+      "text": "ready",
+      "start": 13.07,
+      "duration": 0.283
+    },
+    {
+      "text": "Streaming",
+      "start": 13.661,
+      "duration": 0.435
+    },
+    {
+      "text": "built",
+      "start": 14.107,
+      "duration": 0.196
+    },
+    {
+      "text": "in",
+      "start": 14.314,
+      "duration": 0.152
+    },
+    {
+      "text": "MIT",
+      "start": 14.814,
+      "duration": 0.478
+    },
+    {
+      "text": "open",
+      "start": 15.303,
+      "duration": 0.228
+    },
+    {
+      "text": "source",
+      "start": 15.542,
+      "duration": 0.424
+    },
+    {
+      "text": "Comment",
+      "start": 15.991,
+      "duration": 0.391
+    },
+    {
+      "text": "LANGGRAPH",
+      "start": 16.393,
+      "duration": 0.348
+    },
+    {
+      "text": "for",
+      "start": 16.751,
+      "duration": 0.098
+    },
+    {
+      "text": "the",
+      "start": 16.86,
+      "duration": 0.065
+    },
+    {
+      "text": "repo",
+      "start": 16.936,
+      "duration": 0.37
+    }
+  ]
+}

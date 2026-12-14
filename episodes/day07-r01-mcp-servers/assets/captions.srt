@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,407
+Stop writing custom AI glue.
+
+2
+00:00:02,407 --> 00:00:03,912
+Meet MCP Servers.
+
+3
+00:00:03,912 --> 00:00:05,593
+USB-C for AI agents.
+
+4
+00:00:05,593 --> 00:00:07,039
+Connect Claude or Cursor
+
+5
+00:00:07,039 --> 00:00:08,539
+to GitHub & Postgres
+
+6
+00:00:08,539 --> 00:00:09,583
+and Slack in seconds.
+
+7
+00:00:09,583 --> 00:00:12,040
+One open protocol.
+
+8
+00:00:12,040 --> 00:00:13,181
+Run SQL & open PRs
+
+9
+00:00:13,181 --> 00:00:13,955
+with strict permissions.
+
+10
+00:00:13,955 --> 00:00:15,916
+Install via npx or Docker.
+
+11
+00:00:15,916 --> 00:00:17,744
+Free. Open source.
+
+12
+00:00:17,744 --> 00:00:19,432
+Comment MCP — I'll DM the repo.

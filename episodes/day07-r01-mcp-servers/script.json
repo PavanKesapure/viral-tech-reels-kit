@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop writing custom glue code for every AI tool.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop writing custom AI glue." }
+      ]
+    },
+    {
+      "text": "Meet MCP Servers. Think of it as USB-C for AI.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet MCP Servers." },
+        { "word": "Think", "occ": 0, "caption": "USB-C for AI agents." }
+      ]
+    },
+    {
+      "text": "Plug Claude or Cursor straight into GitHub, Postgres, and Slack in seconds.",
+      "anchors": [
+        { "word": "Plug", "occ": 0, "caption": "Connect Claude or Cursor" },
+        { "word": "into", "occ": 0, "caption": "to GitHub & Postgres" },
+        { "word": "and", "occ": 0, "caption": "and Slack in seconds." }
+      ]
+    },
+    {
+      "text": "One open protocol lets agents read files, run SQL, and open pull requests.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One open protocol." },
+        { "word": "run", "occ": 0, "caption": "Run SQL & open PRs" },
+        { "word": "pull", "occ": 0, "caption": "with strict permissions." }
+      ]
+    },
+    {
+      "text": "Install via npx or Docker. Completely free and open source.",
+      "anchors": [
+        { "word": "Install", "occ": 0, "caption": "Install via npx or Docker." },
+        { "word": "Completely", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment MCP for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment MCP — I'll DM the repo." }
+      ]
+    }
+  ]
+}

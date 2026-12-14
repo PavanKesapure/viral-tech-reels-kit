@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop uploading fifty files one by one to Claude.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop uploading 50 files." }
+      ]
+    },
+    {
+      "text": "Meet Repomix. Pack your whole codebase into one AI-ready file.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Repomix." },
+        { "word": "Pack", "occ": 0, "caption": "Pack your entire codebase" },
+        { "word": "into", "occ": 0, "caption": "into one AI-ready file." }
+      ]
+    },
+    {
+      "text": "It respects gitignore, strips node modules, and counts exact LLM tokens.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "Respects .gitignore," },
+        { "word": "and", "occ": 0, "caption": "counts exact LLM tokens." }
+      ]
+    },
+    {
+      "text": "Even better: built-in Secretlint blocks leaked API keys automatically.",
+      "anchors": [
+        { "word": "Even", "occ": 0, "caption": "Built-in Secretlint" },
+        { "word": "blocks", "occ": 0, "caption": "blocks leaked API keys." }
+      ]
+    },
+    {
+      "text": "One npx command. Works on remote GitHub URLs and MIT open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One npx command." },
+        { "word": "Works", "occ": 0, "caption": "Works on remote URLs." },
+        { "word": "and", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment REPOMIX for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment REPOMIX — I'll DM it." }
+      ]
+    }
+  ]
+}

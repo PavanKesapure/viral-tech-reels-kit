@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Linear AI chains break on real workflows.",
+      "anchors": [
+        { "word": "Linear", "occ": 0, "caption": "Linear AI chains break." }
+      ]
+    },
+    {
+      "text": "Meet LangGraph. Build stateful multi-agent loops with full control.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet LangGraph." },
+        { "word": "Build", "occ": 0, "caption": "Stateful multi-agent loops" },
+        { "word": "with", "occ": 0, "caption": "with full control." }
+      ]
+    },
+    {
+      "text": "Agents can retry, branch, and call tools in cyclic graphs.",
+      "anchors": [
+        { "word": "Agents", "occ": 0, "caption": "Retry, branch & loop" },
+        { "word": "in", "occ": 0, "caption": "in cyclic state graphs." }
+      ]
+    },
+    {
+      "text": "Pause any run for human approval and rewind state checkpoints.",
+      "anchors": [
+        { "word": "Pause", "occ": 0, "caption": "Pause for human approval." },
+        { "word": "and", "occ": 0, "caption": "Time-travel checkpoints." }
+      ]
+    },
+    {
+      "text": "Python and TypeScript ready. Streaming built in, MIT open source.",
+      "anchors": [
+        { "word": "Python", "occ": 0, "caption": "Python & TypeScript." },
+        { "word": "Streaming", "occ": 0, "caption": "Token streaming built in." },
+        { "word": "MIT", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment LANGGRAPH for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment LANGGRAPH — I'll DM it." }
+      ]
+    }
+  ]
+}

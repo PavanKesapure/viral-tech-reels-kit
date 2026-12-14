@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,267
+Linear AI chains break.
+
+2
+00:00:02,267 --> 00:00:03,282
+Meet LangGraph.
+
+3
+00:00:03,282 --> 00:00:04,782
+Stateful multi-agent loops
+
+4
+00:00:04,782 --> 00:00:05,547
+with full control.
+
+5
+00:00:05,547 --> 00:00:08,026
+Retry, branch & loop
+
+6
+00:00:08,026 --> 00:00:08,959
+in cyclic state graphs.
+
+7
+00:00:08,959 --> 00:00:10,546
+Pause for human approval.
+
+8
+00:00:10,546 --> 00:00:11,910
+Time-travel checkpoints.
+
+9
+00:00:11,910 --> 00:00:13,631
+Python & TypeScript.
+
+10
+00:00:13,631 --> 00:00:14,784
+Token streaming built in.
+
+11
+00:00:14,784 --> 00:00:15,961
+Free. Open source.
+
+12
+00:00:15,961 --> 00:00:17,548
+Comment LANGGRAPH — I'll DM it.

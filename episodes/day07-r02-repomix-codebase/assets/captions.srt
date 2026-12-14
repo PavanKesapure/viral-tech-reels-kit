@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,301
+Stop uploading 50 files.
+
+2
+00:00:02,301 --> 00:00:03,512
+Meet Repomix.
+
+3
+00:00:03,512 --> 00:00:04,566
+Pack your entire codebase
+
+4
+00:00:04,566 --> 00:00:05,822
+into one AI-ready file.
+
+5
+00:00:05,822 --> 00:00:08,300
+Respects .gitignore,
+
+6
+00:00:08,300 --> 00:00:09,975
+counts exact LLM tokens.
+
+7
+00:00:09,975 --> 00:00:11,648
+Built-in Secretlint
+
+8
+00:00:11,648 --> 00:00:13,663
+blocks leaked API keys.
+
+9
+00:00:13,663 --> 00:00:15,005
+One npx command.
+
+10
+00:00:15,005 --> 00:00:16,689
+Works on remote URLs.
+
+11
+00:00:16,689 --> 00:00:18,098
+Free. Open source.
+
+12
+00:00:18,098 --> 00:00:19,805
+Comment REPOMIX — I'll DM it.
