@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop guessing if your AI prompts work.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop guessing if prompts work." }
+      ]
+    },
+    {
+      "text": "Meet Promptfoo. Test and red-team LLMs right from your terminal.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Promptfoo." },
+        { "word": "Test", "occ": 0, "caption": "Test & red-team LLMs" },
+        { "word": "right", "occ": 0, "caption": "right in your terminal." }
+      ]
+    },
+    {
+      "text": "Compare Claude, GPT, and Ollama side by side on real test cases.",
+      "anchors": [
+        { "word": "Compare", "occ": 0, "caption": "Compare Claude & Ollama" },
+        { "word": "side", "occ": 0, "caption": "on real test cases." }
+      ]
+    },
+    {
+      "text": "Run automated red-team scans for prompt injection and data leaks.",
+      "anchors": [
+        { "word": "Run", "occ": 0, "caption": "Automated red-team scans" },
+        { "word": "prompt", "occ": 0, "caption": "stop injection & leaks." }
+      ]
+    },
+    {
+      "text": "One npx command. Runs locally and MIT open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One npx command." },
+        { "word": "Runs", "occ": 0, "caption": "Runs 100% locally." },
+        { "word": "and", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment PROMPTFOO for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment PROMPTFOO — I'll DM it." }
+      ]
+    }
+  ]
+}

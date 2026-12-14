@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:01,851
+Stop paying Zapier $100s.
+
+2
+00:00:01,851 --> 00:00:02,997
+Meet n8n.
+
+3
+00:00:02,997 --> 00:00:05,008
+Self-hosted AI workflows
+
+4
+00:00:05,008 --> 00:00:06,445
+with 400+ integrations.
+
+5
+00:00:06,445 --> 00:00:07,902
+Visual AI agent nodes.
+
+6
+00:00:07,902 --> 00:00:09,532
+Connect Postgres & Slack.
+
+7
+00:00:09,532 --> 00:00:10,750
+Run custom JS or Python.
+
+8
+00:00:10,750 --> 00:00:12,750
+Claude, OpenAI, or Ollama.
+
+9
+00:00:12,750 --> 00:00:14,144
+Zero per-task fees.
+
+10
+00:00:14,144 --> 00:00:15,398
+One Docker command.
+
+11
+00:00:15,398 --> 00:00:17,169
+Free. Open source.
+
+12
+00:00:17,169 --> 00:00:19,166
+Comment N8N — I'll DM the repo.

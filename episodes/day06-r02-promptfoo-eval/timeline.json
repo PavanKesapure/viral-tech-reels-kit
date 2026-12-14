@@ -1,0 +1,336 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 17.5,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop guessing if prompts work.",
+      "duration": 1.795
+    },
+    {
+      "start": 1.795,
+      "text": "Meet Promptfoo.",
+      "duration": 1.037
+    },
+    {
+      "start": 2.832,
+      "text": "Test & red-team LLMs",
+      "duration": 1.478
+    },
+    {
+      "start": 4.31,
+      "text": "right in your terminal.",
+      "duration": 0.879
+    },
+    {
+      "start": 5.189,
+      "text": "Compare Claude & Ollama",
+      "duration": 2.239
+    },
+    {
+      "start": 7.428,
+      "text": "on real test cases.",
+      "duration": 1.914
+    },
+    {
+      "start": 9.342,
+      "text": "Automated red-team scans",
+      "duration": 1.554
+    },
+    {
+      "start": 10.896,
+      "text": "stop injection & leaks.",
+      "duration": 1.491
+    },
+    {
+      "start": 12.387,
+      "text": "One npx command.",
+      "duration": 1.342
+    },
+    {
+      "start": 13.729,
+      "text": "Runs 100% locally.",
+      "duration": 0.739
+    },
+    {
+      "start": 14.468,
+      "text": "Free. Open source.",
+      "duration": 1.369
+    },
+    {
+      "start": 15.837,
+      "text": "Comment PROMPTFOO \u2014 I'll DM it.",
+      "duration": 1.663
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.326
+    },
+    {
+      "text": "guessing",
+      "start": 0.367,
+      "duration": 0.304
+    },
+    {
+      "text": "if",
+      "start": 0.682,
+      "duration": 0.076
+    },
+    {
+      "text": "your",
+      "start": 0.769,
+      "duration": 0.12
+    },
+    {
+      "text": "AI",
+      "start": 0.9,
+      "duration": 0.239
+    },
+    {
+      "text": "prompts",
+      "start": 1.15,
+      "duration": 0.326
+    },
+    {
+      "text": "work",
+      "start": 1.487,
+      "duration": 0.315
+    },
+    {
+      "text": "Meet",
+      "start": 1.825,
+      "duration": 0.239
+    },
+    {
+      "text": "Promptfoo",
+      "start": 2.075,
+      "duration": 0.478
+    },
+    {
+      "text": "Test",
+      "start": 2.862,
+      "duration": 0.37
+    },
+    {
+      "text": "and",
+      "start": 3.275,
+      "duration": 0.12
+    },
+    {
+      "text": "red-team",
+      "start": 3.405,
+      "duration": 0.402
+    },
+    {
+      "text": "LLMs",
+      "start": 3.862,
+      "duration": 0.467
+    },
+    {
+      "text": "right",
+      "start": 4.34,
+      "duration": 0.163
+    },
+    {
+      "text": "from",
+      "start": 4.514,
+      "duration": 0.12
+    },
+    {
+      "text": "your",
+      "start": 4.644,
+      "duration": 0.087
+    },
+    {
+      "text": "terminal",
+      "start": 4.742,
+      "duration": 0.435
+    },
+    {
+      "text": "Compare",
+      "start": 5.219,
+      "duration": 0.348
+    },
+    {
+      "text": "Claude",
+      "start": 5.578,
+      "duration": 0.359
+    },
+    {
+      "text": "GPT",
+      "start": 6.208,
+      "duration": 0.63
+    },
+    {
+      "text": "and",
+      "start": 7.034,
+      "duration": 0.12
+    },
+    {
+      "text": "Ollama",
+      "start": 7.165,
+      "duration": 0.283
+    },
+    {
+      "text": "side",
+      "start": 7.458,
+      "duration": 0.272
+    },
+    {
+      "text": "by",
+      "start": 7.741,
+      "duration": 0.13
+    },
+    {
+      "text": "side",
+      "start": 7.882,
+      "duration": 0.359
+    },
+    {
+      "text": "on",
+      "start": 8.252,
+      "duration": 0.13
+    },
+    {
+      "text": "real",
+      "start": 8.393,
+      "duration": 0.207
+    },
+    {
+      "text": "test",
+      "start": 8.61,
+      "duration": 0.25
+    },
+    {
+      "text": "cases",
+      "start": 8.871,
+      "duration": 0.457
+    },
+    {
+      "text": "Run",
+      "start": 9.372,
+      "duration": 0.25
+    },
+    {
+      "text": "automated",
+      "start": 9.633,
+      "duration": 0.402
+    },
+    {
+      "text": "red-team",
+      "start": 10.046,
+      "duration": 0.424
+    },
+    {
+      "text": "scans",
+      "start": 10.481,
+      "duration": 0.315
+    },
+    {
+      "text": "for",
+      "start": 10.807,
+      "duration": 0.109
+    },
+    {
+      "text": "prompt",
+      "start": 10.926,
+      "duration": 0.272
+    },
+    {
+      "text": "injection",
+      "start": 11.209,
+      "duration": 0.478
+    },
+    {
+      "text": "and",
+      "start": 11.698,
+      "duration": 0.076
+    },
+    {
+      "text": "data",
+      "start": 11.785,
+      "duration": 0.228
+    },
+    {
+      "text": "leaks",
+      "start": 12.024,
+      "duration": 0.37
+    },
+    {
+      "text": "One",
+      "start": 12.417,
+      "duration": 0.228
+    },
+    {
+      "text": "npx",
+      "start": 12.656,
+      "duration": 0.37
+    },
+    {
+      "text": "command",
+      "start": 13.037,
+      "duration": 0.413
+    },
+    {
+      "text": "Runs",
+      "start": 13.759,
+      "duration": 0.283
+    },
+    {
+      "text": "locally",
+      "start": 14.052,
+      "duration": 0.38
+    },
+    {
+      "text": "and",
+      "start": 14.498,
+      "duration": 0.12
+    },
+    {
+      "text": "MIT",
+      "start": 14.628,
+      "duration": 0.522
+    },
+    {
+      "text": "open",
+      "start": 15.161,
+      "duration": 0.228
+    },
+    {
+      "text": "source",
+      "start": 15.4,
+      "duration": 0.435
+    },
+    {
+      "text": "Comment",
+      "start": 15.867,
+      "duration": 0.38
+    },
+    {
+      "text": "PROMPTFOO",
+      "start": 16.259,
+      "duration": 0.391
+    },
+    {
+      "text": "for",
+      "start": 16.661,
+      "duration": 0.109
+    },
+    {
+      "text": "the",
+      "start": 16.78,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 16.867,
+      "duration": 0.391
+    }
+  ]
+}

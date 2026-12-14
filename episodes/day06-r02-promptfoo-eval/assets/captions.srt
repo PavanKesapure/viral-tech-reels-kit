@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:01,795
+Stop guessing if prompts work.
+
+2
+00:00:01,795 --> 00:00:02,832
+Meet Promptfoo.
+
+3
+00:00:02,832 --> 00:00:04,310
+Test & red-team LLMs
+
+4
+00:00:04,310 --> 00:00:05,189
+right in your terminal.
+
+5
+00:00:05,189 --> 00:00:07,428
+Compare Claude & Ollama
+
+6
+00:00:07,428 --> 00:00:09,342
+on real test cases.
+
+7
+00:00:09,342 --> 00:00:10,896
+Automated red-team scans
+
+8
+00:00:10,896 --> 00:00:12,387
+stop injection & leaks.
+
+9
+00:00:12,387 --> 00:00:13,729
+One npx command.
+
+10
+00:00:13,729 --> 00:00:14,468
+Runs 100% locally.
+
+11
+00:00:14,468 --> 00:00:15,837
+Free. Open source.
+
+12
+00:00:15,837 --> 00:00:17,500
+Comment PROMPTFOO — I'll DM it.

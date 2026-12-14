@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop paying Zapier hundreds every month.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop paying Zapier $100s." }
+      ]
+    },
+    {
+      "text": "Meet n8n. Self-hosted AI workflow automation with four hundred integrations.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet n8n." },
+        { "word": "Self-hosted", "occ": 0, "caption": "Self-hosted AI workflows" },
+        { "word": "with", "occ": 0, "caption": "with 400+ integrations." }
+      ]
+    },
+    {
+      "text": "Drag AI agent nodes, connect Postgres or Slack, and add custom code anywhere.",
+      "anchors": [
+        { "word": "Drag", "occ": 0, "caption": "Visual AI agent nodes." },
+        { "word": "connect", "occ": 0, "caption": "Connect Postgres & Slack." },
+        { "word": "and", "occ": 0, "caption": "Run custom JS or Python." }
+      ]
+    },
+    {
+      "text": "Plug in OpenAI, Claude, or Ollama with zero task limits.",
+      "anchors": [
+        { "word": "Plug", "occ": 0, "caption": "Claude, OpenAI, or Ollama." },
+        { "word": "Ollama", "occ": 0, "caption": "Zero per-task fees." }
+      ]
+    },
+    {
+      "text": "One Docker command. Free to self-host and open source.",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One Docker command." },
+        { "word": "Free", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment N8N for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment N8N — I'll DM the repo." }
+      ]
+    }
+  ]
+}

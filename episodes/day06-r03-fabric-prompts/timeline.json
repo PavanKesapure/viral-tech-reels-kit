@@ -1,0 +1,336 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 17.771,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop rewriting AI prompts.",
+      "duration": 2.289
+    },
+    {
+      "start": 2.289,
+      "text": "Meet Fabric.",
+      "duration": 0.95
+    },
+    {
+      "start": 3.239,
+      "text": "200+ expert patterns",
+      "duration": 1.435
+    },
+    {
+      "start": 4.674,
+      "text": "right in your terminal.",
+      "duration": 0.608
+    },
+    {
+      "start": 5.282,
+      "text": "Pipe YouTube or articles",
+      "duration": 2.457
+    },
+    {
+      "start": 7.739,
+      "text": "straight into Fabric.",
+      "duration": 0.894
+    },
+    {
+      "start": 8.633,
+      "text": "Extract wisdom & audit code",
+      "duration": 1.902
+    },
+    {
+      "start": 10.535,
+      "text": "in one Unix pipe.",
+      "duration": 1.572
+    },
+    {
+      "start": 12.107,
+      "text": "Claude, OpenAI, or Ollama.",
+      "duration": 1.979
+    },
+    {
+      "start": 14.086,
+      "text": "Local or cloud.",
+      "duration": 0.765
+    },
+    {
+      "start": 14.851,
+      "text": "Free. Open source.",
+      "duration": 1.268
+    },
+    {
+      "start": 16.119,
+      "text": "Comment FABRIC \u2014 I'll DM the repo.",
+      "duration": 1.652
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.326
+    },
+    {
+      "text": "rewriting",
+      "start": 0.367,
+      "duration": 0.348
+    },
+    {
+      "text": "the",
+      "start": 0.726,
+      "duration": 0.076
+    },
+    {
+      "text": "same",
+      "start": 0.813,
+      "duration": 0.315
+    },
+    {
+      "text": "AI",
+      "start": 1.139,
+      "duration": 0.25
+    },
+    {
+      "text": "prompts",
+      "start": 1.4,
+      "duration": 0.37
+    },
+    {
+      "text": "every",
+      "start": 1.78,
+      "duration": 0.207
+    },
+    {
+      "text": "day",
+      "start": 1.997,
+      "duration": 0.239
+    },
+    {
+      "text": "Meet",
+      "start": 2.319,
+      "duration": 0.196
+    },
+    {
+      "text": "Fabric",
+      "start": 2.526,
+      "duration": 0.435
+    },
+    {
+      "text": "Two",
+      "start": 3.269,
+      "duration": 0.174
+    },
+    {
+      "text": "hundred",
+      "start": 3.454,
+      "duration": 0.261
+    },
+    {
+      "text": "expert",
+      "start": 3.726,
+      "duration": 0.304
+    },
+    {
+      "text": "prompt",
+      "start": 4.041,
+      "duration": 0.283
+    },
+    {
+      "text": "patterns",
+      "start": 4.335,
+      "duration": 0.359
+    },
+    {
+      "text": "in",
+      "start": 4.704,
+      "duration": 0.054
+    },
+    {
+      "text": "your",
+      "start": 4.769,
+      "duration": 0.087
+    },
+    {
+      "text": "terminal",
+      "start": 4.867,
+      "duration": 0.391
+    },
+    {
+      "text": "Pipe",
+      "start": 5.312,
+      "duration": 0.272
+    },
+    {
+      "text": "any",
+      "start": 5.595,
+      "duration": 0.141
+    },
+    {
+      "text": "YouTube",
+      "start": 5.747,
+      "duration": 0.326
+    },
+    {
+      "text": "video",
+      "start": 6.084,
+      "duration": 0.326
+    },
+    {
+      "text": "article",
+      "start": 6.671,
+      "duration": 0.391
+    },
+    {
+      "text": "or",
+      "start": 7.345,
+      "duration": 0.065
+    },
+    {
+      "text": "git",
+      "start": 7.421,
+      "duration": 0.163
+    },
+    {
+      "text": "diff",
+      "start": 7.595,
+      "duration": 0.163
+    },
+    {
+      "text": "straight",
+      "start": 7.769,
+      "duration": 0.272
+    },
+    {
+      "text": "into",
+      "start": 8.052,
+      "duration": 0.12
+    },
+    {
+      "text": "Fabric",
+      "start": 8.182,
+      "duration": 0.457
+    },
+    {
+      "text": "Extract",
+      "start": 8.663,
+      "duration": 0.467
+    },
+    {
+      "text": "wisdom",
+      "start": 9.141,
+      "duration": 0.359
+    },
+    {
+      "text": "audit",
+      "start": 9.728,
+      "duration": 0.196
+    },
+    {
+      "text": "code",
+      "start": 9.935,
+      "duration": 0.272
+    },
+    {
+      "text": "or",
+      "start": 10.478,
+      "duration": 0.076
+    },
+    {
+      "text": "summarize",
+      "start": 10.565,
+      "duration": 0.511
+    },
+    {
+      "text": "papers",
+      "start": 11.087,
+      "duration": 0.38
+    },
+    {
+      "text": "in",
+      "start": 11.478,
+      "duration": 0.065
+    },
+    {
+      "text": "one",
+      "start": 11.554,
+      "duration": 0.13
+    },
+    {
+      "text": "command",
+      "start": 11.696,
+      "duration": 0.402
+    },
+    {
+      "text": "Works",
+      "start": 12.137,
+      "duration": 0.304
+    },
+    {
+      "text": "with",
+      "start": 12.453,
+      "duration": 0.12
+    },
+    {
+      "text": "Claude",
+      "start": 12.583,
+      "duration": 0.391
+    },
+    {
+      "text": "OpenAI",
+      "start": 13.322,
+      "duration": 0.533
+    },
+    {
+      "text": "or",
+      "start": 14.116,
+      "duration": 0.13
+    },
+    {
+      "text": "Ollama",
+      "start": 14.257,
+      "duration": 0.315
+    },
+    {
+      "text": "MIT",
+      "start": 14.881,
+      "duration": 0.554
+    },
+    {
+      "text": "open",
+      "start": 15.446,
+      "duration": 0.228
+    },
+    {
+      "text": "source",
+      "start": 15.685,
+      "duration": 0.424
+    },
+    {
+      "text": "Comment",
+      "start": 16.149,
+      "duration": 0.413
+    },
+    {
+      "text": "FABRIC",
+      "start": 16.573,
+      "duration": 0.37
+    },
+    {
+      "text": "for",
+      "start": 16.953,
+      "duration": 0.098
+    },
+    {
+      "text": "the",
+      "start": 17.062,
+      "duration": 0.076
+    },
+    {
+      "text": "repo",
+      "start": 17.149,
+      "duration": 0.38
+    }
+  ]
+}

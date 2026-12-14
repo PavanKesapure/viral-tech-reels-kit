@@ -1,0 +1,50 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop rewriting the same AI prompts every day.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop rewriting AI prompts." }
+      ]
+    },
+    {
+      "text": "Meet Fabric. Two hundred expert prompt patterns in your terminal.",
+      "anchors": [
+        { "word": "Meet", "occ": 0, "caption": "Meet Fabric." },
+        { "word": "Two", "occ": 0, "caption": "200+ expert patterns" },
+        { "word": "in", "occ": 0, "caption": "right in your terminal." }
+      ]
+    },
+    {
+      "text": "Pipe any YouTube video, article, or git diff straight into Fabric.",
+      "anchors": [
+        { "word": "Pipe", "occ": 0, "caption": "Pipe YouTube or articles" },
+        { "word": "straight", "occ": 0, "caption": "straight into Fabric." }
+      ]
+    },
+    {
+      "text": "Extract wisdom, audit code, or summarize papers in one command.",
+      "anchors": [
+        { "word": "Extract", "occ": 0, "caption": "Extract wisdom & audit code" },
+        { "word": "summarize", "occ": 0, "caption": "in one Unix pipe." }
+      ]
+    },
+    {
+      "text": "Works with Claude, OpenAI, or Ollama. MIT open source.",
+      "anchors": [
+        { "word": "Works", "occ": 0, "caption": "Claude, OpenAI, or Ollama." },
+        { "word": "or", "occ": 0, "caption": "Local or cloud." },
+        { "word": "MIT", "occ": 0, "caption": "Free. Open source." }
+      ]
+    },
+    {
+      "text": "Comment FABRIC for the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment FABRIC — I'll DM the repo." }
+      ]
+    }
+  ]
+}
