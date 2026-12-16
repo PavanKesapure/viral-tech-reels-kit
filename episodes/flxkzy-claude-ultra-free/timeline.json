@@ -1,0 +1,366 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 18.357,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Anthropic is giving $1,200 free.",
+      "duration": 2.119
+    },
+    {
+      "start": 2.119,
+      "text": "And almost nobody knows.",
+      "duration": 1.211
+    },
+    {
+      "start": 3.33,
+      "text": "6 months of Claude Ultra.",
+      "duration": 1.433
+    },
+    {
+      "start": 4.763,
+      "text": "Worth $200 every month.",
+      "duration": 1.392
+    },
+    {
+      "start": 6.155,
+      "text": "Zero credit card required.",
+      "duration": 1.416
+    },
+    {
+      "start": 7.571,
+      "text": "Just link one GitHub repo.",
+      "duration": 1.257
+    },
+    {
+      "start": 8.828,
+      "text": "For open-source builders worldwide.",
+      "duration": 1.792
+    },
+    {
+      "start": 10.62,
+      "text": "Unlocks full Claude Code terminal,",
+      "duration": 1.651
+    },
+    {
+      "start": 12.271,
+      "text": "highest Opus rate limits,",
+      "duration": 1.192
+    },
+    {
+      "start": 13.463,
+      "text": "and priority reasoning speed.",
+      "duration": 1.317
+    },
+    {
+      "start": 14.78,
+      "text": "Takes 60 seconds to apply.",
+      "duration": 1.553
+    },
+    {
+      "start": 16.333,
+      "text": "Comment ULTRA \u2014 I'll DM the link.",
+      "duration": 2.024
+    }
+  ],
+  "words": [
+    {
+      "text": "Anthropic",
+      "start": 0.03,
+      "duration": 0.554
+    },
+    {
+      "text": "is",
+      "start": 0.606,
+      "duration": 0.098
+    },
+    {
+      "text": "giving",
+      "start": 0.715,
+      "duration": 0.207
+    },
+    {
+      "text": "twelve",
+      "start": 0.932,
+      "duration": 0.272
+    },
+    {
+      "text": "hundred",
+      "start": 1.215,
+      "duration": 0.207
+    },
+    {
+      "text": "dollars",
+      "start": 1.432,
+      "duration": 0.315
+    },
+    {
+      "text": "free",
+      "start": 1.758,
+      "duration": 0.337
+    },
+    {
+      "text": "And",
+      "start": 2.149,
+      "duration": 0.163
+    },
+    {
+      "text": "almost",
+      "start": 2.323,
+      "duration": 0.315
+    },
+    {
+      "text": "nobody",
+      "start": 2.649,
+      "duration": 0.293
+    },
+    {
+      "text": "knows",
+      "start": 2.953,
+      "duration": 0.37
+    },
+    {
+      "text": "Six",
+      "start": 3.36,
+      "duration": 0.337
+    },
+    {
+      "text": "months",
+      "start": 3.708,
+      "duration": 0.217
+    },
+    {
+      "text": "of",
+      "start": 3.936,
+      "duration": 0.076
+    },
+    {
+      "text": "Claude",
+      "start": 4.023,
+      "duration": 0.315
+    },
+    {
+      "text": "Ultra",
+      "start": 4.349,
+      "duration": 0.38
+    },
+    {
+      "text": "Two",
+      "start": 4.793,
+      "duration": 0.185
+    },
+    {
+      "text": "hundred",
+      "start": 4.988,
+      "duration": 0.25
+    },
+    {
+      "text": "dollars",
+      "start": 5.249,
+      "duration": 0.37
+    },
+    {
+      "text": "every",
+      "start": 5.641,
+      "duration": 0.163
+    },
+    {
+      "text": "month",
+      "start": 5.815,
+      "duration": 0.359
+    },
+    {
+      "text": "Zero",
+      "start": 6.185,
+      "duration": 0.413
+    },
+    {
+      "text": "credit",
+      "start": 6.609,
+      "duration": 0.25
+    },
+    {
+      "text": "card",
+      "start": 6.87,
+      "duration": 0.228
+    },
+    {
+      "text": "required",
+      "start": 7.109,
+      "duration": 0.457
+    },
+    {
+      "text": "Just",
+      "start": 7.601,
+      "duration": 0.272
+    },
+    {
+      "text": "link",
+      "start": 7.883,
+      "duration": 0.109
+    },
+    {
+      "text": "one",
+      "start": 8.003,
+      "duration": 0.141
+    },
+    {
+      "text": "GitHub",
+      "start": 8.155,
+      "duration": 0.293
+    },
+    {
+      "text": "repo",
+      "start": 8.46,
+      "duration": 0.348
+    },
+    {
+      "text": "For",
+      "start": 8.858,
+      "duration": 0.25
+    },
+    {
+      "text": "open",
+      "start": 9.118,
+      "duration": 0.228
+    },
+    {
+      "text": "source",
+      "start": 9.358,
+      "duration": 0.304
+    },
+    {
+      "text": "builders",
+      "start": 9.673,
+      "duration": 0.315
+    },
+    {
+      "text": "worldwide",
+      "start": 9.999,
+      "duration": 0.641
+    },
+    {
+      "text": "Unlocks",
+      "start": 10.65,
+      "duration": 0.478
+    },
+    {
+      "text": "full",
+      "start": 11.139,
+      "duration": 0.163
+    },
+    {
+      "text": "Claude",
+      "start": 11.313,
+      "duration": 0.261
+    },
+    {
+      "text": "Code",
+      "start": 11.585,
+      "duration": 0.261
+    },
+    {
+      "text": "terminal",
+      "start": 11.857,
+      "duration": 0.391
+    },
+    {
+      "text": "highest",
+      "start": 12.301,
+      "duration": 0.359
+    },
+    {
+      "text": "Opus",
+      "start": 12.671,
+      "duration": 0.239
+    },
+    {
+      "text": "rate",
+      "start": 12.921,
+      "duration": 0.163
+    },
+    {
+      "text": "limits",
+      "start": 13.094,
+      "duration": 0.348
+    },
+    {
+      "text": "and",
+      "start": 13.493,
+      "duration": 0.163
+    },
+    {
+      "text": "priority",
+      "start": 13.667,
+      "duration": 0.457
+    },
+    {
+      "text": "reasoning",
+      "start": 14.134,
+      "duration": 0.283
+    },
+    {
+      "text": "speed",
+      "start": 14.428,
+      "duration": 0.348
+    },
+    {
+      "text": "Takes",
+      "start": 14.81,
+      "duration": 0.272
+    },
+    {
+      "text": "sixty",
+      "start": 15.092,
+      "duration": 0.315
+    },
+    {
+      "text": "seconds",
+      "start": 15.418,
+      "duration": 0.37
+    },
+    {
+      "text": "to",
+      "start": 15.799,
+      "duration": 0.109
+    },
+    {
+      "text": "apply",
+      "start": 15.918,
+      "duration": 0.391
+    },
+    {
+      "text": "Comment",
+      "start": 16.363,
+      "duration": 0.37
+    },
+    {
+      "text": "ULTRA",
+      "start": 16.743,
+      "duration": 0.359
+    },
+    {
+      "text": "I'll",
+      "start": 17.384,
+      "duration": 0.109
+    },
+    {
+      "text": "DM",
+      "start": 17.504,
+      "duration": 0.272
+    },
+    {
+      "text": "the",
+      "start": 17.786,
+      "duration": 0.076
+    },
+    {
+      "text": "link",
+      "start": 17.873,
+      "duration": 0.261
+    }
+  ]
+}

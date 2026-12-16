@@ -1,0 +1,33 @@
+{
+  "video": "output/what-if-no-human-checked-code-final.mp4",
+  "duration_s": 21.3,
+  "scores": {
+    "total": 95,
+    "hook": 25,
+    "pacing": 20,
+    "audio_hygiene": 20,
+    "visual_craft": 20,
+    "cta_discipline": 10
+  },
+  "metrics": {
+    "hook_motion_delta": 4.14,
+    "hook_words": 6,
+    "beat_count": 12,
+    "avg_beat_s": 1.78,
+    "max_beat_s": 2.39,
+    "surface_switch_ratio": 0.91,
+    "unique_svg_assets": 6,
+    "gsap_tweens": 124,
+    "lufs": -14.1,
+    "true_peak_db": -1.49,
+    "onset_delay_s": 0.0,
+    "tail_silence_s": 0.0,
+    "long_mid_silences": 0
+  },
+  "mistakes": [
+    "Suboptimal average beat duration (1.78s; target 0.85-1.65s)"
+  ],
+  "recommendations": [
+    "Rebalance anchor spacing toward ~1.1-1.4s per visual beat"
+  ]
+}

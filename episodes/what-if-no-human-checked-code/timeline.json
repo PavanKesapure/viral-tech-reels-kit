@@ -1,0 +1,406 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 21.238,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "What if humans stopped checking code?",
+      "duration": 1.484
+    },
+    {
+      "start": 1.484,
+      "text": "AI writes every pull request.",
+      "duration": 1.567
+    },
+    {
+      "start": 3.051,
+      "text": "Tests pass. Builds stay green.",
+      "duration": 1.962
+    },
+    {
+      "start": 5.013,
+      "text": "Zero human eyes on diffs.",
+      "duration": 1.423
+    },
+    {
+      "start": 6.436,
+      "text": "Then one subtle bug slips through.",
+      "duration": 1.489
+    },
+    {
+      "start": 7.925,
+      "text": "An auth check gets quietly deleted.",
+      "duration": 1.625
+    },
+    {
+      "start": 9.55,
+      "text": "Next agent builds on broken logic.",
+      "duration": 1.719
+    },
+    {
+      "start": 11.269,
+      "text": "Tech debt compounds every hour.",
+      "duration": 1.672
+    },
+    {
+      "start": 12.941,
+      "text": "Nobody left understands production.",
+      "duration": 1.668
+    },
+    {
+      "start": 14.609,
+      "text": "Until one midnight deploy crashes everything.",
+      "duration": 2.08
+    },
+    {
+      "start": 16.689,
+      "text": "AI writes fast, humans verify truth.",
+      "duration": 2.225
+    },
+    {
+      "start": 18.914,
+      "text": "Comment CODE \u2014 I'll DM our checklist.",
+      "duration": 2.324
+    }
+  ],
+  "words": [
+    {
+      "text": "What",
+      "start": 0.03,
+      "duration": 0.185
+    },
+    {
+      "text": "if",
+      "start": 0.226,
+      "duration": 0.076
+    },
+    {
+      "text": "humans",
+      "start": 0.313,
+      "duration": 0.283
+    },
+    {
+      "text": "stopped",
+      "start": 0.606,
+      "duration": 0.25
+    },
+    {
+      "text": "checking",
+      "start": 0.867,
+      "duration": 0.272
+    },
+    {
+      "text": "code",
+      "start": 1.15,
+      "duration": 0.337
+    },
+    {
+      "text": "AI",
+      "start": 1.514,
+      "duration": 0.304
+    },
+    {
+      "text": "writes",
+      "start": 1.829,
+      "duration": 0.304
+    },
+    {
+      "text": "every",
+      "start": 2.156,
+      "duration": 0.185
+    },
+    {
+      "text": "pull",
+      "start": 2.351,
+      "duration": 0.217
+    },
+    {
+      "text": "request",
+      "start": 2.579,
+      "duration": 0.478
+    },
+    {
+      "text": "Tests",
+      "start": 3.081,
+      "duration": 0.337
+    },
+    {
+      "text": "pass",
+      "start": 3.429,
+      "duration": 0.413
+    },
+    {
+      "text": "Builds",
+      "start": 4.15,
+      "duration": 0.304
+    },
+    {
+      "text": "stay",
+      "start": 4.466,
+      "duration": 0.196
+    },
+    {
+      "text": "green",
+      "start": 4.672,
+      "duration": 0.315
+    },
+    {
+      "text": "Zero",
+      "start": 5.043,
+      "duration": 0.348
+    },
+    {
+      "text": "human",
+      "start": 5.401,
+      "duration": 0.293
+    },
+    {
+      "text": "eyes",
+      "start": 5.706,
+      "duration": 0.196
+    },
+    {
+      "text": "on",
+      "start": 5.912,
+      "duration": 0.109
+    },
+    {
+      "text": "diffs",
+      "start": 6.032,
+      "duration": 0.402
+    },
+    {
+      "text": "Then",
+      "start": 6.466,
+      "duration": 0.196
+    },
+    {
+      "text": "one",
+      "start": 6.672,
+      "duration": 0.152
+    },
+    {
+      "text": "subtle",
+      "start": 6.835,
+      "duration": 0.283
+    },
+    {
+      "text": "bug",
+      "start": 7.129,
+      "duration": 0.239
+    },
+    {
+      "text": "slips",
+      "start": 7.379,
+      "duration": 0.272
+    },
+    {
+      "text": "through",
+      "start": 7.662,
+      "duration": 0.228
+    },
+    {
+      "text": "An",
+      "start": 7.955,
+      "duration": 0.174
+    },
+    {
+      "text": "auth",
+      "start": 8.14,
+      "duration": 0.196
+    },
+    {
+      "text": "check",
+      "start": 8.346,
+      "duration": 0.217
+    },
+    {
+      "text": "gets",
+      "start": 8.575,
+      "duration": 0.152
+    },
+    {
+      "text": "quietly",
+      "start": 8.738,
+      "duration": 0.402
+    },
+    {
+      "text": "deleted",
+      "start": 9.151,
+      "duration": 0.402
+    },
+    {
+      "text": "Next",
+      "start": 9.58,
+      "duration": 0.348
+    },
+    {
+      "text": "agent",
+      "start": 9.939,
+      "duration": 0.261
+    },
+    {
+      "text": "builds",
+      "start": 10.211,
+      "duration": 0.261
+    },
+    {
+      "text": "on",
+      "start": 10.482,
+      "duration": 0.098
+    },
+    {
+      "text": "broken",
+      "start": 10.591,
+      "duration": 0.304
+    },
+    {
+      "text": "logic",
+      "start": 10.906,
+      "duration": 0.359
+    },
+    {
+      "text": "Technical",
+      "start": 11.299,
+      "duration": 0.424
+    },
+    {
+      "text": "debt",
+      "start": 11.733,
+      "duration": 0.152
+    },
+    {
+      "text": "compounds",
+      "start": 11.897,
+      "duration": 0.511
+    },
+    {
+      "text": "every",
+      "start": 12.418,
+      "duration": 0.207
+    },
+    {
+      "text": "hour",
+      "start": 12.636,
+      "duration": 0.315
+    },
+    {
+      "text": "Nobody",
+      "start": 12.971,
+      "duration": 0.402
+    },
+    {
+      "text": "left",
+      "start": 13.384,
+      "duration": 0.261
+    },
+    {
+      "text": "understands",
+      "start": 13.656,
+      "duration": 0.457
+    },
+    {
+      "text": "production",
+      "start": 14.123,
+      "duration": 0.467
+    },
+    {
+      "text": "Until",
+      "start": 14.639,
+      "duration": 0.337
+    },
+    {
+      "text": "one",
+      "start": 14.987,
+      "duration": 0.152
+    },
+    {
+      "text": "midnight",
+      "start": 15.15,
+      "duration": 0.348
+    },
+    {
+      "text": "deploy",
+      "start": 15.508,
+      "duration": 0.326
+    },
+    {
+      "text": "crashes",
+      "start": 15.845,
+      "duration": 0.435
+    },
+    {
+      "text": "everything",
+      "start": 16.291,
+      "duration": 0.413
+    },
+    {
+      "text": "AI",
+      "start": 16.719,
+      "duration": 0.283
+    },
+    {
+      "text": "writes",
+      "start": 17.012,
+      "duration": 0.261
+    },
+    {
+      "text": "fast",
+      "start": 17.284,
+      "duration": 0.37
+    },
+    {
+      "text": "humans",
+      "start": 17.871,
+      "duration": 0.261
+    },
+    {
+      "text": "verify",
+      "start": 18.143,
+      "duration": 0.402
+    },
+    {
+      "text": "truth",
+      "start": 18.556,
+      "duration": 0.37
+    },
+    {
+      "text": "Comment",
+      "start": 18.944,
+      "duration": 0.37
+    },
+    {
+      "text": "CODE",
+      "start": 19.324,
+      "duration": 0.315
+    },
+    {
+      "text": "I'll",
+      "start": 19.922,
+      "duration": 0.065
+    },
+    {
+      "text": "send",
+      "start": 19.998,
+      "duration": 0.185
+    },
+    {
+      "text": "our",
+      "start": 20.194,
+      "duration": 0.076
+    },
+    {
+      "text": "review",
+      "start": 20.281,
+      "duration": 0.217
+    },
+    {
+      "text": "checklist",
+      "start": 20.509,
+      "duration": 0.511
+    }
+  ]
+}

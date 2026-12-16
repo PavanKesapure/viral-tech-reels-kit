@@ -272,6 +272,14 @@ def render_composition(
             f'      <audio id="{sid}" data-start="{sstart}" data-duration="{sdur}" data-track-index="7" data-volume="{svol}" src="{rel_src}"></audio>'
         )
 
+    pose_files = sorted(
+        p.stem for p in (ep_dir / "assets" / "character").glob("*.png") if p.stem != "avatar"
+    )
+    init_pose = specs[0][1] if specs else "point_up"
+    if init_pose not in pose_files and pose_files:
+        init_pose = pose_files[0]
+    other_poses = [f'"#pose_{p}"' for p in pose_files if p != init_pose]
+
     js_lines = [
         'const gsap = window.gsap;',
         'const tl = gsap.timeline({ paused: true });',
@@ -279,11 +287,11 @@ def render_composition(
         f'const D = {total};',
         'tl.fromTo("#progFill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);',
         'tl.to("#pavanRig", { y: -8, duration: 0.95, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 0.95) - 1), yoyo: true }, 0);',
-        'gsap.set(["#pose_shocked", "#pose_thinking", "#pose_explain", "#pose_celebrate"], { autoAlpha: 0 });',
-        'gsap.set("#pose_point_up", { autoAlpha: 1 });',
+        f'gsap.set([{", ".join(other_poses)}], {{ autoAlpha: 0 }});',
+        f'gsap.set("#pose_{init_pose}", {{ autoAlpha: 1 }});',
     ]
 
-    active_pose = "point_up"
+    active_pose = init_pose
     prev_surf = None
     pop_first = True
     for idx, (surf, pose, _hl, _st) in enumerate(specs):
@@ -328,6 +336,11 @@ def render_composition(
     )
     wipe_html = '\n      <div class="halftone-wipe" id="halftoneWipe" data-layout-allow-overflow></div>' if halftone_at else ""
 
+    pose_imgs = "\n            ".join(
+        f'<img class="pavan-pose" id="pose_{p}" src="assets/character/{p}.png" alt="Presenter {p}" />'
+        for p in pose_files
+    )
+
     html = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -347,11 +360,7 @@ def render_composition(
       <div class="presenter" id="presenter" data-layout-allow-overflow>
         <div class="pavan-rig" id="pavanRig">
           <div class="pavan-pop" id="pavanPop">
-            <img class="pavan-pose" id="pose_point_up" src="assets/character/point_up.png" alt="Presenter pointing up" />
-            <img class="pavan-pose" id="pose_shocked" src="assets/character/shocked.png" alt="Presenter shocked" />
-            <img class="pavan-pose" id="pose_thinking" src="assets/character/thinking.png" alt="Presenter thinking" />
-            <img class="pavan-pose" id="pose_explain" src="assets/character/explain.png" alt="Presenter explaining" />
-            <img class="pavan-pose" id="pose_celebrate" src="assets/character/celebrate.png" alt="Presenter celebrating" />
+            {pose_imgs}
           </div>
         </div>
       </div>

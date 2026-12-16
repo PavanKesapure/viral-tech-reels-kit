@@ -1,0 +1,80 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Anthropic is giving twelve hundred dollars free.",
+      "anchors": [
+        { "word": "Anthropic", "occ": 0, "caption": "Anthropic is giving $1,200 free." }
+      ]
+    },
+    {
+      "text": "And almost nobody knows.",
+      "anchors": [
+        { "word": "And", "occ": 0, "caption": "And almost nobody knows." }
+      ]
+    },
+    {
+      "text": "Six months of Claude Ultra.",
+      "anchors": [
+        { "word": "Six", "occ": 0, "caption": "6 months of Claude Ultra." }
+      ]
+    },
+    {
+      "text": "Two hundred dollars every month.",
+      "anchors": [
+        { "word": "Two", "occ": 0, "caption": "Worth $200 every month." }
+      ]
+    },
+    {
+      "text": "Zero credit card required.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero credit card required." }
+      ]
+    },
+    {
+      "text": "Just link one GitHub repo.",
+      "anchors": [
+        { "word": "Just", "occ": 0, "caption": "Just link one GitHub repo." }
+      ]
+    },
+    {
+      "text": "For open source builders worldwide.",
+      "anchors": [
+        { "word": "For", "occ": 0, "caption": "For open-source builders worldwide." }
+      ]
+    },
+    {
+      "text": "Unlocks full Claude Code terminal,",
+      "anchors": [
+        { "word": "Unlocks", "occ": 0, "caption": "Unlocks full Claude Code terminal," }
+      ]
+    },
+    {
+      "text": "highest Opus rate limits,",
+      "anchors": [
+        { "word": "highest", "occ": 0, "caption": "highest Opus rate limits," }
+      ]
+    },
+    {
+      "text": "and priority reasoning speed.",
+      "anchors": [
+        { "word": "and", "occ": 0, "caption": "and priority reasoning speed." }
+      ]
+    },
+    {
+      "text": "Takes sixty seconds to apply.",
+      "anchors": [
+        { "word": "Takes", "occ": 0, "caption": "Takes 60 seconds to apply." }
+      ]
+    },
+    {
+      "text": "Comment ULTRA, I'll DM the link.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment ULTRA — I'll DM the link." }
+      ]
+    }
+  ]
+}

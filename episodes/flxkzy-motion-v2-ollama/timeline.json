@@ -1,0 +1,341 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 17.559,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop paying $200/mo.",
+      "duration": 1.352
+    },
+    {
+      "start": 1.352,
+      "text": "One terminal command",
+      "duration": 1.377
+    },
+    {
+      "start": 2.729,
+      "text": "runs Llama on your laptop.",
+      "duration": 1.162
+    },
+    {
+      "start": 3.891,
+      "text": "Zero cloud API keys.",
+      "duration": 1.692
+    },
+    {
+      "start": 5.583,
+      "text": "Zero data leaves home.",
+      "duration": 1.283
+    },
+    {
+      "start": 6.866,
+      "text": "Works completely offline too.",
+      "duration": 1.535
+    },
+    {
+      "start": 8.401,
+      "text": "Connects VS Code & LangChain,",
+      "duration": 1.657
+    },
+    {
+      "start": 10.058,
+      "text": "n8n and HuggingFace,",
+      "duration": 1.409
+    },
+    {
+      "start": 11.467,
+      "text": "in under 60 seconds.",
+      "duration": 1.235
+    },
+    {
+      "start": 12.702,
+      "text": "Same speed, zero rate limits.",
+      "duration": 1.779
+    },
+    {
+      "start": 14.481,
+      "text": "Full privacy on your machine.",
+      "duration": 1.206
+    },
+    {
+      "start": 15.687,
+      "text": "Comment LOCAL \u2014 I'll DM the setup.",
+      "duration": 1.872
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.315
+    },
+    {
+      "text": "paying",
+      "start": 0.356,
+      "duration": 0.228
+    },
+    {
+      "text": "two",
+      "start": 0.595,
+      "duration": 0.141
+    },
+    {
+      "text": "hundred",
+      "start": 0.747,
+      "duration": 0.239
+    },
+    {
+      "text": "monthly",
+      "start": 0.997,
+      "duration": 0.337
+    },
+    {
+      "text": "One",
+      "start": 1.382,
+      "duration": 0.25
+    },
+    {
+      "text": "tiny",
+      "start": 1.643,
+      "duration": 0.283
+    },
+    {
+      "text": "terminal",
+      "start": 1.937,
+      "duration": 0.359
+    },
+    {
+      "text": "command",
+      "start": 2.306,
+      "duration": 0.424
+    },
+    {
+      "text": "runs",
+      "start": 2.759,
+      "duration": 0.272
+    },
+    {
+      "text": "Llama",
+      "start": 3.042,
+      "duration": 0.228
+    },
+    {
+      "text": "on",
+      "start": 3.281,
+      "duration": 0.087
+    },
+    {
+      "text": "your",
+      "start": 3.379,
+      "duration": 0.087
+    },
+    {
+      "text": "laptop",
+      "start": 3.476,
+      "duration": 0.446
+    },
+    {
+      "text": "Zero",
+      "start": 3.921,
+      "duration": 0.446
+    },
+    {
+      "text": "cloud",
+      "start": 4.378,
+      "duration": 0.337
+    },
+    {
+      "text": "API",
+      "start": 4.726,
+      "duration": 0.435
+    },
+    {
+      "text": "keys",
+      "start": 5.171,
+      "duration": 0.413
+    },
+    {
+      "text": "Zero",
+      "start": 5.613,
+      "duration": 0.424
+    },
+    {
+      "text": "data",
+      "start": 6.048,
+      "duration": 0.239
+    },
+    {
+      "text": "leaves",
+      "start": 6.298,
+      "duration": 0.272
+    },
+    {
+      "text": "home",
+      "start": 6.581,
+      "duration": 0.261
+    },
+    {
+      "text": "Works",
+      "start": 6.896,
+      "duration": 0.315
+    },
+    {
+      "text": "completely",
+      "start": 7.223,
+      "duration": 0.413
+    },
+    {
+      "text": "offline",
+      "start": 7.646,
+      "duration": 0.424
+    },
+    {
+      "text": "too",
+      "start": 8.081,
+      "duration": 0.293
+    },
+    {
+      "text": "Connects",
+      "start": 8.431,
+      "duration": 0.402
+    },
+    {
+      "text": "VS",
+      "start": 8.844,
+      "duration": 0.293
+    },
+    {
+      "text": "Code",
+      "start": 9.149,
+      "duration": 0.315
+    },
+    {
+      "text": "and",
+      "start": 9.475,
+      "duration": 0.098
+    },
+    {
+      "text": "LangChain",
+      "start": 9.584,
+      "duration": 0.478
+    },
+    {
+      "text": "n8n",
+      "start": 10.088,
+      "duration": 0.609
+    },
+    {
+      "text": "and",
+      "start": 10.751,
+      "duration": 0.087
+    },
+    {
+      "text": "HuggingFace",
+      "start": 10.849,
+      "duration": 0.587
+    },
+    {
+      "text": "in",
+      "start": 11.497,
+      "duration": 0.163
+    },
+    {
+      "text": "under",
+      "start": 11.67,
+      "duration": 0.152
+    },
+    {
+      "text": "sixty",
+      "start": 11.833,
+      "duration": 0.348
+    },
+    {
+      "text": "seconds",
+      "start": 12.192,
+      "duration": 0.5
+    },
+    {
+      "text": "Same",
+      "start": 12.732,
+      "duration": 0.315
+    },
+    {
+      "text": "speed",
+      "start": 13.058,
+      "duration": 0.304
+    },
+    {
+      "text": "zero",
+      "start": 13.678,
+      "duration": 0.283
+    },
+    {
+      "text": "rate",
+      "start": 13.971,
+      "duration": 0.152
+    },
+    {
+      "text": "limits",
+      "start": 14.134,
+      "duration": 0.359
+    },
+    {
+      "text": "Full",
+      "start": 14.511,
+      "duration": 0.217
+    },
+    {
+      "text": "privacy",
+      "start": 14.739,
+      "duration": 0.435
+    },
+    {
+      "text": "on",
+      "start": 15.184,
+      "duration": 0.076
+    },
+    {
+      "text": "your",
+      "start": 15.271,
+      "duration": 0.076
+    },
+    {
+      "text": "machine",
+      "start": 15.358,
+      "duration": 0.348
+    },
+    {
+      "text": "Comment",
+      "start": 15.717,
+      "duration": 0.37
+    },
+    {
+      "text": "LOCAL",
+      "start": 16.098,
+      "duration": 0.304
+    },
+    {
+      "text": "I'll",
+      "start": 16.63,
+      "duration": 0.043
+    },
+    {
+      "text": "DM",
+      "start": 16.685,
+      "duration": 0.272
+    },
+    {
+      "text": "the",
+      "start": 16.967,
+      "duration": 0.054
+    },
+    {
+      "text": "setup",
+      "start": 17.032,
+      "duration": 0.359
+    }
+  ]
+}

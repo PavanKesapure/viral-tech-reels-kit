@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:01,352
+Stop paying $200/mo.
+
+2
+00:00:01,352 --> 00:00:02,729
+One terminal command
+
+3
+00:00:02,729 --> 00:00:03,891
+runs Llama on your laptop.
+
+4
+00:00:03,891 --> 00:00:05,583
+Zero cloud API keys.
+
+5
+00:00:05,583 --> 00:00:06,866
+Zero data leaves home.
+
+6
+00:00:06,866 --> 00:00:08,401
+Works completely offline too.
+
+7
+00:00:08,401 --> 00:00:10,058
+Connects VS Code & LangChain,
+
+8
+00:00:10,058 --> 00:00:11,467
+n8n and HuggingFace,
+
+9
+00:00:11,467 --> 00:00:12,702
+in under 60 seconds.
+
+10
+00:00:12,702 --> 00:00:14,481
+Same speed, zero rate limits.
+
+11
+00:00:14,481 --> 00:00:15,687
+Full privacy on your machine.
+
+12
+00:00:15,687 --> 00:00:17,559
+Comment LOCAL — I'll DM the setup.

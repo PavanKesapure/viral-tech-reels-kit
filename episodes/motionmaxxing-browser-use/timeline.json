@@ -1,0 +1,361 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.3,
+  "duration": 18.483,
+  "beats": [
+    {
+      "start": 0.0,
+      "text": "Stop writing brittle browser scripts.",
+      "duration": 1.707
+    },
+    {
+      "start": 1.707,
+      "text": "This free open-source agent",
+      "duration": 1.353
+    },
+    {
+      "start": 3.06,
+      "text": "clicks websites like a human.",
+      "duration": 1.278
+    },
+    {
+      "start": 4.338,
+      "text": "It's called Browser Use.",
+      "duration": 1.212
+    },
+    {
+      "start": 5.55,
+      "text": "Reads live DOM & screenshots.",
+      "duration": 1.654
+    },
+    {
+      "start": 7.204,
+      "text": "Zero CSS selectors needed.",
+      "duration": 1.692
+    },
+    {
+      "start": 8.896,
+      "text": "Books flights, fills web forms,",
+      "duration": 1.602
+    },
+    {
+      "start": 10.498,
+      "text": "scrapes sites without breaking.",
+      "duration": 1.395
+    },
+    {
+      "start": 11.893,
+      "text": "Works with Claude & Ollama.",
+      "duration": 1.463
+    },
+    {
+      "start": 13.356,
+      "text": "Just pip install browser-use.",
+      "duration": 1.419
+    },
+    {
+      "start": 14.775,
+      "text": "Run locally in 60 seconds.",
+      "duration": 1.668
+    },
+    {
+      "start": 16.443,
+      "text": "Comment AGENT \u2014 I'll DM the repo.",
+      "duration": 2.04
+    }
+  ],
+  "words": [
+    {
+      "text": "Stop",
+      "start": 0.03,
+      "duration": 0.348
+    },
+    {
+      "text": "writing",
+      "start": 0.389,
+      "duration": 0.272
+    },
+    {
+      "text": "brittle",
+      "start": 0.682,
+      "duration": 0.207
+    },
+    {
+      "text": "browser",
+      "start": 0.9,
+      "duration": 0.337
+    },
+    {
+      "text": "scripts",
+      "start": 1.247,
+      "duration": 0.467
+    },
+    {
+      "text": "This",
+      "start": 1.737,
+      "duration": 0.217
+    },
+    {
+      "text": "free",
+      "start": 1.966,
+      "duration": 0.25
+    },
+    {
+      "text": "open-source",
+      "start": 2.226,
+      "duration": 0.511
+    },
+    {
+      "text": "agent",
+      "start": 2.748,
+      "duration": 0.304
+    },
+    {
+      "text": "clicks",
+      "start": 3.09,
+      "duration": 0.283
+    },
+    {
+      "text": "websites",
+      "start": 3.383,
+      "duration": 0.446
+    },
+    {
+      "text": "like",
+      "start": 3.84,
+      "duration": 0.12
+    },
+    {
+      "text": "a",
+      "start": 3.97,
+      "duration": 0.022
+    },
+    {
+      "text": "human",
+      "start": 4.003,
+      "duration": 0.348
+    },
+    {
+      "text": "It",
+      "start": 4.368,
+      "duration": 0.163
+    },
+    {
+      "text": "is",
+      "start": 4.542,
+      "duration": 0.087
+    },
+    {
+      "text": "called",
+      "start": 4.639,
+      "duration": 0.239
+    },
+    {
+      "text": "Browser",
+      "start": 4.889,
+      "duration": 0.359
+    },
+    {
+      "text": "Use",
+      "start": 5.259,
+      "duration": 0.293
+    },
+    {
+      "text": "Reads",
+      "start": 5.58,
+      "duration": 0.261
+    },
+    {
+      "text": "live",
+      "start": 5.852,
+      "duration": 0.207
+    },
+    {
+      "text": "DOM",
+      "start": 6.069,
+      "duration": 0.304
+    },
+    {
+      "text": "and",
+      "start": 6.417,
+      "duration": 0.065
+    },
+    {
+      "text": "screenshots",
+      "start": 6.493,
+      "duration": 0.707
+    },
+    {
+      "text": "Zero",
+      "start": 7.234,
+      "duration": 0.38
+    },
+    {
+      "text": "CSS",
+      "start": 7.625,
+      "duration": 0.489
+    },
+    {
+      "text": "selectors",
+      "start": 8.125,
+      "duration": 0.413
+    },
+    {
+      "text": "needed",
+      "start": 8.549,
+      "duration": 0.337
+    },
+    {
+      "text": "Books",
+      "start": 8.926,
+      "duration": 0.261
+    },
+    {
+      "text": "flights",
+      "start": 9.197,
+      "duration": 0.38
+    },
+    {
+      "text": "fills",
+      "start": 9.687,
+      "duration": 0.25
+    },
+    {
+      "text": "web",
+      "start": 9.947,
+      "duration": 0.152
+    },
+    {
+      "text": "forms",
+      "start": 10.11,
+      "duration": 0.37
+    },
+    {
+      "text": "scrapes",
+      "start": 10.528,
+      "duration": 0.402
+    },
+    {
+      "text": "sites",
+      "start": 10.941,
+      "duration": 0.25
+    },
+    {
+      "text": "without",
+      "start": 11.202,
+      "duration": 0.293
+    },
+    {
+      "text": "breaking",
+      "start": 11.507,
+      "duration": 0.391
+    },
+    {
+      "text": "Works",
+      "start": 11.923,
+      "duration": 0.337
+    },
+    {
+      "text": "with",
+      "start": 12.27,
+      "duration": 0.12
+    },
+    {
+      "text": "Claude",
+      "start": 12.401,
+      "duration": 0.435
+    },
+    {
+      "text": "and",
+      "start": 12.846,
+      "duration": 0.098
+    },
+    {
+      "text": "Ollama",
+      "start": 12.955,
+      "duration": 0.359
+    },
+    {
+      "text": "Just",
+      "start": 13.386,
+      "duration": 0.25
+    },
+    {
+      "text": "pip",
+      "start": 13.647,
+      "duration": 0.174
+    },
+    {
+      "text": "install",
+      "start": 13.832,
+      "duration": 0.326
+    },
+    {
+      "text": "browser-use",
+      "start": 14.169,
+      "duration": 0.598
+    },
+    {
+      "text": "Run",
+      "start": 14.805,
+      "duration": 0.174
+    },
+    {
+      "text": "it",
+      "start": 14.99,
+      "duration": 0.098
+    },
+    {
+      "text": "locally",
+      "start": 15.099,
+      "duration": 0.326
+    },
+    {
+      "text": "in",
+      "start": 15.436,
+      "duration": 0.098
+    },
+    {
+      "text": "sixty",
+      "start": 15.544,
+      "duration": 0.359
+    },
+    {
+      "text": "seconds",
+      "start": 15.914,
+      "duration": 0.511
+    },
+    {
+      "text": "Comment",
+      "start": 16.473,
+      "duration": 0.38
+    },
+    {
+      "text": "AGENT",
+      "start": 16.864,
+      "duration": 0.293
+    },
+    {
+      "text": "I'll",
+      "start": 17.451,
+      "duration": 0.054
+    },
+    {
+      "text": "DM",
+      "start": 17.516,
+      "duration": 0.283
+    },
+    {
+      "text": "the",
+      "start": 17.809,
+      "duration": 0.065
+    },
+    {
+      "text": "repo",
+      "start": 17.886,
+      "duration": 0.359
+    }
+  ]
+}

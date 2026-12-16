@@ -407,3 +407,270 @@ def confetti_burst(
         f'<svg class="prop-confetti{extra_cls}"{extra_style} '
         f'viewBox="0 0 240 240" fill="none">{"".join(pieces)}</svg>'
     )
+
+
+MOTION_V2_CSS = """
+/* ── Motion V2: 3D Perspective, Ambient Orbs & Cable Flow ─────────────────── */
+.stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+.prop-3d {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.pulse-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,104,75,0.22) 0%, rgba(217,104,75,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+.pulse-orb.cool {
+  background: radial-gradient(circle, rgba(56,189,248,0.20) 0%, rgba(56,189,248,0) 70%);
+}
+.flow-cable path {
+  stroke-dasharray: 12 8;
+}
+"""
+
+
+def camera_rig_js(starts: list[float], total_duration: float) -> str:
+    """Return GSAP snippets for continuous subtle camera drift, cable flow, and orb parallax.
+
+    Keeps every 0.4s window visually alive without distracting from on-screen text.
+    """
+    lines = [
+        '      tl.to(".flow-cable path", { strokeDashoffset: -180, duration: '
+        f'{total_duration:.2f}, ease: "none" }}, 0);',
+        '      tl.fromTo(".pulse-orb", { x: -24, y: 12, scale: 0.92 }, '
+        f'{{ x: 26, y: -14, scale: 1.08, duration: {total_duration:.2f}, ease: "sine.inOut" }}, 0);',
+    ]
+    for i, t0 in enumerate(starts):
+        t1 = starts[i + 1] if i + 1 < len(starts) else total_duration
+        span = max(0.35, t1 - t0)
+        z_start = 0.985 if i % 2 == 0 else 1.015
+        z_end = 1.018 if i % 2 == 0 else 0.99
+        lines.append(
+            f'      tl.fromTo("#b{i + 1} .stage", '
+            f'{{ scale: {z_start}, y: 6 }}, '
+            f'{{ scale: {z_end}, y: -6, duration: {span:.2f}, ease: "sine.inOut" }}, {t0:.3f});'
+        )
+    return "\n".join(lines)
+
+
+MOTIONMAXXING_EASES_JS = """
+      /* Measured curves from Tejashmakwana/motionmaxxing (53 pro recreations) */
+      if (gsap && gsap.registerEase) {
+        const _guard = (f) => (t) => (t <= 0 ? 0 : t >= 1 ? 1 : f(t));
+        gsap.registerEase("mm.snapSettle", _guard((t) => {
+          const n = 0.942 * (1 - Math.exp(-1 / 0.118)) + 0.058;
+          return (0.942 * (1 - Math.exp(-t / 0.118)) + 0.058 * t) / n;
+        }));
+        gsap.registerEase("mm.softLand", _guard((t) => (1 - Math.exp(-3.41 * t)) / (1 - Math.exp(-3.41))));
+        gsap.registerEase("mm.whip", _guard((t) => 1 - Math.pow(1 - t, 2.52)));
+        gsap.registerEase("mm.crashIn", _guard((t) => {
+          const f = (x) => (1 + 2.0 * Math.exp(-x / 0.218)) * (1 - Math.exp(-x / 0.19));
+          return f(t) / f(1);
+        }));
+        gsap.registerEase("mm.accelExit", _guard((t) => Math.pow(t, 2.6)));
+      }
+"""
+
+
+def screenshot_card(
+    img_src: str,
+    url_label: str,
+    *,
+    caption: str = "",
+    dark: bool = False,
+    cls: str = "",
+    style: str = "",
+) -> str:
+    """Return a browser-framed real website/repo screenshot with optional caption pill."""
+    cap_html = (
+        f'<div style="margin-top:10px;font-size:21px;font-weight:700;'
+        f'color:{"#cbd5e1" if dark else "#334155"};display:flex;align-items:center;gap:8px;">'
+        f'<span style="width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;"></span>'
+        f'{html.escape(caption)}</div>'
+        if caption
+        else ""
+    )
+    body = (
+        f'<div style="border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.25);'
+        f'height:245px;background:#0f172a;">'
+        f'<img src="{html.escape(img_src)}" alt="" '
+        f'style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;"/>'
+        f'</div>{cap_html}'
+    )
+    return browser_window(url_label, body, dark=dark, cls=cls, style=style)
+
+
+def rough_highlight(
+    text: str,
+    *,
+    kind: str = "underline",
+    color: str = "#f59e0b",
+    path_cls: str = "rough-draw",
+) -> str:
+    """Return text with a GSAP-animatable hand-drawn SVG annotation (rough-notation style)."""
+    safe = html.escape(text)
+    if kind == "strike":
+        svg = (
+            f'<svg viewBox="0 0 220 28" preserveAspectRatio="none" '
+            f'style="position:absolute;left:-4px;right:-4px;top:38%;width:106%;height:22px;pointer-events:none;">'
+            f'<path class="{path_cls}" d="M4 16 Q110 6 216 14" stroke="{color}" '
+            f'stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="260" stroke-dashoffset="0"/>'
+            f'</svg>'
+        )
+    elif kind == "circle":
+        svg = (
+            f'<svg viewBox="0 0 220 80" preserveAspectRatio="none" '
+            f'style="position:absolute;inset:-10px -14px;width:calc(100% + 28px);height:calc(100% + 20px);pointer-events:none;">'
+            f'<path class="{path_cls}" d="M18 42 C14 14, 206 10, 204 42 C202 72, 16 70, 22 38" stroke="{color}" '
+            f'stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="560" stroke-dashoffset="0"/>'
+            f'</svg>'
+        )
+    else:
+        svg = (
+            f'<svg viewBox="0 0 220 18" preserveAspectRatio="none" '
+            f'style="position:absolute;left:-2px;right:-2px;bottom:-6px;width:104%;height:16px;pointer-events:none;">'
+            f'<path class="{path_cls}" d="M4 10 Q110 2 216 11" stroke="{color}" '
+            f'stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="260" stroke-dashoffset="0"/>'
+            f'</svg>'
+        )
+    return f'<span style="position:relative;display:inline-block;">{safe}{svg}</span>'
+
+
+def code_diff_card(
+    filename: str,
+    lines: list[tuple[str, str]],
+    *,
+    badge: str = "AI PATCH",
+    badge_color: str = "#ef4444",
+    cls: str = "",
+    style: str = "",
+) -> str:
+    """Return a realistic dark IDE code-diff card (`lines` = list of ('+' | '-' | ' ', code))."""
+    extra_cls = f" {cls}" if cls else ""
+    extra_style = f' style="{style}"' if style else ""
+    rows = []
+    for kind, code in lines:
+        bg = "rgba(34,197,94,0.16)" if kind == "+" else "rgba(239,68,68,0.18)" if kind == "-" else "transparent"
+        fg = "#4ADE80" if kind == "+" else "#FCA5A5" if kind == "-" else "#E4E4E7"
+        prefix = "+" if kind == "+" else "-" if kind == "-" else " "
+        rows.append(
+            f'<div style="background:{bg};color:{fg};padding:5px 14px;border-radius:6px;'
+            f'font-family:\'Mono\',monospace;font-size:21px;white-space:pre;overflow:hidden;">'
+            f'{prefix} {html.escape(code)}</div>'
+        )
+    return (
+        f'<div class="dark-card{extra_cls}"{extra_style} style="padding:24px 28px;display:flex;flex-direction:column;gap:12px;">'
+        f'<div style="display:flex;align-items:center;gap:12px;font-family:\'Mono\',monospace;font-size:22px;color:#CBD5E1;">'
+        f'<span>{html.escape(filename)}</span>'
+        f'<span style="margin-left:auto;padding:4px 12px;border-radius:999px;background:{badge_color};color:#FFFDF8;font-size:16px;font-weight:800;">{html.escape(badge)}</span>'
+        f'</div>'
+        f'<div style="display:flex;flex-direction:column;gap:5px;">{"".join(rows)}</div>'
+        f'</div>'
+    )
+
+
+def github_pr_card(
+    repo: str,
+    pr_num: str,
+    title: str,
+    checks: list[tuple[str, bool]],
+    *,
+    status: str = "AUTO-MERGED",
+    status_color: str = "#a855f7",
+    cls: str = "",
+    style: str = "",
+) -> str:
+    """Return a realistic GitHub Pull Request review card with automated check pills."""
+    extra_cls = f" {cls}" if cls else ""
+    extra_style = f' style="{style}"' if style else ""
+    pills = []
+    for label, ok in checks:
+        col = "#22C55E" if ok else "#EF4444"
+        sym = "PASS" if ok else "FAIL"
+        pills.append(
+            f'<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;'
+            f'background:rgba(255,255,255,0.06);font-size:21px;font-weight:600;color:#F8FAFC;">'
+            f'<span style="color:{col};font-family:\'Mono\',monospace;font-weight:800;">[{sym}]</span>'
+            f'<span>{html.escape(label)}</span></div>'
+        )
+    return (
+        f'<div class="dark-card{extra_cls}"{extra_style} style="padding:26px 30px;display:flex;flex-direction:column;gap:14px;">'
+        f'<div style="display:flex;align-items:center;gap:12px;font-family:\'Mono\',monospace;font-size:20px;color:#94A3B8;">'
+        f'<span>{html.escape(repo)} &middot; #{html.escape(pr_num)}</span>'
+        f'<span style="margin-left:auto;padding:5px 14px;border-radius:999px;background:{status_color};color:#FFFDF8;font-size:17px;font-weight:800;">{html.escape(status)}</span>'
+        f'</div>'
+        f'<div style="font-size:28px;font-weight:800;color:#FFFDF8;line-height:1.2;">{html.escape(title)}</div>'
+        f'<div style="display:flex;flex-direction:column;gap:8px;">{"".join(pills)}</div>'
+        f'</div>'
+    )
+
+
+def animated_chart(
+    title: str,
+    bars: list[tuple[str, int, str]],
+    *,
+    unit: str = "%",
+    dark: bool = True,
+    cls: str = "",
+    style: str = "",
+) -> str:
+    """Return an animated horizontal bar chart (`bars` = list of (label, pct_0_100, hex_color))."""
+    card_cls = "dark-card" if dark else "ui-card"
+    extra_cls = f" {cls}" if cls else ""
+    extra_style = f' style="{style}"' if style else ""
+    txt_col = "#F8FAFC" if dark else "#111827"
+    track_bg = "rgba(255,255,255,0.10)" if dark else "#E5E7EB"
+    rows = []
+    for label, pct, col in bars:
+        clamped = max(0, min(100, int(pct)))
+        rows.append(
+            f'<div style="display:flex;flex-direction:column;gap:6px;">'
+            f'<div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;color:{txt_col};">'
+            f'<span>{html.escape(label)}</span><span style="font-family:\'Mono\',monospace;color:{col};">{clamped}{html.escape(unit)}</span></div>'
+            f'<div style="width:100%;height:16px;border-radius:999px;background:{track_bg};overflow:hidden;">'
+            f'<div class="chart-bar" style="width:{clamped}%;height:100%;border-radius:999px;background:{col};transform-origin:left center;"></div>'
+            f'</div></div>'
+        )
+    return (
+        f'<div class="{card_cls}{extra_cls}"{extra_style} style="padding:26px 32px;display:flex;flex-direction:column;gap:14px;">'
+        f'<div style="font-family:\'Mono\',monospace;font-size:20px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;">{html.escape(title)}</div>'
+        f'{"".join(rows)}</div>'
+    )
+
+
+def media_plate_card(
+    img_src: str,
+    badge_text: str,
+    *,
+    caption: str = "",
+    badge_color: str = "#D9684B",
+    cls: str = "",
+    style: str = "",
+) -> str:
+    """Return a framed custom-illustration/photo plate with gradient scrim and badge."""
+    extra_cls = f" {cls}" if cls else ""
+    extra_style = f' style="{style}"' if style else ""
+    cap = (
+        f'<div style="position:absolute;left:22px;right:22px;bottom:18px;font-size:25px;font-weight:800;'
+        f'color:#FFFDF8;text-shadow:0 2px 10px rgba(0,0,0,0.65);z-index:3;">{html.escape(caption)}</div>'
+        if caption
+        else ""
+    )
+    return (
+        f'<div class="dark-card{extra_cls}"{extra_style} style="padding:0;overflow:hidden;position:relative;height:360px;">'
+        f'<img class="plate-img" src="{html.escape(img_src)}" alt="" '
+        f'style="width:100%;height:100%;object-fit:cover;display:block;"/>'
+        f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,18,0.15) 35%,rgba(10,12,18,0.88) 100%);z-index:2;"></div>'
+        f'<div style="position:absolute;top:16px;left:18px;padding:6px 14px;border-radius:999px;background:{badge_color};'
+        f'color:#FFFDF8;font-family:\'Mono\',monospace;font-size:17px;font-weight:800;z-index:3;">{html.escape(badge_text)}</div>'
+        f'{cap}</div>'
+    )

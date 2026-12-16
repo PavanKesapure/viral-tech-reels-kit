@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:01,484
+What if humans stopped checking code?
+
+2
+00:00:01,484 --> 00:00:03,051
+AI writes every pull request.
+
+3
+00:00:03,051 --> 00:00:05,013
+Tests pass. Builds stay green.
+
+4
+00:00:05,013 --> 00:00:06,436
+Zero human eyes on diffs.
+
+5
+00:00:06,436 --> 00:00:07,925
+Then one subtle bug slips through.
+
+6
+00:00:07,925 --> 00:00:09,550
+An auth check gets quietly deleted.
+
+7
+00:00:09,550 --> 00:00:11,269
+Next agent builds on broken logic.
+
+8
+00:00:11,269 --> 00:00:12,941
+Tech debt compounds every hour.
+
+9
+00:00:12,941 --> 00:00:14,609
+Nobody left understands production.
+
+10
+00:00:14,609 --> 00:00:16,689
+Until one midnight deploy crashes everything.
+
+11
+00:00:16,689 --> 00:00:18,914
+AI writes fast, humans verify truth.
+
+12
+00:00:18,914 --> 00:00:21,238
+Comment CODE — I'll DM our checklist.

@@ -1,0 +1,80 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop paying two hundred monthly.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop paying $200/mo." }
+      ]
+    },
+    {
+      "text": "One tiny terminal command",
+      "anchors": [
+        { "word": "One", "occ": 0, "caption": "One terminal command" }
+      ]
+    },
+    {
+      "text": "runs Llama on your laptop.",
+      "anchors": [
+        { "word": "runs", "occ": 0, "caption": "runs Llama on your laptop." }
+      ]
+    },
+    {
+      "text": "Zero cloud API keys.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero cloud API keys." }
+      ]
+    },
+    {
+      "text": "Zero data leaves home.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero data leaves home." }
+      ]
+    },
+    {
+      "text": "Works completely offline too.",
+      "anchors": [
+        { "word": "Works", "occ": 0, "caption": "Works completely offline too." }
+      ]
+    },
+    {
+      "text": "Connects VS Code and LangChain,",
+      "anchors": [
+        { "word": "Connects", "occ": 0, "caption": "Connects VS Code & LangChain," }
+      ]
+    },
+    {
+      "text": "n8n and HuggingFace,",
+      "anchors": [
+        { "word": "n8n", "occ": 0, "caption": "n8n and HuggingFace," }
+      ]
+    },
+    {
+      "text": "in under sixty seconds.",
+      "anchors": [
+        { "word": "in", "occ": 0, "caption": "in under 60 seconds." }
+      ]
+    },
+    {
+      "text": "Same speed, zero rate limits.",
+      "anchors": [
+        { "word": "Same", "occ": 0, "caption": "Same speed, zero rate limits." }
+      ]
+    },
+    {
+      "text": "Full privacy on your machine.",
+      "anchors": [
+        { "word": "Full", "occ": 0, "caption": "Full privacy on your machine." }
+      ]
+    },
+    {
+      "text": "Comment LOCAL — I'll DM the setup.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment LOCAL — I'll DM the setup." }
+      ]
+    }
+  ]
+}

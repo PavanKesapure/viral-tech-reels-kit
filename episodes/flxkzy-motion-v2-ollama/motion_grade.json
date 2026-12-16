@@ -1,0 +1,32 @@
+{
+  "video": "output/flxkzy-motion-v2-ollama-final.mp4",
+  "duration_s": 17.6,
+  "motion_grade": {
+    "TRAVEL": 10.0,
+    "SMOOTH": 10.0,
+    "FLAT": 9.77,
+    "CLUTTER": 10.0,
+    "SLIDE": 9.23,
+    "OVERALL": 9.8,
+    "status": "PASS"
+  },
+  "signals": {
+    "mean_frame_delta": 35.2,
+    "distinct_eases": [
+      "back.out(1.5)",
+      "back.out(1.6)",
+      "back.out(1.7)",
+      "back.out(2)",
+      "back.out(2.2)",
+      "none",
+      "power2.in",
+      "power2.inOut",
+      "power2.out",
+      "power3.out",
+      "sine.inOut"
+    ],
+    "gsap_tweens": 82,
+    "has_halftone_wipe": true,
+    "surface_switch_ratio": 0.91
+  }
+}

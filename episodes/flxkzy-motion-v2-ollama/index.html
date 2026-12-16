@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+
+      @font-face { font-family: "Grotesk"; src: url("assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype"); font-weight: 300 700; }
+      @font-face { font-family: "Sans"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "Mono"; src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 400 700; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "Condensed"; src: url("assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+
+      :root {
+        --cream: #F4F1EA;
+        --coral: #D9684B;
+        --ink: #141414;
+        --dark: #141414;
+        --muted: #7C766B;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--coral); font-family: "Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      .prog { position: absolute; left: 96px; right: 96px; top: 186px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.22); z-index: 65; overflow: hidden; pointer-events: none; }
+      .prog i { display: block; width: 100%; height: 100%; background: #FFFDF8; transform-origin: left center; }
+
+      .beat { position: absolute; inset: 0; z-index: 10; }
+      .bg-tex { position: absolute; inset: 0; pointer-events: none; }
+
+      .surf-coral { background: radial-gradient(circle at 50% 30%, #E47659 0%, #D45F42 100%); color: #FFFDF8; }
+      .surf-cream { background: var(--cream); color: var(--ink); }
+      .surf-cream .bg-tex {
+        background-image: radial-gradient(rgba(20,20,20,0.16) 1.6px, transparent 1.7px);
+        background-size: 28px 28px; background-position: 8px 12px;
+      }
+      .surf-dark { background: radial-gradient(circle at 50% 44%, #261C19 0%, #141414 70%); color: #F5F2EA; }
+      .surf-lock { background: radial-gradient(circle at 50% 44%, #3D231A 0%, #161413 56%, #0D0D0E 100%); color: #FFFDF8; }
+
+      .beat-inner { position: absolute; inset: 0; z-index: 15; }
+
+      .hl-title {
+        position: absolute; left: 80px; width: 920px; top: 236px; text-align: center;
+        font-family: "Sans", sans-serif; font-weight: 700; font-size: 70px;
+        line-height: 1.12; letter-spacing: -0.035em;
+      }
+      .hl-title .hl {
+        display: inline-block; padding: 4px 20px 8px; border-radius: 16px;
+        transform: rotate(-1.2deg); margin-left: 4px;
+      }
+      .surf-coral .hl-title .hl { background: #FFFDF8; color: #D45F42; }
+      .surf-cream .hl-title .hl { background: var(--coral); color: #FFFDF8; }
+      .surf-dark .hl-title .hl, .surf-lock .hl-title .hl { background: var(--coral); color: #FFFDF8; }
+
+      .stage { position: absolute; left: 96px; width: 888px; top: 410px; height: 830px; display: flex; align-items: flex-start; justify-content: center; }
+
+      .ui-card {
+        width: 100%; background: #FFFDF8; color: var(--ink); border-radius: 32px;
+        border: 1.5px solid rgba(20,20,20,0.10);
+        box-shadow: 0 36px 78px rgba(18,12,8,0.24), 0 2px 0 rgba(255,255,255,0.9) inset;
+      }
+      .dark-card {
+        width: 100%; background: #1C1C21; color: #F5F2EA; border-radius: 32px;
+        border: 1.5px solid rgba(255,255,255,0.12);
+        box-shadow: 0 36px 80px rgba(0,0,0,0.50);
+      }
+      .cursor-ptr { position: absolute; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+
+      /* DM CTA Phone Card */
+      .b15-phone {
+        width: 100%; background: rgba(24,22,22,0.92); border: 2px solid rgba(255,255,255,0.16);
+        border-radius: 44px; padding: 30px 36px 46px; margin-top: 44px;
+        display: flex; flex-direction: column; align-items: center; gap: 34px;
+        box-shadow: 0 38px 90px rgba(0,0,0,0.55);
+      }
+      .ios-notch { width: 170px; height: 28px; border-radius: 999px; background: #0B0B0C; }
+      .ios-notif { width: 100%; background: rgba(46,42,40,0.92); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 28px; padding: 26px; box-shadow: 0 22px 48px rgba(0,0,0,0.4); }
+      .ios-nrow { display: flex; align-items: center; gap: 18px; }
+      .ios-ava { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; border: 2px solid var(--coral); }
+      .ios-ntxt { flex: 1; }
+      .ios-nhead { display: flex; justify-content: space-between; font-size: 27px; }
+      .ios-nhead span { color: rgba(255,255,255,0.55); font-size: 23px; }
+      .ios-nmsg { font-size: 30px; color: #EAE5D9; margin-top: 4px; }
+      .ios-preview { margin-top: 18px; background: #FFFDF8; color: var(--ink); border-radius: 18px; padding: 20px 24px; }
+      .ios-ptop { font-family: "Mono", monospace; font-size: 26px; font-weight: 700; color: var(--coral); }
+      .ios-psub { font-size: 24px; color: #524E46; margin-top: 4px; font-weight: 600; }
+      .cta-pill { background: var(--coral); color: #FFFDF8; font-size: 36px; font-weight: 700; padding: 20px 42px; border-radius: 999px; box-shadow: 0 20px 44px rgba(217,104,75,0.45); }
+
+      /* Presenter bottom-center */
+      .presenter { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 670px; height: 670px; z-index: 45; pointer-events: none; }
+      .pavan-rig, .pavan-pop { position: relative; width: 100%; height: 100%; }
+      .pavan-pose { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 18px 34px rgba(0,0,0,0.28)); }
+
+      .grain { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply; }
+
+      /* Opt-in @itsflxkzy Chrome, Kinetic Type, Halftone Wipe & Studio Spotlight */
+      .handle-pill {
+        position: absolute; top: 114px; left: 96px; z-index: 66;
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 10px 22px; border-radius: 999px;
+        background: rgba(20,20,20,0.72); color: #FFFDF8;
+        font-family: "Mono", monospace; font-size: 24px; font-weight: 700;
+        border: 1.5px solid rgba(255,255,255,0.18); pointer-events: none;
+      }
+      .handle-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+      .part-pill {
+        position: absolute; top: 114px; right: 96px; z-index: 66;
+        padding: 10px 22px; border-radius: 999px;
+        background: rgba(255,253,248,0.90); color: #141414;
+        font-family: "Mono", monospace; font-size: 22px; font-weight: 800;
+        letter-spacing: 0.06em; pointer-events: none;
+      }
+      .k-setup { display: block; font-family: "Sans", sans-serif; font-size: 40px; font-weight: 600; opacity: 0.88; margin-bottom: 6px; letter-spacing: -0.02em; }
+      .k-stamp { display: inline-block; font-family: "Condensed", sans-serif; font-size: 98px; font-weight: 800; line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em; }
+      .halftone-wipe {
+        position: absolute; inset: 0; z-index: 55; pointer-events: none; opacity: 0;
+        background-image: radial-gradient(#0B0B0C 38%, transparent 40%);
+        background-size: 38px 38px;
+      }
+      .spotlight {
+        position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: 820px; height: 1150px; pointer-events: none; z-index: 12;
+        background: radial-gradient(ellipse at 50% 0%, rgba(255,248,235,0.20) 0%, rgba(255,248,235,0.05) 48%, transparent 74%);
+      }
+
+
+/* ── Prop Assets Library (60fps GPU-friendly) ─────────────────────────────── */
+.prop-macbook {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+.prop-macbook-lid {
+  width: 92%;
+  background: #0d1117;
+  border: 6px solid #2b313c;
+  border-radius: 22px 22px 6px 6px;
+  padding: 16px 14px 14px;
+  position: relative;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+}
+.prop-macbook-notch {
+  width: 90px;
+  height: 12px;
+  background: #2b313c;
+  border-radius: 0 0 8px 8px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.prop-macbook-screen {
+  background: #0b0d14;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 16px;
+  min-height: 220px;
+}
+.prop-macbook-base {
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(180deg, #9ca3af 0%, #4b5563 100%);
+  border-radius: 2px 2px 14px 14px;
+  position: relative;
+}
+.prop-macbook-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 6px;
+  background: #374151;
+  border-radius: 0 0 6px 6px;
+}
+
+.prop-browser {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #d1d5db;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+  will-change: transform, opacity;
+}
+.prop-browser.dark {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+.prop-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+}
+.prop-browser.dark .prop-browser-bar {
+  background: #1f2937;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+.prop-browser-dots {
+  display: flex;
+  gap: 7px;
+}
+.prop-browser-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.prop-browser-url {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-family: "Mono", monospace;
+  font-size: 16px;
+  color: #4b5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prop-browser.dark .prop-browser-url {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+.prop-browser-body {
+  padding: 18px;
+}
+
+.prop-folder {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+.prop-folder-label {
+  margin-top: 6px;
+  font-family: "Mono", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prop-stamp {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 5px solid #ef4444;
+  border-radius: 10px;
+  font-family: "Condensed", sans-serif;
+  font-weight: 900;
+  font-size: 40px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.2);
+  will-change: transform, opacity;
+}
+
+.prop-gauge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  will-change: transform, opacity;
+}
+.prop-gauge-label {
+  font-family: "Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prop-cursor {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  will-change: transform, opacity;
+}
+
+.prop-confetti {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.prop-logo-light {
+  filter: invert(1) brightness(1.08);
+}
+
+/* ── Motion V2: 3D Perspective, Ambient Orbs & Cable Flow ─────────────────── */
+.stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+.prop-3d {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.pulse-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,104,75,0.22) 0%, rgba(217,104,75,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+.pulse-orb.cool {
+  background: radial-gradient(circle, rgba(56,189,248,0.20) 0%, rgba(56,189,248,0) 70%);
+}
+.flow-cable path {
+  stroke-dasharray: 12 8;
+}
+
+      .hl-title { top: 196px; }
+      .stage { top: 430px; }
+      .ico-w { width: 28px; height: 28px; filter: brightness(0) invert(1); flex: none; }
+      .ico-d { width: 26px; height: 26px; flex: none; }
+      .ico-o { width: 28px; height: 28px; filter: invert(53%) sepia(56%) saturate(1352%) hue-rotate(334deg) brightness(91%) contrast(91%); flex: none; }
+      .ico-g { width: 28px; height: 28px; filter: invert(64%) sepia(52%) saturate(585%) hue-rotate(96deg) brightness(92%) contrast(92%); flex: none; }
+      .ico-r { width: 28px; height: 28px; filter: invert(32%) sepia(93%) saturate(3012%) hue-rotate(347deg) brightness(90%) contrast(96%); flex: none; }
+
+      .b1-stage { position: relative; width: 888px; height: 470px; display: flex; align-items: center; justify-content: center; }
+      .b1-hero { width: 800px; background: #141418; border-radius: 30px; padding: 36px 40px; color: #FFFDF8; box-shadow: 0 30px 64px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 22px; z-index: 2; }
+      .b1-top { display: flex; align-items: center; gap: 12px; font-size: 26px; color: #D4D4D8; }
+      .b1-tag { margin-left: auto; padding: 6px 14px; border-radius: 999px; background: #D9684B; color: #FFFDF8; font-size: 19px; font-weight: 800; }
+      .b1-cmd { font-family: "Mono", monospace; font-size: 36px; font-weight: 800; color: #4ADE80; }
+      .b1-meter { width: 100%; height: 18px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+      .b1-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #D9684B, #FBBF24, #4ADE80); transform-origin: left center; }
+      .b1-sub { display: flex; align-items: center; gap: 12px; font-size: 25px; color: #E4E4E7; font-weight: 600; }
+
+      .tall-card { min-height: 360px; padding: 36px 42px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+      .center-card { align-items: center; text-align: center; }
+      .row-top, .d-hdr { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; }
+      .lg-ico { width: 42px; height: 42px; }
+      .tag-blk { margin-left: auto; padding: 8px 18px; border-radius: 999px; background: #141414; color: #FFFDF8; font-size: 20px; font-weight: 800; }
+      .tag-org { margin-left: auto; padding: 8px 18px; border-radius: 999px; background: #22C55E; color: #141414; font-size: 20px; font-weight: 800; }
+      .big-stat { display: flex; align-items: center; gap: 20px; font-family: "Condensed", sans-serif; font-size: 88px; font-weight: 800; line-height: 1; }
+      .stat-ico { width: 64px; height: 64px; filter: invert(53%) sepia(56%) saturate(1352%) hue-rotate(334deg) brightness(91%) contrast(91%); }
+      .sub-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .sub-grid div { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: #F4EFE4; font-size: 23px; font-weight: 700; }
+
+      .cmp { display: flex; align-items: center; gap: 20px; padding: 24px 28px; border-radius: 22px; }
+      .cmp.bad { background: #FEF2F2; border: 2px solid #FECACA; }
+      .cmp.good { background: #ECFDF5; border: 2px solid #A7F3D0; }
+      .cmp b { display: block; font-size: 30px; color: #141414; }
+      .cmp span { font-size: 23px; color: #52525B; }
+
+      .d-step { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 18px; background: rgba(255,255,255,0.07); font-size: 26px; font-weight: 600; }
+      .d-step.light { background: #F4EFE4; color: #141414; }
+      .term-l { font-family: "Mono", monospace; font-size: 24px; color: #E4E4E7; padding: 18px 22px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+      .term-light { font-family: "Mono", monospace; font-size: 24px; color: #141414; padding: 18px 22px; background: #F4EFE4; border-radius: 14px; }
+      .term-ok { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; color: #4ADE80; }
+
+      .b5-row { display: flex; align-items: center; gap: 22px; }
+      .b7-flow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .node-box { flex: 1; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 22px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .node-box img { width: 52px; height: 52px; }
+      .node-box b { font-size: 25px; }
+
+      .m-grid3 { width: 888px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .m-box3 { width: auto; min-height: 310px; padding: 30px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+      .m-box3 img { width: 56px; height: 56px; }
+      .m-box3 b { font-size: 29px; }
+      .m-box3 span { font-size: 22px; color: #22C55E; font-weight: 700; }
+
+      .cab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .cab-box { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 24px 14px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+      .cab-box b { font-family: "Mono", monospace; font-size: 21px; color: #A1A1AA; }
+      .cab-box span { font-family: "Condensed", sans-serif; font-size: 60px; font-weight: 800; color: #4ADE80; line-height: 1; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-layout-allow-overflow data-composition-id="main" data-start="0" data-duration="17.559" data-width="1080" data-height="1920" data-fps="30">
+      <div class="prog" id="progTrack" data-layout-allow-safe-zone><i id="progFill"></i></div>
+      <div class="handle-pill" data-layout-allow-safe-zone><img src="assets/character/avatar.png" alt=""/><span>@pvntypo</span></div>
+      <div class="halftone-wipe" id="halftoneWipe" data-layout-allow-overflow></div>
+      
+      <section class="beat surf-coral clip" id="b1" data-start="0.0" data-duration="1.352" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi1">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 1/4</div>
+          <h1 class="hl-title" id="ht1" data-layout-allow-safe-zone><span class="k-setup">Stop paying</span><span class="k-stamp hl">$200 / MO.</span></h1>
+          <div class="stage" id="st1" data-layout-allow-safe-zone>
+            <div class="b1-stage">
+              <div class="pulse-orb" style="top:-20px;right:-30px;"></div>
+              <div class="b1-hero prop-3d" id="b1hero">
+                <div class="b1-top"><img class="ico-w" src="assets/logos/ollama.svg" alt=""/><span>Local AI &middot; <b>Zero Cloud Bill</b></span><span class="b1-tag">SAVE $2,400/YR</span></div>
+                <div class="b1-cmd"><span style="text-decoration:line-through;color:#f87171;">$200/mo</span> &rarr; <b>$0/mo</b></div>
+                <div class="b1-meter"><div class="b1-fill" id="b1fill"></div></div>
+                <div class="b1-sub"><img class="ico-g" src="assets/icons/zap.svg" alt=""/><span>Runs free on your own CPU / GPU</span></div>
+              </div>
+              <div id="b1fold" data-layout-allow-overlap><div class="prop-folder b1-folder prop-3d" style="position:absolute;top:-18px;left:16px;z-index:4;"><svg width="118" height="97" viewBox="0 0 160 132" fill="none"><path d="M10 26 C10 18 16 12 24 12 H62 L76 26 H138 C146 26 150 32 150 40 V112 C150 119 144 124 138 124 H22 C15 124 10 119 10 112 Z" fill="#b45309"/><rect x="24" y="16" width="106" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" transform="rotate(-3 77 38)"/><rect x="30" y="22" width="104" height="44" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" transform="rotate(2 82 44)"/><line x1="42" y1="34" x2="110" y2="34" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="42" y1="45" x2="94" y2="45" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/><rect x="8" y="42" width="144" height="82" rx="12" fill="#ef4444" stroke="#92400e" stroke-width="2.5"/><rect x="20" y="54" width="44" height="8" rx="4" fill="rgba(255,255,255,0.45)"/></svg><div class="prop-folder-label" style="color:#FFFDF8">API BILL</div></div></div>
+              <div id="b1cable" data-layout-allow-overlap><svg class="flow-cable" style="position:absolute;top:20px;left:128px;z-index:3;" width="170" height="44" viewBox="0 0 240 64" fill="none"><path d="M16 32 C76 6, 164 58, 224 32" stroke="#22c55e" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/><rect x="4" y="22" width="18" height="20" rx="5" fill="#111827" stroke="#22c55e" stroke-width="3"/><rect x="218" y="22" width="18" height="20" rx="5" fill="#111827" stroke="#22c55e" stroke-width="3"/></svg></div>
+              <div id="b1stamp" data-layout-allow-overlap><div class="prop-stamp b1-stamp" style="color:#22c55e;border-color:#22c55e;transform:rotate(-8deg);position:absolute;bottom:-18px;right:20px;z-index:5;font-size:32px;">$0 / MO</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b2" data-start="1.352" data-duration="1.377" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi2">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 1/4</div>
+          <h1 class="hl-title" id="ht2" data-layout-allow-safe-zone><span class="k-setup">One tiny</span><span class="k-stamp hl">COMMAND</span></h1>
+          <div class="stage" id="st2" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card prop-3d" id="b2card">
+              <div class="row-top"><img class="lg-ico" src="assets/logos/ollama.svg" alt=""/><span>Terminal</span><span class="tag-blk">1 LINE</span></div>
+              <div class="term-light" style="font-size:30px;font-weight:800;">$ ollama run llama3.2</div>
+              <div class="d-step light"><img class="ico-g" src="assets/icons/circle-check.svg" alt=""/>Downloads &amp; boots in seconds</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b3" data-start="2.729" data-duration="1.162" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi3">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 1/4</div>
+          <h1 class="hl-title" id="ht3" data-layout-allow-safe-zone><span class="k-setup">runs Llama</span><span class="k-stamp hl">ON LAPTOP.</span></h1>
+          <div class="stage" id="st3" data-layout-allow-safe-zone>
+            <div class="spotlight"></div>
+            <div class="pulse-orb cool" style="top:0;left:40px;"></div>
+            <div id="b3card" style="width:888px;z-index:20;"><div class="prop-macbook prop-3d" style="z-index:20;"><div class="prop-macbook-lid"><div class="prop-macbook-notch"></div><div class="prop-macbook-screen">
+        <div class="d-hdr"><img class="lg-ico prop-logo-light" src="assets/logos/ollama.svg" alt=""/><span>ollama run llama3.2</span><span class="tag-org">LOCAL</span></div>
+        <div class="term-l" style="margin-top:12px;">&gt;&gt;&gt; pulling manifest... 100% &middot; 82 tok/s</div>
+        <div class="b1-meter" style="margin-top:12px;"><div class="b1-fill" id="b3fill"></div></div>
+        </div></div><div class="prop-macbook-base"></div></div></div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b4" data-start="3.891" data-duration="1.692" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi4">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 2/4</div>
+          <h1 class="hl-title" id="ht4" data-layout-allow-safe-zone><span class="k-setup">Zero cloud</span><span class="k-stamp hl">API KEYS.</span></h1>
+          <div class="stage" id="st4" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card prop-3d" id="b4card" style="position:relative;">
+              <div id="b4stamp" data-layout-allow-overlap><div class="prop-stamp b4-stamp" style="color:#16a34a;border-color:#16a34a;transform:rotate(-9deg);position:absolute;top:-22px;right:20px;z-index:5;font-size:30px;">0 KEYS</div></div>
+              <div class="cmp bad"><img class="ico-r" src="assets/icons/circle-x.svg" alt=""/><div><b>Cloud APIs</b><span>Billing tokens &middot; Rate limits &middot; Keys</span></div></div>
+              <div class="cmp good"><img class="ico-g" src="assets/icons/rocket.svg" alt=""/><div><b>Ollama Local</b><span>No keys &middot; No credit card needed</span></div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b5" data-start="5.583" data-duration="1.283" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi5">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 2/4</div>
+          <h1 class="hl-title" id="ht5" data-layout-allow-safe-zone><span class="k-setup">Zero data</span><span class="k-stamp hl">LEAVES HOME.</span></h1>
+          <div class="stage" id="st5" data-layout-allow-safe-zone>
+            <div class="dark-card tall-card prop-3d" id="b5card">
+              <div class="b5-row">
+                <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+                  <div class="d-hdr"><img class="ico-g" src="assets/icons/shield-check.svg" alt=""/><span>100% On-Device</span></div>
+                  <div class="d-step"><img class="ico-o" src="assets/icons/lock.svg" alt=""/>Prompts &amp; code stay on SSD</div>
+                </div>
+                <div id="b5fold" style="flex:none;"><div class="prop-folder prop-3d"><svg width="124" height="102" viewBox="0 0 160 132" fill="none"><path d="M10 26 C10 18 16 12 24 12 H62 L76 26 H138 C146 26 150 32 150 40 V112 C150 119 144 124 138 124 H22 C15 124 10 119 10 112 Z" fill="#b45309"/><rect x="24" y="16" width="106" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" transform="rotate(-3 77 38)"/><rect x="30" y="22" width="104" height="44" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" transform="rotate(2 82 44)"/><line x1="42" y1="34" x2="110" y2="34" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="42" y1="45" x2="94" y2="45" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/><rect x="8" y="42" width="144" height="82" rx="12" fill="#38bdf8" stroke="#92400e" stroke-width="2.5"/><rect x="20" y="54" width="44" height="8" rx="4" fill="rgba(255,255,255,0.45)"/></svg><div class="prop-folder-label" style="color:#E4E4E7">WEIGHTS</div></div></div>
+              </div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b6" data-start="6.866" data-duration="1.535" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi6">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 2/4</div>
+          <h1 class="hl-title" id="ht6" data-layout-allow-safe-zone><span class="k-setup">Works</span><span class="k-stamp hl">OFFLINE TOO.</span></h1>
+          <div class="stage" id="st6" data-layout-allow-safe-zone>
+            <div id="b6card" style="width:888px;position:relative;">
+              <div class="prop-browser prop-3d"><div class="prop-browser-bar"><div class="prop-browser-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></div><div class="prop-browser-url">http://localhost:11434/api/chat</div></div><div class="prop-browser-body">
+        <div class="row-top"><img class="lg-ico" src="assets/logos/ollama.svg" alt=""/><span>Local Inference Server</span><span class="tag-org">OFFLINE OK</span></div>
+        <div class="d-step light" style="margin-top:14px;"><img class="ico-g" src="assets/icons/globe.svg" alt=""/>Airplane mode &middot; Still responds in 18ms</div>
+        </div></div>
+              <div id="b6cursor" data-layout-allow-overlap><svg class="prop-cursor b6-cursor" style="bottom:24px;right:48px;z-index:6;" viewBox="0 0 44 44" fill="none"><path d="M8 5 L34 21 L22 24 L28 36 L22 39 L16 27 L8 34 Z" fill="#ffffff" stroke="#111827" stroke-width="3" stroke-linejoin="round"/></svg></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b7" data-start="8.401" data-duration="1.657" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi7">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 3/4</div>
+          <h1 class="hl-title" id="ht7" data-layout-allow-safe-zone><span class="k-setup">Connects</span><span class="k-stamp hl">VS CODE,</span></h1>
+          <div class="stage" id="st7" data-layout-allow-safe-zone>
+            <div class="spotlight"></div>
+            <div class="dark-card tall-card prop-3d" id="b7card" style="z-index:20;">
+              <div class="b7-flow">
+                <div class="node-box"><img class="prop-logo-light" src="assets/logos/vscode.svg" alt=""/><b>VS Code</b></div>
+                <div id="b7cable"><svg class="flow-cable" width="190" height="48" viewBox="0 0 240 64" fill="none"><path d="M16 32 C76 6, 164 58, 224 32" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/><rect x="4" y="22" width="18" height="20" rx="5" fill="#111827" stroke="#38bdf8" stroke-width="3"/><rect x="218" y="22" width="18" height="20" rx="5" fill="#111827" stroke="#38bdf8" stroke-width="3"/></svg></div>
+                <div class="node-box"><img class="prop-logo-light" src="assets/logos/langchain.svg" alt=""/><b>LangChain</b></div>
+              </div>
+              <div class="term-ok" style="justify-content:center;"><img class="ico-g" src="assets/icons/check.svg" alt=""/>OpenAI-compatible localhost endpoint</div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b8" data-start="10.058" data-duration="1.409" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi8">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 3/4</div>
+          <h1 class="hl-title" id="ht8" data-layout-allow-safe-zone><span class="k-setup">n8n &amp;</span><span class="k-stamp hl">HUGGINGFACE,</span></h1>
+          <div class="stage" id="st8" data-layout-allow-safe-zone>
+            <div class="m-grid3">
+              <div class="ui-card m-box3 prop-3d"><img src="assets/logos/n8n.svg" alt=""/><b>n8n</b><span>Workflows</span></div>
+              <div class="ui-card m-box3 prop-3d"><img src="assets/logos/huggingface.svg" alt=""/><b>HuggingFace</b><span>GGUF Hub</span></div>
+              <div class="ui-card m-box3 prop-3d"><img src="assets/logos/ollama.svg" alt=""/><b>Ollama</b><span>Runtime</span></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-coral clip" id="b9" data-start="11.467" data-duration="1.235" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi9">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 3/4</div>
+          <h1 class="hl-title" id="ht9" data-layout-allow-safe-zone><span class="k-setup">in under</span><span class="k-stamp hl">60 SECONDS.</span></h1>
+          <div class="stage" id="st9" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card prop-3d" id="b9card">
+              <div id="b9gauge"><div class="prop-gauge"><svg width="164" height="102" viewBox="0 0 160 100" fill="none"><path d="M20 84 A60 60 0 0 1 140 84" stroke="rgba(148,163,184,0.35)" stroke-width="14" stroke-linecap="round"/><path d="M20 84 A60 60 0 0 1 140 84" stroke="#4ADE80" stroke-width="14" stroke-linecap="round" stroke-dasharray="181 200"/><g transform="translate(80 84) rotate(82.8)"><line x1="0" y1="4" x2="0" y2="-48" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/></g><circle cx="80" cy="84" r="8" fill="#4ADE80" stroke="#0b0d14" stroke-width="3"/></svg><div class="prop-gauge-label" style="color:#111827">SPEED · 96%</div></div></div>
+              <div class="sub-grid"><div><img class="ico-d" src="assets/icons/zap.svg" alt=""/>brew install ollama &amp;&amp; ollama run llama3.2</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-cream clip" id="b10" data-start="12.702" data-duration="1.779" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi10">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 4/4</div>
+          <h1 class="hl-title" id="ht10" data-layout-allow-safe-zone><span class="k-setup">Zero</span><span class="k-stamp hl">RATE LIMITS.</span></h1>
+          <div class="stage" id="st10" data-layout-allow-safe-zone>
+            <div class="ui-card tall-card center-card prop-3d" id="b10card" style="position:relative;">
+              <div id="b10stamp" data-layout-allow-overlap><div class="prop-stamp" style="color:#22c55e;border-color:#22c55e;transform:rotate(8deg);position:absolute;top:-22px;right:18px;z-index:5;font-size:28px;">UNLIMITED</div></div>
+              <div class="big-stat"><img class="stat-ico" src="assets/icons/zap.svg" alt=""/><span>0ms Net</span></div>
+              <div class="sub-grid"><div><img class="ico-d" src="assets/icons/check.svg" alt=""/>No 429 errors &middot; No token caps</div></div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b11" data-start="14.481" data-duration="1.206" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi11">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 4/4</div>
+          <h1 class="hl-title" id="ht11" data-layout-allow-safe-zone><span class="k-setup">Full privacy</span><span class="k-stamp hl">ON MACHINE.</span></h1>
+          <div class="stage" id="st11" data-layout-allow-safe-zone>
+            <div class="spotlight"></div>
+            <div class="dark-card tall-card prop-3d" id="b11card" style="z-index:20;position:relative;">
+              <div id="b11conf" data-layout-allow-overlap><svg class="prop-confetti" style="position:absolute;top:-34px;left:50%;transform:translateX(-50%);z-index:1;" viewBox="0 0 240 240" fill="none"><line x1="156.0" y1="120.0" x2="198.0" y2="120.0" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><circle cx="205.0" cy="155.2" r="5.5" fill="#a855f7"/><line x1="165.3" y1="165.3" x2="195.0" y2="195.0" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/><circle cx="149.8" cy="192.1" r="5.5" fill="#f59e0b"/><line x1="120.0" y1="170.0" x2="120.0" y2="212.0" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/><circle cx="79.4" cy="217.9" r="5.5" fill="#38bdf8"/><line x1="94.5" y1="145.5" x2="64.8" y2="175.2" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/><circle cx="35.0" cy="155.2" r="5.5" fill="#22c55e"/><line x1="56.0" y1="120.0" x2="14.0" y2="120.0" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><circle cx="47.9" cy="90.2" r="5.5" fill="#ef4444"/><line x1="84.6" y1="84.6" x2="54.9" y2="54.9" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><circle cx="79.4" cy="22.1" r="5.5" fill="#a855f7"/><line x1="120.0" y1="84.0" x2="120.0" y2="42.0" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/><circle cx="155.2" cy="35.0" r="5.5" fill="#f59e0b"/><line x1="165.3" y1="74.7" x2="195.0" y2="45.0" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/><circle cx="192.1" cy="90.2" r="5.5" fill="#38bdf8"/></svg></div>
+              <div id="b11stamp" data-layout-allow-overlap><div class="prop-stamp" style="color:#22c55e;border-color:#22c55e;transform:rotate(-10deg);position:absolute;top:-22px;right:18px;z-index:25;font-size:30px;">VERIFIED</div></div>
+              <div class="d-hdr" style="z-index:2;"><img class="lg-ico prop-logo-light" src="assets/logos/apple.svg" alt=""/><span>Ready on Mac, Linux &amp; Windows</span></div>
+              <div class="cab-row" style="z-index:2;">
+                <div class="cab-box"><b>PRIVACY</b><span>100%</span></div>
+                <div class="cab-box"><b>COST</b><span>$0</span></div>
+                <div class="cab-box"><b>SETUP</b><span>60s</span></div>
+              </div>
+            </div></div>
+        </div>
+      </section>
+      <section class="beat surf-dark clip" id="b12" data-start="15.687" data-duration="1.872" data-track-index="1">
+        <div class="bg-tex"></div>
+        <div class="beat-inner" id="bi12">
+          <div class="part-pill" data-layout-allow-safe-zone>PART 4/4</div>
+          <h1 class="hl-title" id="ht12" data-layout-allow-safe-zone><span class="k-setup">Comment</span><span class="k-stamp hl">&ldquo;LOCAL&rdquo;</span></h1>
+          <div class="stage" id="st12" data-layout-allow-safe-zone>
+            <div class="b15-phone" id="b15phone">
+              <div class="ios-notch"></div>
+              <div class="ios-notif" id="b15notif">
+                <div class="ios-nrow">
+                  <img class="ios-ava" src="assets/character/avatar.png" alt="@pvntypo"/>
+                  <div class="ios-ntxt">
+                    <div class="ios-nhead"><b>@pvntypo</b><span>now</span></div>
+                    <div class="ios-nmsg">here&rsquo;s the Ollama local AI setup</div>
+                  </div>
+                </div>
+                <div class="ios-preview">
+                  <div class="ios-ptop">Local AI + Ollama Kit</div>
+                  <div class="ios-psub">github.com/PavanKesapure/viral-tech-reels-kit</div>
+                </div>
+              </div>
+              <div class="cta-pill" id="b15cta">Comment <b>&ldquo;LOCAL&rdquo;</b></div>
+            </div></div>
+        </div>
+      </section>
+
+      <div class="presenter" id="presenter" data-layout-allow-overflow>
+        <div class="pavan-rig" id="pavanRig">
+          <div class="pavan-pop" id="pavanPop">
+            <img class="pavan-pose" id="pose_point_up" src="assets/character/point_up.png" alt="Presenter pointing up" />
+            <img class="pavan-pose" id="pose_shocked" src="assets/character/shocked.png" alt="Presenter shocked" />
+            <img class="pavan-pose" id="pose_thinking" src="assets/character/thinking.png" alt="Presenter thinking" />
+            <img class="pavan-pose" id="pose_explain" src="assets/character/explain.png" alt="Presenter explaining" />
+            <img class="pavan-pose" id="pose_celebrate" src="assets/character/celebrate.png" alt="Presenter celebrating" />
+          </div>
+        </div>
+      </div>
+
+      <audio id="voice" data-start="0" data-duration="17.559" data-track-index="5" src="assets/voice.wav"></audio>
+      <audio id="bgm" data-start="0" data-duration="17.559" data-track-index="6" data-volume="0.11" src="assets/music.wav"></audio>
+      <audio id="sfx1" data-start="0.03" data-duration="0.25" data-track-index="7" data-volume="0.32" src="assets/sfx/whoosh-fast-soft.wav"></audio>
+      <audio id="sfx2" data-start="1.352" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx3" data-start="2.729" data-duration="1.145" data-track-index="7" data-volume="0.32" src="assets/sfx/impact-deep-firm.wav"></audio>
+      <audio id="sfx4" data-start="3.891" data-duration="0.223" data-track-index="7" data-volume="0.28" src="assets/sfx/swish-soft.wav"></audio>
+      <audio id="sfx5" data-start="5.583" data-duration="0.019" data-track-index="7" data-volume="0.28" src="assets/sfx/click-button-firm.wav"></audio>
+      <audio id="sfx6" data-start="6.866" data-duration="0.542" data-track-index="7" data-volume="0.3" src="assets/sfx/whoosh-medium-soft.wav"></audio>
+      <audio id="sfx7" data-start="8.401" data-duration="0.04" data-track-index="7" data-volume="0.28" src="assets/sfx/pop-small-in.wav"></audio>
+      <audio id="sfx8" data-start="10.058" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx9" data-start="11.467" data-duration="1.19" data-track-index="7" data-volume="0.26" src="assets/sfx/riser-1s-soft.wav"></audio>
+      <audio id="sfx10" data-start="12.702" data-duration="1.145" data-track-index="7" data-volume="0.32" src="assets/sfx/impact-deep-firm.wav"></audio>
+      <audio id="sfx11" data-start="14.481" data-duration="0.06" data-track-index="7" data-volume="0.3" src="assets/sfx/pop-medium-in.wav"></audio>
+      <audio id="sfx12" data-start="15.687" data-duration="0.328" data-track-index="7" data-volume="0.34" src="assets/sfx/notification-attention-soft.wav"></audio>
+
+      <svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)" opacity="0.12"/></svg>
+    </div>
+    <script>
+            const gsap = window.gsap;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const D = 17.559;
+      tl.fromTo("#progFill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+      tl.to("#pavanRig", { y: -8, duration: 0.95, ease: "sine.inOut", repeat: Math.max(0, Math.floor(D / 0.95) - 1), yoyo: true }, 0);
+      gsap.set(["#pose_shocked", "#pose_thinking", "#pose_explain", "#pose_celebrate"], { autoAlpha: 0 });
+      gsap.set("#pose_point_up", { autoAlpha: 1 });
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 0.0);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 0.0);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 0.0);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 0.0);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 1.352);
+      tl.set("#pose_point_up", { autoAlpha: 1 }, 1.352);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 1.352);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 1.352);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)" }, 1.352);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 2.729);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 2.729);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 2.729);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 2.729);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 2.729);
+      tl.set("#pose_celebrate", { autoAlpha: 0 }, 3.891);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 3.891);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 3.891);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 3.891);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 3.891);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 5.583);
+      tl.set("#pose_thinking", { autoAlpha: 1 }, 5.583);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 5.583);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 5.583);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 5.583);
+      tl.set("#pose_thinking", { autoAlpha: 0 }, 6.866);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 6.866);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 6.866);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 6.866);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 6.866);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 8.401);
+      tl.set("#pose_explain", { autoAlpha: 1 }, 8.401);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 8.401);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 8.401);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 8.401);
+      tl.set("#pose_explain", { autoAlpha: 0 }, 10.058);
+      tl.set("#pose_point_up", { autoAlpha: 1 }, 10.058);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 10.058);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 10.058);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 10.058);
+      tl.set("#pose_point_up", { autoAlpha: 0 }, 11.467);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 11.467);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 11.467);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 11.467);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 11.467);
+      tl.set("#pose_celebrate", { autoAlpha: 0 }, 12.702);
+      tl.set("#pose_shocked", { autoAlpha: 1 }, 12.702);
+      tl.set("#progTrack", { backgroundColor: "rgba(20,20,20,0.14)" }, 12.702);
+      tl.set("#progFill", { backgroundColor: "#D9684B" }, 12.702);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 12.702);
+      tl.set("#pose_shocked", { autoAlpha: 0 }, 14.481);
+      tl.set("#pose_celebrate", { autoAlpha: 1 }, 14.481);
+      tl.set("#progTrack", { backgroundColor: "rgba(255,255,255,0.22)" }, 14.481);
+      tl.set("#progFill", { backgroundColor: "#FFFDF8" }, 14.481);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 14.481);
+      tl.fromTo("#pavanPop", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false }, 15.687);
+      tl.fromTo("#ht1", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 0.0);
+      tl.fromTo("#ht1 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 0.06);
+      tl.fromTo("#ht2", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 1.352);
+      tl.fromTo("#ht2 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 1.412);
+      tl.fromTo("#ht3", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 2.729);
+      tl.fromTo("#ht3 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 2.789);
+      tl.fromTo("#ht4", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 3.891);
+      tl.fromTo("#ht4 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 3.951);
+      tl.fromTo("#ht5", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 5.583);
+      tl.fromTo("#ht5 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 5.643);
+      tl.fromTo("#ht6", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 6.866);
+      tl.fromTo("#ht6 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 6.926);
+      tl.fromTo("#ht7", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 8.401);
+      tl.fromTo("#ht7 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 8.461);
+      tl.fromTo("#ht8", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 10.058);
+      tl.fromTo("#ht8 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 10.118);
+      tl.fromTo("#ht9", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 11.467);
+      tl.fromTo("#ht9 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 11.527);
+      tl.fromTo("#ht10", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 12.702);
+      tl.fromTo("#ht10 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 12.762);
+      tl.fromTo("#ht11", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 14.481);
+      tl.fromTo("#ht11 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 14.541);
+      tl.fromTo("#ht12", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 15.687);
+      tl.fromTo("#ht12 .hl", { scale: 0.84 }, { scale: 1, duration: 0.30, ease: "back.out(2.2)" }, 15.747);
+      
+      tl.to(".flow-cable path", { strokeDashoffset: -180, duration: 17.56, ease: "none" }, 0);
+      tl.fromTo(".pulse-orb", { x: -24, y: 12, scale: 0.92 }, { x: 26, y: -14, scale: 1.08, duration: 17.56, ease: "sine.inOut" }, 0);
+      tl.fromTo("#b1 .stage", { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 1.35, ease: "sine.inOut" }, 0.000);
+      tl.fromTo("#b2 .stage", { scale: 1.015, y: 6 }, { scale: 0.99, y: -6, duration: 1.38, ease: "sine.inOut" }, 1.352);
+      tl.fromTo("#b3 .stage", { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 1.16, ease: "sine.inOut" }, 2.729);
+      tl.fromTo("#b4 .stage", { scale: 1.015, y: 6 }, { scale: 0.99, y: -6, duration: 1.69, ease: "sine.inOut" }, 3.891);
+      tl.fromTo("#b5 .stage", { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 1.28, ease: "sine.inOut" }, 5.583);
+      tl.fromTo("#b6 .stage", { scale: 1.015, y: 6 }, { scale: 0.99, y: -6, duration: 1.54, ease: "sine.inOut" }, 6.866);
+      tl.fromTo("#b7 .stage", { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 1.66, ease: "sine.inOut" }, 8.401);
+      tl.fromTo("#b8 .stage", { scale: 1.015, y: 6 }, { scale: 0.99, y: -6, duration: 1.41, ease: "sine.inOut" }, 10.058);
+      tl.fromTo("#b9 .stage", { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 1.23, ease: "sine.inOut" }, 11.467);
+      tl.fromTo("#b10 .stage", { scale: 1.015, y: 6 }, { scale: 0.99, y: -6, duration: 1.78, ease: "sine.inOut" }, 12.702);
+      tl.fromTo("#b11 .stage", { scale: 0.985, y: 6 }, { scale: 1.018, y: -6, duration: 1.21, ease: "sine.inOut" }, 14.481);
+      tl.fromTo("#b12 .stage", { scale: 1.015, y: 6 }, { scale: 0.99, y: -6, duration: 1.87, ease: "sine.inOut" }, 15.687);
+      tl.fromTo("#b1hero", { y: 48, rotationX: -12, scale: 0.88, opacity: 0.75 }, { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.6)" }, 0.02);
+      tl.fromTo("#b1fill", { scaleX: 0.05 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0.04);
+      tl.fromTo("#b1fold", { x: -45, rotation: -6 }, { x: 0, rotation: 0, duration: 0.6, ease: "power2.out" }, 0.06);
+      tl.fromTo("#b1stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" }, 0.32);
+
+      tl.fromTo("#b2card", { rotationY: -10, y: 26, opacity: 0.85 }, { rotationY: 0, y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 1.352);
+      tl.fromTo("#b3card", { rotationX: 10, scale: 0.92, opacity: 0.85 }, { rotationX: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.5)" }, 2.729);
+      tl.fromTo("#b3fill", { scaleX: 0.08 }, { scaleX: 1, duration: 0.95, ease: "power2.inOut" }, 2.789);
+      tl.fromTo("#b4card", { rotationY: 10, y: 24, opacity: 0.85 }, { rotationY: 0, y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 3.891);
+      tl.fromTo("#b4stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" }, 4.051);
+      tl.fromTo("#b5card", { y: 26, rotationX: -8, opacity: 0.85 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 5.583);
+      tl.fromTo("#b5fold", { scale: 0.8, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.6)" }, 5.663);
+      tl.fromTo("#b6card", { y: 26, scale: 0.94, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.26, ease: "back.out(1.5)" }, 6.866);
+      tl.fromTo("#b6cursor", { x: 46, y: 40, opacity: 0 }, { x: -16, y: -12, opacity: 1, duration: 0.42, ease: "power2.out" }, 7.005999999999999);
+      tl.fromTo("#b7card", { rotationX: 8, y: 24, opacity: 0.85 }, { rotationX: 0, y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 8.401);
+      tl.fromTo(".m-box3", { rotationY: -16, y: 28, scale: 0.9, opacity: 0.8 }, { rotationY: 0, y: 0, scale: 1, opacity: 1, duration: 0.24, stagger: 0.08, ease: "back.out(1.5)" }, 10.058);
+      tl.fromTo("#b9card", { y: 24, scale: 0.92, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.24 }, 11.467);
+      tl.fromTo("#b9gauge", { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.6)" }, 11.547);
+      tl.fromTo("#b10card", { rotationY: -8, scale: 0.93, opacity: 0.85 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.24 }, 12.702);
+      tl.fromTo("#b10stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" }, 12.842);
+      tl.fromTo("#b11card", { rotationX: 8, scale: 0.94, opacity: 0.85 }, { rotationX: 0, scale: 1, opacity: 1, duration: 0.24 }, 14.481);
+      tl.fromTo(".cab-box", { y: 18, scale: 0.88 }, { y: 0, scale: 1, duration: 0.24, stagger: 0.07, ease: "back.out(1.6)" }, 14.541);
+      tl.fromTo("#b11conf", { scale: 0.4, opacity: 0 }, { scale: 1.1, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }, 14.561);
+      tl.fromTo("#b11stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" }, 14.641);
+      tl.fromTo("#b15phone", { y: 38, scale: 0.93, opacity: 0.85 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.5)" }, 15.687);
+      tl.fromTo("#b15cta", { scale: 0.88, opacity: 0.85 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 15.827);
+    
+      tl.fromTo("#halftoneWipe", { opacity: 0, scale: 0.9 }, { opacity: 0.82, scale: 1.08, duration: 0.14, ease: "power2.in" }, 2.589);
+      tl.to("#halftoneWipe", { opacity: 0, scale: 1.18, duration: 0.16, ease: "power2.out" }, 2.729);
+      tl.fromTo("#halftoneWipe", { opacity: 0, scale: 0.9 }, { opacity: 0.82, scale: 1.08, duration: 0.14, ease: "power2.in" }, 6.726);
+      tl.to("#halftoneWipe", { opacity: 0, scale: 1.18, duration: 0.16, ease: "power2.out" }, 6.866);
+      tl.fromTo("#halftoneWipe", { opacity: 0, scale: 0.9 }, { opacity: 0.82, scale: 1.08, duration: 0.14, ease: "power2.in" }, 12.562);
+      tl.to("#halftoneWipe", { opacity: 0, scale: 1.18, duration: 0.16, ease: "power2.out" }, 12.702);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

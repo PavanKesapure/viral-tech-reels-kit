@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:01,707
+Stop writing brittle browser scripts.
+
+2
+00:00:01,707 --> 00:00:03,060
+This free open-source agent
+
+3
+00:00:03,060 --> 00:00:04,338
+clicks websites like a human.
+
+4
+00:00:04,338 --> 00:00:05,550
+It's called Browser Use.
+
+5
+00:00:05,550 --> 00:00:07,204
+Reads live DOM & screenshots.
+
+6
+00:00:07,204 --> 00:00:08,896
+Zero CSS selectors needed.
+
+7
+00:00:08,896 --> 00:00:10,498
+Books flights, fills web forms,
+
+8
+00:00:10,498 --> 00:00:11,893
+scrapes sites without breaking.
+
+9
+00:00:11,893 --> 00:00:13,356
+Works with Claude & Ollama.
+
+10
+00:00:13,356 --> 00:00:14,775
+Just pip install browser-use.
+
+11
+00:00:14,775 --> 00:00:16,443
+Run locally in 60 seconds.
+
+12
+00:00:16,443 --> 00:00:18,483
+Comment AGENT — I'll DM the repo.

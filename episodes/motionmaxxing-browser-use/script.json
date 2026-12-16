@@ -1,0 +1,80 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "Stop writing brittle browser scripts.",
+      "anchors": [
+        { "word": "Stop", "occ": 0, "caption": "Stop writing brittle browser scripts." }
+      ]
+    },
+    {
+      "text": "This free open-source agent",
+      "anchors": [
+        { "word": "This", "occ": 0, "caption": "This free open-source agent" }
+      ]
+    },
+    {
+      "text": "clicks websites like a human.",
+      "anchors": [
+        { "word": "clicks", "occ": 0, "caption": "clicks websites like a human." }
+      ]
+    },
+    {
+      "text": "It is called Browser Use.",
+      "anchors": [
+        { "word": "It", "occ": 0, "caption": "It's called Browser Use." }
+      ]
+    },
+    {
+      "text": "Reads live DOM and screenshots.",
+      "anchors": [
+        { "word": "Reads", "occ": 0, "caption": "Reads live DOM & screenshots." }
+      ]
+    },
+    {
+      "text": "Zero CSS selectors needed.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero CSS selectors needed." }
+      ]
+    },
+    {
+      "text": "Books flights, fills web forms,",
+      "anchors": [
+        { "word": "Books", "occ": 0, "caption": "Books flights, fills web forms," }
+      ]
+    },
+    {
+      "text": "scrapes sites without breaking.",
+      "anchors": [
+        { "word": "scrapes", "occ": 0, "caption": "scrapes sites without breaking." }
+      ]
+    },
+    {
+      "text": "Works with Claude and Ollama.",
+      "anchors": [
+        { "word": "Works", "occ": 0, "caption": "Works with Claude & Ollama." }
+      ]
+    },
+    {
+      "text": "Just pip install browser-use.",
+      "anchors": [
+        { "word": "Just", "occ": 0, "caption": "Just pip install browser-use." }
+      ]
+    },
+    {
+      "text": "Run it locally in sixty seconds.",
+      "anchors": [
+        { "word": "Run", "occ": 0, "caption": "Run locally in 60 seconds." }
+      ]
+    },
+    {
+      "text": "Comment AGENT, I'll DM the repo.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment AGENT — I'll DM the repo." }
+      ]
+    }
+  ]
+}

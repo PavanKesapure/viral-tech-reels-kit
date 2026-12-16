@@ -97,9 +97,9 @@ async def generate(script_path: Path) -> dict:
             w.setframerate(SAMPLE_RATE)
             for i, (frames, _dur, _words, _anchors) in enumerate(chunks):
                 if i:
-                    w.writeframes(b"\0\0" * int(SAMPLE_RATE * gap * CHANNELS * SAMPLE_WIDTH))
+                    w.writeframes(b"\0" * (int(SAMPLE_RATE * gap) * CHANNELS * SAMPLE_WIDTH))
                 w.writeframes(frames)
-            w.writeframes(b"\0\0" * int(SAMPLE_RATE * tail_pad * CHANNELS * SAMPLE_WIDTH))
+            w.writeframes(b"\0" * (int(SAMPLE_RATE * tail_pad) * CHANNELS * SAMPLE_WIDTH))
 
     beats, all_words, t = [], [], 0.0
     for idx, (_frames, dur, words, anchors) in enumerate(chunks):

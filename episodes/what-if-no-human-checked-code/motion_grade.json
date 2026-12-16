@@ -1,0 +1,32 @@
+{
+  "video": "output/what-if-no-human-checked-code-final.mp4",
+  "duration_s": 21.3,
+  "motion_grade": {
+    "TRAVEL": 10.0,
+    "SMOOTH": 10.0,
+    "FLAT": 10.0,
+    "CLUTTER": 10.0,
+    "SLIDE": 9.23,
+    "OVERALL": 9.85,
+    "status": "PASS"
+  },
+  "signals": {
+    "mean_frame_delta": 29.06,
+    "distinct_eases": [
+      "back.out(1.7)",
+      "back.out(2.2)",
+      "mm.crashIn",
+      "mm.snapSettle",
+      "mm.softLand",
+      "mm.whip",
+      "none",
+      "power2.in",
+      "power2.out",
+      "power3.out",
+      "sine.inOut"
+    ],
+    "gsap_tweens": 80,
+    "has_halftone_wipe": true,
+    "surface_switch_ratio": 0.91
+  }
+}

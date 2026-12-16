@@ -126,6 +126,36 @@ class TestViralReelsKit(unittest.TestCase):
             self.assertTrue(p.is_file(), f"Missing logo: {name}")
             self.assertIn("<svg", p.read_text(encoding="utf-8", errors="ignore"))
 
+    def test_voice_wav_matches_timeline_duration(self) -> None:
+        import json
+        import wave
+        ep = ROOT / "episodes" / "flxkzy-claude-ultra-free"
+        tl = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+        with wave.open(str(ep / "assets" / "voice.wav")) as w:
+            wav_dur = w.getnframes() / w.getframerate()
+        self.assertLess(abs(wav_dur - float(tl["duration"])), 0.02)
+        vt = (ROOT / "scripts" / "voice_timeline.py").read_text(encoding="utf-8")
+        self.assertNotIn('b"\\0\\0" *', vt)
+
+    def test_ten_character_poses_and_capture_media_and_motionmaxxing(self) -> None:
+        poses = [
+            "point_up", "shocked", "thinking", "explain", "celebrate",
+            "confident", "point_viewer", "talking", "smartphone", "laptop",
+        ]
+        for p in poses:
+            self.assertTrue((ROOT / "assets" / "character" / "poses" / f"{p}.png").is_file(), f"Missing pose: {p}")
+        self.assertTrue((ROOT / "scripts" / "capture_topic_media.py").is_file())
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import prop_assets
+        self.assertIn("mm.snapSettle", prop_assets.MOTIONMAXXING_EASES_JS)
+        self.assertIn("assets/media/shot.png", prop_assets.screenshot_card("assets/media/shot.png", "https://example.com"))
+        self.assertIn("rough-draw", prop_assets.rough_highlight("BUGS"))
+        self.assertIn("AI PATCH", prop_assets.code_diff_card("app.py", [("+", "return True")]))
+        self.assertIn("AUTO-MERGED", prop_assets.github_pr_card("org/repo", "42", "Fix", [("Tests", True)]))
+        self.assertIn("chart-bar", prop_assets.animated_chart("METRICS", [("Bugs", 84, "#ef4444")]))
+        self.assertIn("plate-img", prop_assets.media_plate_card("assets/media/hero.jpg", "LIVE"))
+        self.assertTrue((ROOT / "scripts" / "script_lint.py").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,80 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+15%",
+  "gap": 0.08,
+  "tail_pad": 0.30,
+  "sentences": [
+    {
+      "text": "What if humans stopped checking code?",
+      "anchors": [
+        { "word": "What", "occ": 0, "caption": "What if humans stopped checking code?" }
+      ]
+    },
+    {
+      "text": "AI writes every pull request.",
+      "anchors": [
+        { "word": "AI", "occ": 0, "caption": "AI writes every pull request." }
+      ]
+    },
+    {
+      "text": "Tests pass. Builds stay green.",
+      "anchors": [
+        { "word": "Tests", "occ": 0, "caption": "Tests pass. Builds stay green." }
+      ]
+    },
+    {
+      "text": "Zero human eyes on diffs.",
+      "anchors": [
+        { "word": "Zero", "occ": 0, "caption": "Zero human eyes on diffs." }
+      ]
+    },
+    {
+      "text": "Then one subtle bug slips through.",
+      "anchors": [
+        { "word": "Then", "occ": 0, "caption": "Then one subtle bug slips through." }
+      ]
+    },
+    {
+      "text": "An auth check gets quietly deleted.",
+      "anchors": [
+        { "word": "An", "occ": 0, "caption": "An auth check gets quietly deleted." }
+      ]
+    },
+    {
+      "text": "Next agent builds on broken logic.",
+      "anchors": [
+        { "word": "Next", "occ": 0, "caption": "Next agent builds on broken logic." }
+      ]
+    },
+    {
+      "text": "Technical debt compounds every hour.",
+      "anchors": [
+        { "word": "Technical", "occ": 0, "caption": "Tech debt compounds every hour." }
+      ]
+    },
+    {
+      "text": "Nobody left understands production.",
+      "anchors": [
+        { "word": "Nobody", "occ": 0, "caption": "Nobody left understands production." }
+      ]
+    },
+    {
+      "text": "Until one midnight deploy crashes everything.",
+      "anchors": [
+        { "word": "Until", "occ": 0, "caption": "Until one midnight deploy crashes everything." }
+      ]
+    },
+    {
+      "text": "AI writes fast, humans verify truth.",
+      "anchors": [
+        { "word": "AI", "occ": 0, "caption": "AI writes fast, humans verify truth." }
+      ]
+    },
+    {
+      "text": "Comment CODE, I'll send our review checklist.",
+      "anchors": [
+        { "word": "Comment", "occ": 0, "caption": "Comment CODE — I'll DM our checklist." }
+      ]
+    }
+  ]
+}
